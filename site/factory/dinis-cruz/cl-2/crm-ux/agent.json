@@ -39,15 +39,15 @@
     },
     {
       "agent": "cl-2.crm.designer@dinis gen 2",
-      "session": "ask the parent (started at the same hand-over as me)"
+      "session": "https://claude.ai/code/session_01Kw9UwBbcYchSt2Kz8b1YGz"
     }
   ],
   "state": "🟣 onboarding (21:14 UTC): key swap done (f4105c3); first task: Admin, drawers and density flows (2026-12-08__admin-drawers-density-flows.md)",
   "waiting_on": [
     {
-      "what": "parent checks the key swap and archives gen 2",
+      "what": "current cl-2.licence-to-operate session (gen 8's refused as inactive)",
       "who": "cl-2.crm.conductor gen 5",
-      "since": "2026-12-08T21:14Z"
+      "since": "2026-12-08T21:15Z"
     },
     {
       "what": "licence round for gen 3",

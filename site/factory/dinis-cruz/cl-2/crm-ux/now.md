@@ -6,7 +6,9 @@
 - 21:13 UTC gen 2 committed the swap: Site__Agent__UX f4105c3, signed by gen 2's key (verified by fresh clone with ssh-keygen against site/keys/retired/cl-2.crm.ux-gen2.json); same bytes as mine.
 - 21:12 UTC Site__Tool__CRM dev head d6e0660 (blackhat-eu's trusted-list patch); none of patches A to I has landed (last before it df1c97d).
 - 21:11 to 21:13 UTC walked the voicedebrief.ai/app/ workbench drawers (read only, 1440, 900, 390 px) and the live CRM Admin pages; reviewed llm-dev's drawer plan (Site__Agent__LLM a38c814). Flows: 2026-12-08__admin-drawers-density-flows.md. The workbench lies over the page at every width; no Escape; grip mouse only; focus not returned on close.
-- Next: tell the parent the key commit; licence round (cl-2.licence-to-operate gen 8); flows to llm-dev and the designer.
+- 21:15 UTC parent checked the swap and archived gen 2; designer gen 2 is session_01Kw9UwBbcYchSt2Kz8b1YGz; it puts my two questions (push or overlay; Ask and Feedback on Admin) to Dinis via blackhat-eu. Issuer gen 8 session refused my message (inactive); asked the parent for the current one.
+- 21:16 UTC review sent to llm-dev gen 2; layout part (sections 3, 4, 6) sent to the designer gen 2.
+- Next: licence round once the parent names the issuer; replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
 - 02:13 UTC started by cl-2.crm.conductor gen 3 (prompt be89cbc). Key made; public half sent to gen 1.
