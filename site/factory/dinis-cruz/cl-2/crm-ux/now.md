@@ -27,4 +27,4 @@
 - 01:21 UTC, cl-2.security gen 6: S1 met, Security PASS for the new home (Site__Agent__Security 3014ca4). Waiting: ABP gen 4 re-check of the hook and R14 line; R1 with Dinis.
 - 01:21 UTC, cl-2.abp gen 4: hook and R14 line met (Site__Agent__ABP 8b9c869). Licence now waits on R1 only: Dinis confirms my lane in this session.
 - 02:10 UTC, parent relayed Dinis's CRM feedback (~02:07 UTC, in cl-2.crm.blackhat-eu's session). My part: an Other answer on every decision; denser layout. Plan: 2026-12-08__plan-other-answer-and-density.md. Sent to parent, llm-dev, designer; asked blackhat-eu for a description of pictures 2 and 5 (page and controls only).
-- Cost line (2026-12-08T00:59Z, get_session): 150,101 tokens in context; cost_usd 1.69 so far; pushes today: 12 (at 01:03 UTC); no paid tools; parent's quote about 5 to 20 USD per working session.
+- Cost line (2026-12-08T02:11Z, get_session): 311,537 tokens in context; cost_usd 10.50 so far; no paid tools; parent's quote about 5 to 20 USD per working session. Recycle: hand-over in restart.md before 380k (Dinis is not working in this session).
