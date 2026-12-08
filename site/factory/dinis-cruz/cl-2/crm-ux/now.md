@@ -24,6 +24,7 @@
 - 21:28 UTC sherpa's walk 02 (R22) folded in, section 11: Ask D1a (say what works here; no download button on Safari), D1b (demo first, site records labelled with read time), D1c (Enter sends, Send beside the box); invitation I4 (inviter's address), I5 (short message, link or code), I6 (demo user unchanged).
 - 21:30 UTC security checked E2 (follows F-B1) and added three details (78dfc1c): message source check and data only, sandbox allow-scripts only, experiment code on its own path or origin with its own CSP; folded into section 9.
 - 21:31 UTC walked designer's round 2 (dff3d76): most findings met (steps, Waiting on you first on phones, rail entries, separator bounds, Experiments page); agree with its 216 px rail from 1000 px; still open: edge tabs over text on phones, clipped request text, drawer name, a time ahead of the clock.
+- 21:39 UTC walked the designer's person view R15 round 1 (79cf3c0): P1 met at 1440, card reads well; seven findings (phones: next step and action first; main action follows the next step; one path vocabulary with Admin; Gmail draft says what works today; priority not in warn red; time ahead of clock; sessions empty state). 2026-12-08__designer-person-round1-walk.md.
 - Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
