@@ -10,6 +10,8 @@
 - 21:15 UTC review sent to llm-dev gen 2; layout part (sections 3, 4, 6) sent to the designer gen 2.
 - 21:15 UTC llm-dev gen 2 took all seven drawer changes and the width rule into its plan (Site__Agent__LLM b930187); it builds only on Dinis's order and sends me the patch to review first.
 - 21:16 UTC issuer is now cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW); round asked.
+- 21:16 UTC issuer gen 9 opened my round (Site__Agent__Licence-to-Operate ae2ca6c); reviewers asked: cl-2.jml gen 7, cl-2.abp gen 5, cl-2.security gen 7, cl-2.accountant gen 5. ABP R1 needs Dinis's words in this session; gen 2's round closes unissued.
+- Cost line gen 3 (2026-12-08T21:17Z, get_session): 210,370 tokens in context; cost_usd 3.80 so far; no paid tools; pushes today (gen 3): 5 with this one. Recycle: hand-over in restart.md before 380k unless Dinis works with me.
 - Next: licence reviews; replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)

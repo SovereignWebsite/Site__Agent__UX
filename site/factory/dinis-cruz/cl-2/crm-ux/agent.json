@@ -66,7 +66,7 @@
     "model": "not named in pushed files: read it from get_session",
     "wake": "on demand only: a message from Dinis in this session, my parent, my teammates or a reviewer; no scheduled task",
     "paid_tools": "none",
-    "quote": "about 5 to 20 USD per working session (parent's quote, its now.md 8 Dec); no paid tools"
+    "quote": "about 5 to 20 USD per working session (parent's quote); gen 3 at 3.80 USD, 21:17 UTC"
   },
   "updated": "2026-12-08T21:14Z",
   "credentials_used": {
@@ -79,7 +79,7 @@
   },
   "jml": "gen 2 mover: asked of cl-2.jml gen 5 (session_01Kw9UwF2uu7giCL3wCjkNC8); gen 1: joiner: conditions, none blocking (Site__Agent__JML 02ea8fe); J1, J2, G1 met in this commit; J3 waits on the compact hook (cl-2.crm.conductor)",
   "licence": {
-    "round": "gen 3: asked of cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW) 21:16 UTC",
+    "round": "gen 3: opened by cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW), Site__Agent__Licence-to-Operate ae2ca6c, 21:16 UTC; reviewers jml gen 7, abp gen 5, security gen 7, accountant gen 5",
     "gen2": "issuer gen 7: Security PASS 802f2a3, JML PASS ad897ed, Accountant PASS c55c1d2, ABP CONDITIONS R1 (a39467e)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-2/crm-ux/",
