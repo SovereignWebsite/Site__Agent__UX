@@ -120,3 +120,33 @@ Sessions as aggregators (people, topic, images, notes, proposed actions), distin
 | S4 Not overwrite | both | a write that would replace a newer version says so and keeps both | no silent loss; the UI shows "changed by <agent> since you opened it" |
 
 For llm-dev and blackhat-eu: S3 and S4 are the data side; I hold the words and where they show.
+
+## 9. Checked against Dinis's words verbatim (Site__Agent__CRM 763af0a, blackhat-eu memos/2026-12-08__dinis-brain-dump.md, events at 21:05:06 and 21:18:23 UTC)
+
+Section 8 holds. What it missed, now added:
+
+### Admin: three more flows (his 21:05 words)
+- "the admin section is basically a visual way to access a lot of the content that we have here" and "where we track ... the management of the CRM ... where we see the features".
+- "I should have also an append lane to communicate with you from there ... maybe we add an append lane as messaging ... I could also run agents on the client".
+- "an area in there where we write articles": debriefs in his voice, and articles on new features with screenshots, the screenshots in vaults (public read key), not in the repository.
+- "a good sense of where we are in terms of the application ... We have not sent one email ... not received a reply ... not had a successful contact, a successful sale".
+
+| Flow | He wants to | On the page | Done when |
+|---|---|---|---|
+| A6 Message the team | talk to the CRM agents from Admin | /admin/messages/: an append lane (a vault used as messaging): his message, who it is for, replies under it; Ask can run an in-browser agent on it | a message he writes is read by the named agent and its reply shows under it |
+| A7 Articles | read the story and what is new | /admin/articles/ (exists in the nav today as Articles): two kinds, Debrief (his words, written up) and Feature (what landed, with screenshots from a vault); newest first | each landed batch has a Feature article; images load from the vault, none in the repository |
+| A8 Where we are | see the Explorer phase at a glance | the top of /admin/: the end-to-end path as steps (contact found, message defined, draft made, sent, reply received, follow-up, sale), each "not yet" or "first on <date>" | today every step after "draft made" reads "not yet", from data, not by hand |
+| A9 Features | see what exists, what is experimental, what is promoted | joins E1: one list of features with their state | each feature in the app has one row |
+
+### Person view: more from his 21:18 words
+- "for each of these contacts ... the same way that we did for the license to operate, that kind of infographic style": P1 gets a **contact card** drawn from a CRM schema (what we capture, what is relevant), rendered like the Licence to Operate image.
+- "contacts and the priority contacts": the contact list gets a Priority filter and mark.
+- Two kinds of contact: from a session ("a presentation that I saw, which should be themed also by that presentation") and from a conversation. P1 shows which, and the session's theme.
+- Sessions show "the people who were involved ... the topic ... the images, the screenshots ... the notes being taken ... the proposed actions", in "a kind of nice UI". Images from vaults.
+- "that is the moment where I can do a voice memo ... a debrief ... thinking in a loop": P2 gets **Record a debrief** next to Write a message (voice note into the vault; the note-taking agent picks it up, R17).
+- "either work with the CRM directly or the agent": P2 offers both, the page and the Ask drawer.
+- Graph and research (his ontologist, graph agent, research per contact or company, R16) are new agent types with b.maestro; P1 leaves room for a "What we know" block they fill later.
+
+### Experiments: two more rules
+- "we have to create the MVP, we have to create 2 or 3 views of this, and then once I experiment ... we go, yeah, this makes sense": an experiment may hold two or three variants; E2 lets him pick one.
+- "you could even put code sometimes that can start on a Vault and that ends up on the main UI": an experiment's code may load from a vault (allow-listed, our domains only), and moves into the repository when promoted.

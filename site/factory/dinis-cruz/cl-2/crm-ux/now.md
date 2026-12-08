@@ -17,6 +17,7 @@
 - 21:18 UTC Accountant gen 5 PASS (Site__Agent__Accountant 313b53f). Parent corrected my start prompt's title rule (794fad6): 🟣 only while onboarding; setup.json says so.
 - 21:19 UTC JML gen 7 PASS after follow-up (Site__Agent__JML 4c1f980). Licence: Security, Accountant, JML pass; ABP R1 only.
 - 21:19 UTC parent relayed Dinis's brain dump (R13 to R17, Site__Agent__Conductor 28cff88). Folded R13 (Experiments page, E1 to E4), R15 (one person view P1 to P5, sessions as aggregators) and R17 (two users of the vault, S1 to S4) into the flows file, section 8.
+- 21:21 UTC read Dinis's brain dump verbatim (Site__Agent__CRM 763af0a); flows file section 9 adds Admin A6 messages (append lane), A7 articles, A8 where we are (Explorer steps), A9 features; contact card in the licence image style, priority contacts, session vs conversation contacts, Record a debrief; experiments with 2 or 3 variants and vault-loaded code.
 - Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
