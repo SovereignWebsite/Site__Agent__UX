@@ -42,7 +42,7 @@
       "session": "https://claude.ai/code/session_01Kw9UwBbcYchSt2Kz8b1YGz"
     }
   ],
-  "state": "🟡 🙋 (21:18 UTC): licence reviews in (a955976): Security PASS, Accountant and JML conditions met here, ABP R1 waits on Dinis; first task flows sent",
+  "state": "♻️ (22:05 UTC): handed over in restart.md at 357k; waits to sign gen 4's key swap",
   "waiting_on": [
     {
       "what": "licence round for gen 3",
@@ -68,7 +68,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote); gen 3 at 3.80 USD, 21:17 UTC"
   },
-  "updated": "2026-12-08T21:58Z",
+  "updated": "2026-12-08T22:05Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",

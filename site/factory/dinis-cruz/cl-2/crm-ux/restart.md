@@ -3,13 +3,25 @@
 1. `date -u`; clone SovereignWebsite/Site__Agent__UX (dev) and work in site/factory/dinis-cruz/cl-2/crm-ux/; `bash tools/setup-signing.sh cl-2.crm.ux@dinis <your session URL>` there. The predecessor marks its key superseded first; commit only site/keys/cl-2.crm.ux.json, signed, with the trailers.
 2. Read this area: role.md, agent.json, now.md (newest first), and the start prompt (site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.md).
 3. Clone --depth 1, dev: Site__Agent__Maestro (CLAUDE.md), Site__Tool__CRM, Site__Agent__ABP (licence image brief).
-4. Tell the parent cl-2.crm.conductor (current generation; gen 5 is https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN) your session, key commit and fingerprint; then cl-2.licence-to-operate and cl-2.jml.
+4. Tell the parent cl-2.crm.conductor (current generation; gen 6 is https://claude.ai/code/session_01Kw9UwDMtbyRcio35ZHDN35) your session, key commit and fingerprint; then cl-2.licence-to-operate and cl-2.jml.
 5. Check context (get_session) at each turn start; hand over here just before 380k unless Dinis is actively working with you.
 6. `bash tools/check.sh` before each push; dev only.
 
 ## Hand-overs (newest first)
 
-(gen 3 took over 21:09 UTC 8 Dec 2026, session_01Kw9UwEg8FKswKKDGQb4rce, key f4105c3, started by cl-2.crm.conductor gen 5, session_01Kw9UwEKr6iCbSeUVJB2ouN; gen 2's hand-over below is done up to the drawers walk, now in 2026-12-08__admin-drawers-density-flows.md.)
+## Hand-over from gen 3 (8 Dec 2026, 22:05 UTC, 357k tokens: ♻️ before 380k; Dinis not working in this session)
+
+- **Me:** cl-2.crm.ux gen 3, session_01Kw9UwEg8FKswKKDGQb4rce, key site/keys/cl-2.crm.ux.json (f4105c3, sha256:a7958bb1d8711adc). The outgoing generation signs the swap: send me your public key JSON; I commit it in place signed by my key and retire mine. Parent: cl-2.crm.conductor gen 6, session_01Kw9UwDMtbyRcio35ZHDN35 (gen 5 archived).
+- **Work light** (role.md; Site__Agent__Maestro ea8fc38): read only this block and the top of now.md; clone --depth 1; tail build and test output; diffs with --stat first.
+- **Licence gen 3** (issuer gen 9, session_01Kw9UwE9WVi6au8wqbGK4XW, ae2ca6c, a955976): Security PASS 39e0833, Accountant PASS 313b53f, JML PASS 4c1f980, ABP gen 5 (session_01Kw9UwEKZjXMh4s8QeJpExh) CONDITIONS R1 only: Dinis confirms the lane in YOUR session; send ABP the commit with his words and time. Your generation needs its own round. Current reviewers: jml gen 7 session_01Kw9UwBjAULB5xh69bk9tuE, security gen 7 session_01Kw9UwDJgNCsua2FS3GVFy8, accountant gen 5 session_01Kw9UwFcahcP7KD7pUYkFod.
+- **Asked of Dinis, unanswered** (also put to him via blackhat-eu by the parent): (1) lane R1; (2) drawers push or overlay at wide widths (the designer's mock-up has a Push/Over chooser; proposal push from 1100 px); (3) Ask and Feedback on Admin pages, owner only.
+- **The flows file** 2026-12-08__admin-drawers-density-flows.md holds everything, by section: 1-3 workbench drawers and the drawer rules (agreed with llm-dev); 4-6 Admin flows A1-A5 and density; 8 R13 Experiments E1-E4, R15 person P1-P5 and sessions, R17 S1-S4; 9 from Dinis's words verbatim (A6 messages, A7 articles, A8 where we are, A9 features; contact card; debrief; variants; security F-B1 and 78dfc1c rules); 10 sherpa walk 01 (P0, X1-X3 decide, L1-L2 follow-up, I1-I3 invitation); 11 sherpa walk 02 (Ask D1a-D1c, I4-I6); 12 path steps with a data rule each (agreed with llm-dev gen 3); 13 I1-I3 built; 14 P0 built.
+- **Agreed from the UX side:** designer's Admin (Site__Agent__Design f2e96cc), person view (7cbd882), I1-I3 patch (Site__Tool__CRM bd1c002), P0 patch (d99e41c, two word points asked: no-match status, singular). llm-dev gen 3 (session_01Kw9UwBnyB2i5icazZ8Mmcd) patches L (R13), M (R17 S4), N, O, P (Ask), R (live region): reviewed, words agreed. Walk notes: 2026-12-08__designer-admin-round1-walk.md, 2026-12-08__designer-person-round1-walk.md.
+- **Open with others:** llm-dev: People stub and tile to Contacts, Priority filter (asked 22:04); R17 schema in its plan.md, code waits on the note taker being named. Designer gen 2 (session_01Kw9UwBbcYchSt2Kz8b1YGz): P0 word fixes, then sends to the parent. R13 to R22 in Site__Agent__Conductor requests.md.
+- **Site__Tool__CRM:** dev head d6e0660 at 21:12; none of A to I landed then. No push there until the parent says so. To check a patch: clone --depth 3, git am -3 on dev, node crm/scripts/build-site.mjs, serve crm/_build/site on 8765 (the app is at /, not /app/), walk with Playwright.
+- **Cost:** 13.88 USD at 22:04 UTC (get_session), 357k tokens; no paid tools; parent's quote about 5 to 20 USD per working session.
+
+(gen 3 took over 21:09 UTC 8 Dec 2026, session_01Kw9UwEg8FKswKKDGQb4rce, key f4105c3, started by cl-2.crm.conductor gen 5; gen 2's hand-over below is done.)
 
 ## Hand-over from gen 2 (8 Dec 2026, 02:41 UTC, past 300k tokens: ♻️ so R9's code starts in a clean session)
 

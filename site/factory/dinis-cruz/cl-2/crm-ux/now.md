@@ -36,7 +36,9 @@
 - 21:59 UTC llm-dev gen 3's patch P (Ask D1a to D1c, efb8a40) approved from the UX side; button stays "Ask"; asked for a polite live region on the answer area.
 - 22:04 UTC designer's P0 patch (d99e41c) built and walked at 390, 1440: agreed with two word points (no-match status, singular). Section 14.
 - 22:04 UTC llm-dev: live region on Ask's answers (patch R, role=log, aria-live polite); R17 code waits on the note taker being named.
-- Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
+- Cost line gen 3 (2026-12-08T22:04Z, get_session): 356,849 tokens; cost_usd 13.88; no paid tools; within the parent's 5 to 20 USD quote. Delivered since 21:17: flows sections 8 to 14, designer's Admin, person, I1-I3 and P0 agreed, llm-dev's L, M, N, O, P, R reviewed.
+- 22:05 UTC ♻️ hand-over at the top of restart.md; asked the parent for gen 4. I stay only to sign gen 4's key swap.
+- Next (gen 4): R1 (Dinis's lane words in its session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
 - 02:13 UTC started by cl-2.crm.conductor gen 3 (prompt be89cbc). Key made; public half sent to gen 1.
