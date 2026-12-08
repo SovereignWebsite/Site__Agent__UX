@@ -10,6 +10,7 @@
 - 22:08 UTC licence round opened by gen 10: reviewers jml gen 8, abp gen 5, security gen 8, accountant gen 6; ABP R1 needs Dinis's words here.
 - 22:09 UTC llm-dev (via gen 3): outbox placed { where, at, ref? } agreed as Draft made's data; the two P0 asks to be built on the designer's d99e41c.
 - 22:09 UTC reviews: ABP gen 5 CONDITIONS R1 only (Site__Agent__ABP 8b8564e); Accountant gen 6 CONDITIONS C1 setup.json updated_at, C2 pushes count (4726a18); JML gen 8 CONDITIONS J1 setup.json key block named gen 3's key (8486b00); Security gen 8 CONDITIONS S1 now.md time (fixed in c27f6b4), S2 setup.json updated_at (5612f15, 6b3fe02). Fixed: setup.json key block to f962464 and gen 4's fingerprints, updated_at from date -u; pushes count added to the cost line.
+- 22:10 UTC re-checks by clone: JML gen 8 PASS (010595b), Security gen 8 PASS (a49f25a), Accountant gen 6 PASS (58255ac). Licence: three pass; ABP R1 only, waiting on Dinis's words in this session.
 
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
 - 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
