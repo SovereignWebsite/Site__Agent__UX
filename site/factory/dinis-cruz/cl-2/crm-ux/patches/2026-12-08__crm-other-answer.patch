@@ -1,7 +1,8 @@
 From 60a02010970bbcb7ae6885a698959eb64c0f15cd Mon Sep 17 00:00:00 2001
 From: "cl-2.crm.ux" <cl-2.crm.ux@dinis>
 Date: Tue, 8 Dec 2026 02:17:38 +0000
-Subject: [PATCH] crm: an "Other" answer, in your own words, on every decision
+Subject: [PATCH 1/2] crm: an "Other" answer, in your own words, on every
+ decision
 
 Dinis Cruz, 8 Dec 2026 ~02:07 UTC (relayed by cl-2.crm.conductor gen 3):
 "I should always have a sort of other option".
@@ -370,6 +371,53 @@ index 0940b8d..f5216e1 100644
    assert.equal(crm.decisionGraph(w, 'org-task0099').center.name, 'Write the glossary');
  });
  
+-- 
+2.43.0
+
+From c8484fac6cc3a82c53338a702f4be5619409dd36 Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.ux" <cl-2.crm.ux@dinis>
+Date: Tue, 8 Dec 2026 02:19:33 +0000
+Subject: [PATCH 2/2] crm: For you says when the answer was sent ("Sent at
+ HH:MM UTC: ...")
+
+The wording agreed with cl-2.crm.llm-dev for every write result, on the one
+form its vault-write patch does not touch (form.decide signs and sends through
+the append lane). browser-foryou checks it.
+
+Agent: cl-2.crm.ux@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDBby8QnoKSp7XL2ha
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crm/site/app.js              | 2 +-
+ crm/tests/browser-foryou.cjs | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/crm/site/app.js b/crm/site/app.js
+index acf9ac2..aefaa38 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -1665,7 +1665,7 @@ function wireActions() {
+       if (!w) { st.className = 'warn'; st.textContent = `Not sent: write your own words next to Other${k === 'choice' ? '' : ` (${k})`}.`; box?.focus(); return; } other[k] = w; }
+     try { st.className = 'muted small'; st.textContent = 'Signing and sending…'; const r = await ME.forYou(); const it = r.items.find((x) => x.id === id && x.decision);
+       if (!it) throw new Error('the question is gone'); const a = await ME.answerDecision(it.decision, { choice, other, text: f.querySelector('[data-note]').value }, me());
+-      st.className = 'small'; st.textContent = `Sent: ${Object.entries(a.choice).map(([k, v]) => `${k} ${v}${v === 'other' && a.other?.[k] ? ` (${a.other[k]})` : ''}`).join(', ') || 'your note'}, signed with your key. The agent that asked will act on it.`; f.querySelector('button').textContent = 'Answer again'; }
++      st.className = 'small'; st.textContent = `Sent at ${new Date().toISOString().slice(11, 16)} UTC: ${Object.entries(a.choice).map(([k, v]) => `${k} ${v}${v === 'other' && a.other?.[k] ? ` (${a.other[k]})` : ''}`).join(', ') || 'your note'}, signed with your key. The agent that asked will act on it.`; f.querySelector('button').textContent = 'Answer again'; }
+     catch (e) { st.className = 'warn'; st.textContent = 'Not sent: ' + e.message; } });
+   $('#basis-form')?.addEventListener('submit', (ev) => { ev.preventDefault(); if (!me()) return askName(); const person = $('#b-person').value, text = $('#b-text').value.trim();
+     ask(text ? 'Record this basis for email?' : 'Withdraw this basis for email?', () => basisFile(V, { person, text, by: me(), at: nowIso() })); });
+diff --git a/crm/tests/browser-foryou.cjs b/crm/tests/browser-foryou.cjs
+index 9e2d4cd..73ab01f 100644
+--- a/crm/tests/browser-foryou.cjs
++++ b/crm/tests/browser-foryou.cjs
+@@ -54,7 +54,7 @@ fs.mkdirSync(path.join(S, 'shots'), { recursive: true });
+   await p.fill(box, 'Teal, if we have it');
+   await p.click('form.decide button[type=submit]'); await p.waitForFunction(() => /Sent|Not sent/.test(document.querySelector('[data-decst]').textContent), null, { timeout: 30000 });
+   const answerText = await p.textContent('[data-decst]'); console.log('answer:', answerText);
+-  if (!/^Sent/.test(answerText.trim())) errs.push('the answer was not sent: ' + answerText.trim().slice(0, 80));
++  if (!/^Sent at \d\d:\d\d UTC: /.test(answerText.trim())) errs.push('the answer was not sent: ' + answerText.trim().slice(0, 80));
+   if (!/colour other \(Teal, if we have it\)/.test(answerText) || !/shape a/.test(answerText)) errs.push('Other: the signed answer does not carry choice and other: ' + answerText.trim().slice(0, 120));
+   await p.check('input[name="g-colour"][value="b"]');
+   if (!(await p.isDisabled(box))) errs.push('Other: the words box stays on after another option is chosen');
 -- 
 2.43.0
 

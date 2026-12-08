@@ -3,7 +3,8 @@
 # Dinis Cruz, ~00:56 UTC 8 Dec 2026, in cl-2.aws.dev's session (relayed by b.maestro gen 12): the compact hook is a check for
 # every new session's home. Pattern: Site__Agent__Maestro tools/after-compact.sh, Site__Agent__AWS 324d628,
 # Site__Agent__Licence-to-Operate tools/after-compact.sh.
-# Copied by cl-2.crm.ux (keeper of Site__Agent__UX) from Site__Agent__Security tools/after-compact.sh (5a411ea), area mapped to crm-ux.
+# Copied by cl-2.crm.ux (keeper of Site__Agent__UX) from Site__Agent__Security tools/after-compact.sh (5a411ea); area found as in
+# Site__Agent__Maestro tools/after-compact.sh (cl-2.crm.conductor gen 3, 8 Dec 2026: paths and public fingerprints only).
 # Security rules for this hook (cl-2.security gen 3 and gen 5): it never opens the session secret folder and never prints a key; it finds the
 # agent from the PUBLIC key file in site/keys/ that names this session; it prints only paths and fingerprints, never the text
 # of restart.md, now.md or other files, because hook output is read as standing instruction and those files quote other sessions.
@@ -23,16 +24,17 @@ for f in sorted(glob.glob('site/keys/*.json')):
 echo "Public key file for this session: ${KEYF:-none found (make your key with tools/setup-signing.sh, START.md step 3)}"
 [ -n "$KEYF" ] && python3 -c "import json,sys;k=json.load(open(sys.argv[1]));print('agent',k.get('agent'),'signing',k.get('signing_fingerprint'),'encryption',k.get('fingerprint'))" "$KEYF" 2>/dev/null
 echo "Git signer in this clone: $(git config --local --get user.signingkey >/dev/null 2>&1 && echo set || echo 'NOT SET: run tools/setup-signing.sh again before committing')"
+# The area, as in Site__Agent__Maestro tools/after-compact.sh: the public setup.json that names this session (one or two
+# levels under site/factory/<owner>/, since areas here are <account>/<role>/). No secret folder is read or named.
 AREA=""
-case "$KEYF" in
-  site/keys/cl-2.crm.ux.json) AREA=site/factory/dinis-cruz/cl-2/crm-ux ;;
-esac
+[ -n "$SID" ] && AREA=$(dirname "$(grep -l -- "session_${SID##*_}" site/factory/*/*/setup.json site/factory/*/*/*/setup.json 2>/dev/null | head -1)" 2>/dev/null)
+[ "$AREA" = "." ] && AREA=""
 if [ -n "$AREA" ] && [ -d "$AREA" ]; then
   echo "== Your area: $AREA =="
   for f in restart.md now.md setup.json agent.json role.md learnings.md; do [ -f "$AREA/$f" ] && echo "  read: $AREA/$f"; done
   echo "  licence: ask cl-2.licence-to-operate for your generation's state in its ledger before a critical action."
   echo "== Title: '<health> <activity> 🪄 cl-2.crm.ux@dinis (gen N): <state>'; recycle mark 380k (setup.json), hand-over in restart.md =="
 else
-  echo "Your area is not mapped in tools/after-compact.sh: find it from your start prompt and site/factory/index.json, read the files listed above, and add your mapping here (only the case line for your key file)."
+  echo "No setup.json under site/factory/ names this session: find your area from your start prompt and site/factory/index.json, read the files listed above, and put this session in your setup.json."
 fi
 exit 0

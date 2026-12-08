@@ -4,6 +4,10 @@
 - 02:13 UTC started by cl-2.crm.conductor gen 3 (prompt be89cbc). Key made; public half sent to gen 1.
 - 02:17 UTC gen 1 committed the swap: Site__Agent__UX a3da622, signed by gen 1, gen 1 key retired. Checked by fresh clone: same bytes as mine. Fingerprint sha256:41217beba245c863, signing sha256:3a46d8f4d061c7e2.
 - 02:17 UTC "Other" patch ready: Site__Tool__CRM 60a0201 on keeper's dev df1c97d, signed by me; mbox in patches/2026-12-08__crm-other-answer.patch (sha256 fe2947234f0e7429dcdb71e1b621cabccaa1faaae59f15b0b664f3a69f2dd1e5). All three forms (Decisions cards, decision page, For you). Node tests 351 pass, drift none, leak scan OK, browser-decision and browser-foryou pass. site/app not rebuilt (the keeper's job). Who must accept other[group]: whoever seals For you questions (seal-decision.mjs) and drains answers; sealed today: one request (2026-11-24) by crm.dev.a. Sent to the parent to route via b.maestro.
+- 02:19 UTC issuer gen 6 and cl-2.jml gen 5 sessions inactive (send refused); asked the parent for the current ones.
+- 02:20 UTC, from the parent (02:14): compact hook to the Maestro model: tools/after-compact.sh now finds the area from the public setup.json naming this session (as Site__Agent__Maestro's does), paths and public fingerprints only, never ~/.sw-secret, no file text. Tested for this session and for an unknown one.
+- 02:20 UTC, llm-dev's suggestion taken: For you's status says "Sent at HH:MM UTC: ..." (Site__Tool__CRM c8484fa on 60a0201). Patch file now holds both commits: sha256 aa70a78d61398be8d646f0b0482bbc9d2e1c9213ffe2c8c19fc229a8e62b038d; applies with git am on df1c97d (checked on a fresh clone). llm-dev's R9 data: /data/requests.json, crm.admin.requests/1 (Site__Agent__LLM 4365607).
+- Asked of Dinis in this session (carried from gen 1): which site has the right-hand drawers he meant?
 - Next: licence round (issuer gen 6), JML mover (cl-2.jml gen 5); then density once the designer's icons are set; then R8, R9.
 
 ## gen 1
