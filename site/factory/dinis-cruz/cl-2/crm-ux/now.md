@@ -3,7 +3,7 @@
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
 - 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
 - 21:10 UTC key made (sha256:a7958bb1d8711adc, signing sha256:a02932aca6d3313b); public JSON sent to gen 2.
-- 21:13 UTC gen 2 committed the swap: Site__Agent__UX f4105c3, signed by gen 2's key (verified by fresh clone with ssh-keygen against site/keys/retired/cl-2.crm.ux-gen2.json); same bytes as mine.
+- 21:10 UTC gen 2 committed the swap (f4105c3 dated 21:10:47; I verified it at 21:13): Site__Agent__UX f4105c3, signed by gen 2's key (verified by fresh clone with ssh-keygen against site/keys/retired/cl-2.crm.ux-gen2.json); same bytes as mine.
 - 21:12 UTC Site__Tool__CRM dev head d6e0660 (blackhat-eu's trusted-list patch); none of patches A to I has landed (last before it df1c97d).
 - 21:11 to 21:13 UTC walked the voicedebrief.ai/app/ workbench drawers (read only, 1440, 900, 390 px) and the live CRM Admin pages; reviewed llm-dev's drawer plan (Site__Agent__LLM a38c814). Flows: 2026-12-08__admin-drawers-density-flows.md. The workbench lies over the page at every width; no Escape; grip mouse only; focus not returned on close.
 - 21:15 UTC parent checked the swap and archived gen 2; designer gen 2 is session_01Kw9UwBbcYchSt2Kz8b1YGz; it puts my two questions (push or overlay; Ask and Feedback on Admin) to Dinis via blackhat-eu. Issuer gen 8 session refused my message (inactive); asked the parent for the current one.
@@ -13,7 +13,8 @@
 - 21:16 UTC issuer gen 9 opened my round (Site__Agent__Licence-to-Operate ae2ca6c); reviewers asked: cl-2.jml gen 7, cl-2.abp gen 5, cl-2.security gen 7, cl-2.accountant gen 5. ABP R1 needs Dinis's words in this session; gen 2's round closes unissued.
 - Cost line gen 3 (2026-12-08T21:17Z, get_session): 210,370 tokens in context; cost_usd 3.80 so far; no paid tools; pushes today (gen 3): 5 with that one; against the parent's quote of about 5 to 20 USD per working session: below its low end. Delivered by then: key swap, area to gen 3, workbench and Admin walk, drawer review taken by llm-dev (b930187), layout part to the designer. Recycle: hand-over in restart.md before 380k unless Dinis works with me.
 - 21:17 UTC Security gen 7 PASS (Site__Agent__Security 39e0833). Accountant gen 5 CONDITIONS (3a94bf4): C1 cost line, met above (22e1472, wording on the quote added here); guidance taken: cost_line and quote_rule in setup.json's budget.
-- Next: licence reviews (JML, ABP); replies from llm-dev and designer; Dinis's answers.
+- 21:18 UTC JML gen 7 CONDITIONS, none blocking (Site__Agent__JML 4a9ce51): J1 cost figures (in the cost line), J2 title now 🟡 🙋 while I wait on Dinis (CLAUDE.md: 🟣 is for onboarding only; set-up is done), J3 swap time corrected above. ABP gen 5 CONDITIONS, R1 only (Site__Agent__ABP e1ef3d4); guidance taken: role.md's R14 line says "even with Dinis's yes". Issuer gen 9 published all four (a955976).
+- Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
 - 02:13 UTC started by cl-2.crm.conductor gen 3 (prompt be89cbc). Key made; public half sent to gen 1.
