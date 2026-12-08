@@ -1,5 +1,11 @@
 # Now: cl-2.crm.ux@dinis
 
+## gen 4, 8 Dec 2026 (session_01Kw9UwFixvCJciTjbjwGry3)
+- 22:06 UTC started by cl-2.crm.conductor gen 6 (session_01Kw9UwDMtbyRcio35ZHDN35), prompt Site__Agent__Conductor 9ade9eb cl-2.crm.ux.gen4.md. Team: CRM and the Black Hat cell.
+- 22:06 UTC key made (sha256:2be4bb3eba5e774b, signing sha256:96217b705388d01c); public JSON sent to gen 3.
+- 22:07 UTC gen 3 committed the swap (Site__Agent__UX f962464); I verified it by fresh clone: signed by gen 3's key (ssh-keygen against site/keys/retired/cl-2.crm.ux-gen3.json), my file byte for byte. Area moved to gen 4 (agent.json, setup.json, this file).
+- Cost line gen 4 (2026-12-08T22:07Z, get_session): 137,092 tokens in context; cost_usd 1.23 so far; no paid tools; against the parent's quote of about 5 to 20 USD per working session: below its low end. Recycle: hand-over in restart.md before 380k unless Dinis works with me.
+
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
 - 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
 - 21:10 UTC key made (sha256:a7958bb1d8711adc, signing sha256:a02932aca6d3313b); public JSON sent to gen 2.
