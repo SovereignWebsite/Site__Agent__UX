@@ -54,7 +54,7 @@
   "fingerprint": "sha256:a7958bb1d8711adc",
   "signing_fingerprint": "sha256:a02932aca6d3313b"
  },
- "title": "<health> <activity> 🪄 cl-2.crm.ux@dinis (gen 3): <state> (🟣 until licensed, per the gen 3 start prompt)",
+ "title": "<health> <activity> 🪄 cl-2.crm.ux@dinis (gen 3): <state> (🟣 only while onboarding, then 🟢, or 🟡 🙋 while waiting on Dinis: parent's correction 794fad6)",
  "wake": "on demand only: a message from Dinis in this session, my parent, my teammates or a reviewer; no scheduled task",
  "budget": {
   "owner": "Dinis Cruz",
