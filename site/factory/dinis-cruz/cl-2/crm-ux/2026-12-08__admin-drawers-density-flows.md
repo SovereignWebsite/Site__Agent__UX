@@ -156,3 +156,33 @@ Code that starts from a vault never runs on the origin that holds vault keys and
 - **E2 Try (vault-loaded code and variants):** such an experiment opens in a sandboxed frame with an opaque origin (sandbox without allow-same-origin) or on another origin; it gets only the data the page passes to it by message, never a token or key. The page says so in one line on the tag: "Experiment, runs apart from your vault keys".
 - **E4 Promote:** only as signed, versioned files in the repository (the /latest/ and /vN/ folders, R14), reviewed like any other change; never by copying vault code onto the main origin.
 - Experiments that are plain repository code (no vault code) keep E2 as written in section 8.
+
+## 10. Folded in: cl-2.crm.sherpa's walk 01 (Site__Agent__Sherpa ea61144, R18; relayed by the parent ~21:24 UTC)
+
+Sherpa walked v0.1.306 at 390 and 320 px on the demo vault. S2 is my R8 (patch H) and S5 my R4 (patch D), both not live. The rest, as flows:
+
+### Find a person (S1, S3) — before P1
+| Flow | He wants to | Does | Done when |
+|---|---|---|---|
+| P0 Find | reach one person fast on his phone | Contacts: a search box at the top, filtering name, company and email as he types (input type search, label "Find a contact"); rows one line from 641 px (R8), compact cards below; Priority filter (section 9) beside it | one name found in two taps; 22 contacts no longer a 5,661 px scroll |
+| | from Today's "N people" tile | the tile and the People tab open Contacts directly; the People stub goes | no stub page |
+
+### Decide and move on (S4, S5, S6)
+| Flow | He wants to | Does | Done when |
+|---|---|---|---|
+| X1 Choose | answer a decision | picks an option, or Other with text (R4) | one tap or a short text |
+| X2 Note | add why | the note field sits inside the "Record this decision?" confirm (also above, kept in sync) | choosing first and noting after works without Cancel |
+| X3 Next step | have the answer change the record | the confirm shows "Next step" prefilled from the option (its consequence, owner, due date), editable, and "Move stage to <stage>" when the option says so | after Write, the company's next step and stage match the answer; nothing stays "Find the right person" by mistake |
+
+### Log a follow-up and set the next one (S7, S8)
+| Flow | He wants to | Does | Done when |
+|---|---|---|---|
+| L1 Log | record what happened | "What happened" focused; What has no preselected kind (or the kind of the button tapped: "Log a call" sets call); the confirm says the kind in words | a call is never written as email |
+| L2 Next | leave the overdue list | in the same confirm: "What is the next step, and when?" prefilled with the current one, date empty when overdue | after Write the lead leaves Today's overdue list, in one flow |
+
+### Open an invitation (S9, S10, S11), for the designer on S9's layout
+| Flow | Invitee wants to | On /app/#/me | Done when |
+|---|---|---|---|
+| I1 Start | make a key | the name box and "Make my key" on the first screen at 320 x 568 px; the passkey paragraph folded under "How this works" | both above the fold on an iPhone SE |
+| I2 Know where | not be confused by a vault picker | no "Vault: Demo" picker until a vault is open; "No vault yet" in its place | the bar matches the page |
+| I3 Only the steps | finish the three steps | owner settings (How it looks, Built-in for owners, Design, Theme, Requests, Keep your vaults, Log out) move under Menu for owners; the invitation page shows the three steps only | an invitee sees three steps and nothing else |

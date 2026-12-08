@@ -19,6 +19,7 @@
 - 21:19 UTC parent relayed Dinis's brain dump (R13 to R17, Site__Agent__Conductor 28cff88). Folded R13 (Experiments page, E1 to E4), R15 (one person view P1 to P5, sessions as aggregators) and R17 (two users of the vault, S1 to S4) into the flows file, section 8.
 - 21:21 UTC read Dinis's brain dump verbatim (Site__Agent__CRM 763af0a); flows file section 9 adds Admin A6 messages (append lane), A7 articles, A8 where we are (Explorer steps), A9 features; contact card in the licence image style, priority contacts, session vs conversation contacts, Record a debrief; experiments with 2 or 3 variants and vault-loaded code.
 - 21:23 UTC security addendum F-B1 (8cbaaab) folded into experiments: vault-loaded code only in an opaque-origin sandbox or another origin, data by message, never tokens; promotion only as signed versioned files.
+- 21:24 UTC sherpa's walk 01 (Site__Agent__Sherpa ea61144, R18) folded in: section 10, P0 find (search, no People stub), X1 to X3 decide with next step prefilled and the note in the confirm, L1 and L2 follow-up kind and next step in one flow, I1 to I3 invitation (S9 layout to the designer).
 - Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
