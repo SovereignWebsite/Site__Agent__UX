@@ -186,3 +186,21 @@ Sherpa walked v0.1.306 at 390 and 320 px on the demo vault. S2 is my R8 (patch H
 | I1 Start | make a key | the name box and "Make my key" on the first screen at 320 x 568 px; the passkey paragraph folded under "How this works" | both above the fold on an iPhone SE |
 | I2 Know where | not be confused by a vault picker | no "Vault: Demo" picker until a vault is open; "No vault yet" in its place | the bar matches the page |
 | I3 Only the steps | finish the three steps | owner settings (How it looks, Built-in for owners, Design, Theme, Requests, Keep your vaults, Log out) move under Menu for owners; the invitation page shows the three steps only | an invitee sees three steps and nothing else |
+
+## 11. Folded in: cl-2.crm.sherpa's walk 02 (Site__Agent__Sherpa 1a128ba, 2968b59; R22, Site__Agent__Conductor 8e4550e; relayed ~21:27 UTC)
+
+### Ask (S12 to S14), with llm-dev gen 3
+| Flow | He wants to | In the Ask drawer | Done when |
+|---|---|---|---|
+| D1a Know what Ask can do here | not be offered what cannot work | the head says in one line what answers here: "Answers by searching the site's data" when no built-in model exists (Safari, his iPhone); the "Download the browser's model" button shows only where the browser offers one | on iPhone Safari no download button, and the line says search |
+| D1b Ask from where he is | get an answer about the page or vault he is in | sources ticked by context: in the demo, the demo first; site and team records only when ticked, and answered in a separate labelled part ("From the site's team records, read <date>") | "Which decisions are waiting on me?" in the demo names the demo's own decision first |
+| D1c Send the question | ask without hunting for a button | Enter sends, Shift+Enter makes a new line; a Send button beside the box (not 600 px below) | on iPhone 13 the box and Send share the first screen of the drawer |
+
+Stale data (S13 showed cl-1 decisions due 2 to 4 Dec): every answer built from a data file says its read time, as the designer's "read 6 days ago" flag does on Admin.
+
+### Invitation, step 2 (S15 to S17)
+| Flow | Invitee wants to | On /app/#/me | Done when |
+|---|---|---|---|
+| I4 Send the key to the right person | know where it goes | "Send by email" fills the inviter's address from the invitation; if none, the page says "Send this to <inviter's name>, who invited you" | no mail opens with an empty To |
+| I5 Send something short | not paste a wall of code | the message is two lines and a short link or code; the full key is reached from it; the QR stays for in person | the WhatsApp message fits one phone screen |
+| I6 Try it in the demo safely | try the invitation without changing the demo | in the demo, making a key does not replace the walkthrough user; if it must, Today says "The demo now shows you, <name>, as a new team member" with "Back to Owner A" | Today in the demo is as before, or says why not |
