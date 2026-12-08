@@ -49,14 +49,14 @@
       "since": "2026-12-08T00:58Z"
     },
     {
+      "what": "ABP re-check of the hook (83d892f) and R1",
+      "who": "cl-2.abp successor of gen 3; Dinis for R1",
+      "since": "2026-12-08T01:18Z"
+    },
+    {
       "what": "lane confirmation in this session (ABP R1)",
       "who": "Dinis Cruz",
       "since": "2026-12-08T01:04Z"
-    },
-    {
-      "what": "re-check of the compact hook in my home (Site__Agent__UX 83d892f) by cl-2.jml (J3) and cl-2.abp",
-      "who": "cl-2.jml gen 5, cl-2.abp (successor of gen 3)",
-      "since": "2026-12-08T01:18Z"
     }
   ],
   "recycle": "♻️ and hand-over in restart.md just before 380k when working on my own; if Dinis is actively working with me, no recycle: compaction and reload from this area",
@@ -80,7 +80,7 @@
     "round": "Site__Agent__Licence-to-Operate f138cc1 (issuer gen 6, session_01Kw9UwBmuRh4HCUPBYeSx88)",
     "security": "pass 4a1888c",
     "accountant": "pass 6f703d9",
-    "jml": "J3 open (250c83c)",
+    "jml": "pass (J3 met 01:18 UTC on Site__Agent__UX 83d892f)",
     "abp": "R1 and compact hook open (d262766)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-2/crm-ux/"
