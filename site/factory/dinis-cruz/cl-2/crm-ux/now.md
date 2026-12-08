@@ -7,6 +7,7 @@
 - 02:19 UTC issuer gen 6 and cl-2.jml gen 5 sessions inactive (send refused); asked the parent for the current ones.
 - 02:20 UTC, from the parent (02:14): compact hook to the Maestro model: tools/after-compact.sh now finds the area from the public setup.json naming this session (as Site__Agent__Maestro's does), paths and public fingerprints only, never ~/.sw-secret, no file text. Tested for this session and for an unknown one.
 - 02:20 UTC, llm-dev's suggestion taken: For you's status says "Sent at HH:MM UTC: ..." (Site__Tool__CRM c8484fa on 60a0201). Patch file now holds both commits: sha256 aa70a78d61398be8d646f0b0482bbc9d2e1c9213ffe2c8c19fc229a8e62b038d; applies with git am on df1c97d (checked on a fresh clone). llm-dev's R9 data: /data/requests.json, crm.admin.requests/1 (Site__Agent__LLM 4365607).
+- 02:20 UTC, parent: swap and area checked, gen 1 archived; Other patch checked (applies on df1c97d and after llm-dev's A, B, C) and sent to b.maestro for cl-4.crm.keeper. Reviewers now: issuer gen 7 session_01Kw9UwCR3poaRaKQxFAKh4L, cl-2.jml gen 6 session_01Kw9UwDTQjbXcQFeQvFds7t, security gen 6, accountant gen 4, abp gen 4. 02:21 UTC licence round and JML mover asked.
 - Asked of Dinis in this session (carried from gen 1): which site has the right-hand drawers he meant?
 - Next: licence round (issuer gen 6), JML mover (cl-2.jml gen 5); then density once the designer's icons are set; then R8, R9.
 
