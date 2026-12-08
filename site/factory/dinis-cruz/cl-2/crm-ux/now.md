@@ -1,4 +1,12 @@
-# Now: cl-2.crm.ux@dinis gen 1
+# Now: cl-2.crm.ux@dinis
+
+## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
+- 02:13 UTC started by cl-2.crm.conductor gen 3 (prompt be89cbc). Key made; public half sent to gen 1.
+- 02:17 UTC gen 1 committed the swap: Site__Agent__UX a3da622, signed by gen 1, gen 1 key retired. Checked by fresh clone: same bytes as mine. Fingerprint sha256:41217beba245c863, signing sha256:3a46d8f4d061c7e2.
+- 02:17 UTC "Other" patch ready: Site__Tool__CRM 60a0201 on keeper's dev df1c97d, signed by me; mbox in patches/2026-12-08__crm-other-answer.patch (sha256 fe2947234f0e7429dcdb71e1b621cabccaa1faaae59f15b0b664f3a69f2dd1e5). All three forms (Decisions cards, decision page, For you). Node tests 351 pass, drift none, leak scan OK, browser-decision and browser-foryou pass. site/app not rebuilt (the keeper's job). Who must accept other[group]: whoever seals For you questions (seal-decision.mjs) and drains answers; sealed today: one request (2026-11-24) by crm.dev.a. Sent to the parent to route via b.maestro.
+- Next: licence round (issuer gen 6), JML mover (cl-2.jml gen 5); then density once the designer's icons are set; then R8, R9.
+
+## gen 1
 
 ## 8 Dec 2026, 00:58 UTC (setup commit cdcf375; times there corrected to date -u)
 - Started 00:56 UTC by cl-2.crm.conductor gen 2. Key published d992b04 (sha256:7d9745d17d0a627e, signing sha256:001b8d351cf3b060). Area set up.

@@ -1,0 +1,375 @@
+From 60a02010970bbcb7ae6885a698959eb64c0f15cd Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.ux" <cl-2.crm.ux@dinis>
+Date: Tue, 8 Dec 2026 02:17:38 +0000
+Subject: [PATCH] crm: an "Other" answer, in your own words, on every decision
+
+Dinis Cruz, 8 Dec 2026 ~02:07 UTC (relayed by cl-2.crm.conductor gen 3):
+"I should always have a sort of other option".
+
+- Model: answerFiles takes option "other" (unless the decision has its own
+  option of that id) only with the decider's words as the note; it moves no
+  lead and no task. checkCrm accepts it and refuses one with no words.
+  answerLabel(d) gives the label for the pages.
+- Decisions tab, "Waiting for you" cards: "Other: say it in your own words"
+  under the option buttons; refused while empty.
+- Decision page (decisionPanel): the same, under the options; the confirm
+  step shows "You answered: Other." and the words; afterwards "Decided:
+  Other: <words>".
+- For you: each group gets a last radio "Other" with a words box, off until
+  Other is chosen, then required. The signed answer keeps its shape and adds
+  other[group] only when a group is "other".
+- Tests: decisions.test.mjs, tasks.test.mjs, browser-decision.cjs (cards and
+  page, 390 and 1440), browser-foryou.cjs. Node 351 pass; drift none; leak
+  scan OK.
+
+Who must accept other[group]: whoever seals For you questions with
+crm/tools/seal-decision.mjs and reads the answers (drain-inbox.py writes the
+whole request to its out folder, so other[group] is kept; its one-line print
+shows only the free text). Sealed today: one request, 2026-11-24, by
+crm.dev.a. site/app/ is not rebuilt here: the keeper rebuilds it.
+
+Agent: cl-2.crm.ux@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDBby8QnoKSp7XL2ha
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crm/model/crm.mjs              | 23 +++++++++++++++++-
+ crm/site/app.js                | 44 ++++++++++++++++++++++++++--------
+ crm/site/me.js                 | 10 +++++---
+ crm/site/style.css             | 10 ++++++++
+ crm/tests/browser-decision.cjs | 35 +++++++++++++++++++++++++++
+ crm/tests/browser-foryou.cjs   | 16 +++++++++++--
+ crm/tests/decisions.test.mjs   | 22 +++++++++++++++++
+ crm/tests/tasks.test.mjs       |  4 ++++
+ 8 files changed, 148 insertions(+), 16 deletions(-)
+
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index 2d6111d..e5fb67a 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -1628,7 +1628,8 @@ export function checkDecision(v, d) {
+   if (d.context != null && !Array.isArray(d.context)) e.push(`${where}: context must be a list`);
+   if (d.blocks != null && !Array.isArray(d.blocks)) e.push(`${where}: blocks must be a list`);
+   if (d.due != null && decisionDueAt(d) == null) e.push(`${where}: due must be yyyy-mm-dd or an ISO time`);
+-  if (d.answer != null && (!ids.includes(d.answer.option) || !ISO.test(d.answer.at || '') || !d.answer.by)) e.push(`${where}: the answer needs an option, by and at`);
++  if (d.answer != null && (!(ids.includes(d.answer.option) || isOtherAnswer(d, d.answer.option)) || !ISO.test(d.answer.at || '') || !d.answer.by)) e.push(`${where}: the answer needs an option, by and at`);
++  if (d.answer != null && isOtherAnswer(d, d.answer.option) && !String(d.answer.note || '').trim()) e.push(`${where}: an Other answer needs the decider's words as its note`);
+   if (d.answer?.source != null && (!String(d.answer.source.words || '').trim() || !SESSION_LINK.test(d.answer.source.session || ''))) e.push(`${where}: an answer's source needs the words and a session link`);
+   if (d.priority != null) e.push(...priorityProblems(d.priority).map((m) => `${where}: priority ${m}`));
+   // cl-1.crm.decisions, 1 Dec 2026 (proposal 1): optional fields, so every older record stays valid.
+@@ -1690,10 +1691,30 @@ const answerSource = (source) => {
+ };
+ const answerRecord = (d, { option, note, by, at, source }) =>
+   ({ ...d, answer: { option, ...(String(note).trim() ? { note: String(note).trim().slice(0, 500) } : {}), by, at, ...answerSource(source) } });
++// "Other" (Dinis Cruz, 8 Dec 2026 ~02:07 UTC, relayed by cl-2.crm.conductor: "I should always have a sort of other
++// option"): every decision can be answered in the decider's own words. It is recorded as option 'other' (unless the
++// decision has an option of that id) with the words as the note, which it needs; it moves no lead or task, since no
++// option's "then" was chosen. By cl-2.crm.ux@dinis, 8 Dec 2026.
++export const OTHER_OPTION = 'other';
++const isOtherAnswer = (d, option) => option === OTHER_OPTION && !(d.options || []).some((o) => o?.id === OTHER_OPTION);
++// The label of a decision's answer, for the pages: the option's label, or "Other" for an answer in the decider's words.
++export function answerLabel(d) {
++  if (!d?.answer) return null;
++  if (isOtherAnswer(d, d.answer.option)) return 'Other';
++  return (d.options || []).find((o) => o?.id === d.answer.option)?.label ?? null;
++}
++function answerOtherFiles(v, d, key, { note, by, at, source }) {
++  if (!String(note || '').trim()) throw new Error('an Other answer needs your own words');
++  if (!by) throw new Error('an answer needs who gave it');
++  if (!(at = wIso(at))) throw new Error('needs the time, as an ISO time');
++  const rec = answerRecord(d, { option: OTHER_OPTION, note, by, at, source });
++  return [{ path: decisionPath(v, key), record: rec, text: JSON.stringify(rec, null, 2) + '\n' }];
++}
+ export function answerFiles(v, org, { option, note = '', by, at, source }) {
+   const d = decisionFor(v, org);
+   if (!d) throw new Error(`no decision for ${org}`);
+   if (d.closed) throw new Error(`${org} is closed (${d.closed.reason}); it cannot be answered`);
++  if (isOtherAnswer(d, option)) return answerOtherFiles(v, d, d.task || org, { note, by, at, source });
+   if (d.task) return answerTaskFiles(v, d, { option, note, by, at, source });
+   const opt = (d.options || []).find((o) => o.id === option);
+   if (!opt) throw new Error(`unknown option ${option}`);
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 3f7f424..acf9ac2 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -4,7 +4,7 @@
+ // person's own keys, in this browser only (vault.js); remembered keys are sealed to this browser's
+ // own key with the Email Cell's pki.js keep/recall, unedited.
+ // By crm.dev.a@AgentiCCells.dinis, 2026-11-23. Apache-2.0.
+-import { nextForYou, challengedDecisions, decisionFor, answerFiles, decisionGraph, decisionQueue, decisionDueAt, sectionsFor, crmWarnings, dashboard, filterBoard, BOARD_FILTERS, peopleByType, hotList, onboardingFile, ONBOARDING_STAGES, WAITS, newCaseId } from './crm.mjs';
++import { nextForYou, challengedDecisions, decisionFor, answerFiles, answerLabel, OTHER_OPTION, decisionGraph, decisionQueue, decisionDueAt, sectionsFor, crmWarnings, dashboard, filterBoard, BOARD_FILTERS, peopleByType, hotList, onboardingFile, ONBOARDING_STAGES, WAITS, newCaseId } from './crm.mjs';
+ import { personalVaultFiles, readPersonal, checkPersonal, browserFile, browserActive, keychainFile, rotatePersonalFiles, movedFiles } from './crm.mjs';
+ import { readVault, checkCrm, leadBoard, followUps, company, contacts, unlinkedThreads, linkFile, companyFiles, personFile, newVaultFiles, newId, KINDS, actionFile, leadEditFile, timeline, ACTION_KINDS, importFiles, IMPORT_COLUMNS, theDay, FOLLOW_UP_DAYS, keyRecord, keyFile, personKey, nudgeWarning, outbox, outboxDraftFile, approvalFile, gmailMeta, sentOnDay, emailBasis, basisFile, draftBasisProblems, BASIS_MAX, DAY } from './crm.mjs';
+ import { messageOf, problems as gmailProblems, MAX_PER_DAY } from './gmail-send.js'; // the Gmail tool's sending rules, unedited (crm/vendor/gmail-send/)
+@@ -318,9 +318,17 @@ function decisionGraphSvg(g) {
+     ${pos.map((n) => `<circle class="node n-${esc(n.type)}" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="9"/><text class="t-node" x="${n.x.toFixed(1)}" y="${(n.y + (n.y < cy ? -14 : 24)).toFixed(1)}" text-anchor="middle">${label(n.name)}</text>`).join('')}
+   </svg><figcaption class="small muted">${g.owner ? `Owner: ${esc(g.owner)}. ` : ''}${g.blocks.length ? `Waiting on it: ${g.blocks.map((b) => esc(b.name)).join(', ')}.` : 'Nobody listed as waiting on it.'}</figcaption></figure>`;
+ }
++// "Other: say it in your own words" (Dinis Cruz, 8 Dec 2026 ~02:07 UTC: "I should always have a sort of other option"),
++// on the decision's page and on each card under Decisions. Nothing is recorded until "Record my answer" is pressed, and
++// never with the box empty. By cl-2.crm.ux@dinis, 8 Dec 2026.
++const otherWords = ({ id, submit }) => `<details class="d-other"><summary>Other: say it in your own words</summary>
++  <label for="${esc(id)}">Your answer, in your own words <span class="muted small">(up to 500 characters)</span></label>
++  <textarea id="${esc(id)}" class="d-other-words" maxlength="500" rows="3"></textarea> ${submit}</details>`;
++const NO_WORDS = 'Write your answer in the box first: nothing is recorded without it.';
+ function decisionPanel(key, d) {
+   const opt = (id) => (d.options || []).find((o) => o.id === id);
+-  const answered = d.answer && opt(d.answer.option), closed = !answered && d.closed;
++  const label = answerLabel(d), answered = d.answer && label != null ? (opt(d.answer.option) || { id: OTHER_OPTION, label }) : null, closed = !answered && d.closed;
++  const isOther = answered && !opt(d.answer.option), withOther = !opt(OTHER_OPTION);
+   const ctx = (d.context || []).filter((x) => String(x).trim());
+   const CLOSED = { stale: 'Closed as stale', merged: 'Merged', withdrawn: 'Withdrawn by its asker' };
+   const into = closed && d.closed.into ? decisionFor(V, d.closed.into) : null;
+@@ -329,11 +337,12 @@ function decisionPanel(key, d) {
+     <p class="d-question">${esc(d.question)}</p>
+     ${d.due && !answered && !closed ? (decisionDueAt(d) < NOW ? `<p class="small warn"><span class="badge q-overdue">Overdue</span> needed by ${esc(dueLabel(d.due))}</p>` : `<p class="small muted">Needed by ${esc(dueLabel(d.due))}</p>`) : ''}
+     ${d.if_you_wait && !answered && !closed ? `<p class="d-wait"><strong>If you wait:</strong> ${esc(d.if_you_wait)}</p>` : ''}
+-    ${answered ? `<p class="d-answer">Decided: <strong>${esc(answered.label)}</strong>${d.answer.note ? ` · ${esc(d.answer.note)}` : ''} <span class="small muted">by ${esc(d.answer.by)}, ${esc(shortDay(d.answer.at))}</span></p>${d.answer.source ? `<blockquote class="d-source">${esc(d.answer.source.words)}<footer class="small muted">Given in ${esc(d.answer.source.session)}${d.answer.source.event ? `, event ${esc(d.answer.source.event)}` : ''}</footer></blockquote>` : ''}` : ''}
++    ${answered ? `<p class="d-answer">Decided: <strong>${esc(answered.label)}</strong>${d.answer.note ? `${isOther ? ': ' : ' · '}${esc(d.answer.note)}` : ''} <span class="small muted">by ${esc(d.answer.by)}, ${esc(shortDay(d.answer.at))}</span></p>${d.answer.source ? `<blockquote class="d-source">${esc(d.answer.source.words)}<footer class="small muted">Given in ${esc(d.answer.source.session)}${d.answer.source.event ? `, event ${esc(d.answer.source.event)}` : ''}</footer></blockquote>` : ''}` : ''}
+     ${closed ? `<p class="d-answer">${esc(CLOSED[d.closed.reason] || 'Closed')}${d.closed.into ? `: see <a href="${esc(decisionHref(d.closed.into))}">${esc(into?.question || d.closed.into)}</a>` : ''}${d.closed.note ? ` · ${esc(d.closed.note)}` : ''} <span class="small muted">by ${esc(d.closed.by)}, ${esc(shortDay(d.closed.at))}. Not an answer.</span></p>` : ''}
+     ${closed ? '' : `<form id="decide" data-org="${esc(key)}" class="d-options" autocomplete="off">
+       ${answered ? '' : `<label class="d-note">A note with your answer (optional; write it before you choose) <input id="d-note" maxlength="500" placeholder="for example: yes, but only after the rotation"></label>`}
+       ${(d.options || []).map((o, i) => `<button type="submit" name="option" value="${esc(o.id)}" class="d-opt d-opt-${i === 0 ? 'first' : i === 1 ? 'second' : 'other'}${o.id === d.recommendation ? ' recommended' : ''}${answered && answered.id === o.id ? ' chosen' : ''}"><span class="d-label">${esc(o.label)}</span>${o.then ? `<span class="d-then">${esc(o.then)}</span>` : ''}${o.id === d.recommendation ? '<span class="d-rec">recommended</span>' : ''}</button>`).join('')}
++      ${withOther ? otherWords({ id: 'd-other', submit: `<button type="submit" name="option" value="${OTHER_OPTION}">Record my answer</button>` }) : ''}
+       <p id="d-error" class="warn" role="alert"></p>
+     </form>`}
+     ${d.why ? `<h2>Why the recommendation</h2><p>${esc(d.why)}</p>` : ''}
+@@ -492,7 +501,8 @@ async function forYouPage() {
+     ${it.answered ? '<p class="added-note">You answered this from this browser. Answer again to change it.</p>' : ''}
+     <p>${esc(d.why || '')}</p>
+     <form class="open decide" data-dec="${esc(d.id)}" autocomplete="off">
+-    ${[...groups].map(([k, opts]) => `<fieldset><legend>${esc(k === 'choice' ? 'Choose one' : k[0].toUpperCase() + k.slice(1))}</legend>${opts.map((o) => `<label class="option"><input type="radio" name="g-${esc(k)}" value="${esc(o.letter)}" required> <strong>${esc(o.letter)})</strong> ${esc(o.text)}</label>`).join('')}</fieldset>`).join('')}
++    ${[...groups].map(([k, opts]) => `<fieldset><legend>${esc(k === 'choice' ? 'Choose one' : k[0].toUpperCase() + k.slice(1))}</legend>${opts.map((o) => `<label class="option"><input type="radio" name="g-${esc(k)}" value="${esc(o.letter)}" required> <strong>${esc(o.letter)})</strong> ${esc(o.text)}</label>`).join('')}
++      <label class="option fy-other"><input type="radio" name="g-${esc(k)}" value="other" required> Other</label> <label class="fy-other-words">In your own words <input type="text" data-other="${esc(k)}" maxlength="500" disabled></label></fieldset>`).join('')}
+     ${d.recommendation ? `<details><summary>The recommendation</summary><p>${esc(typeof d.recommendation === 'string' ? d.recommendation : JSON.stringify(d.recommendation))}</p></details>` : ''}
+     ${(d.links || []).length ? `<details><summary>Evidence (${d.links.length} ${d.links.length === 1 ? "link" : "links"})</summary><ul>${d.links.map((l) => `<li><a href="${esc(l)}" rel="noopener" target="_blank">${esc(l.replace(/^https:\/\//, ''))}</a></li>`).join('')}</ul></details>` : ''}
+     <label>Anything to add <span class="muted">(optional)</span> <textarea rows="2" data-note="${esc(d.id)}"></textarea></label>
+@@ -763,6 +773,7 @@ function decisionsPage() {
+   ${q.length ? `<ul class="d-cards">${q.map((x) => `<li class="d-card-wrap"><p class="d-top">${x.d.one_way ? '<span class="badge">One way</span> ' : ''}<span class="badge d-tier t-${esc(x.tier)}">${tier(x.tier)}</span> ${dueText(x)} <a class="small" href="${esc(decisionHref(x.id))}">Open the decision</a></p>
+     <h3 class="d-q">${esc(dTitle(x.d))}</h3>${x.d.why ? `<p class="small">${esc(x.d.why)}</p>` : ''}
+     <p class="d-opts">${(x.d.options || []).map((o) => `<button type="button" class="${o.id === x.d.recommendation ? 'you-primary' : 'quiet'}" data-answer-dec="${esc(x.id)}" data-option="${esc(o.id)}">${esc(o.label)}</button>`).join(' ')}</p>
++    ${(x.d.options || []).some((o) => o.id === OTHER_OPTION) ? '' : `<form class="d-other-form" data-other-dec="${esc(x.id)}" autocomplete="off">${otherWords({ id: `d-other-${x.id}`, submit: '<button type="submit">Record my answer</button>' })}<p class="warn small" role="alert"></p></form>`}
+     <details class="record"><summary>Show the record</summary><p class="small mono">${esc(x.id)}${x.d.decider ? ` · decider ${esc(x.d.decider)}` : ''}${x.d.asked_by ? ` · asked by ${esc(x.d.asked_by)}` : ''}${(x.d.refs || []).length ? ` · refs ${x.d.refs.map(esc).join(', ')}` : ''}</p></details></li>`).join('')}</ul>` : '<p class="muted">Nothing waits for you.</p>'}</section>
+   ${(() => { const ch = challengedDecisions(V); return ch.length ? `<section class="challenged" aria-labelledby="h-ch"><h2 id="h-ch">Challenged since you answered <b>${ch.length}</b></h2><ul class="d-cards">${ch.map((c) => `<li class="d-card"><p class="d-top"><span class="badge">${esc(c.label)}</span></p><h3 class="d-q"><a href="${esc(decisionHref(c.id))}">${esc(dTitle(decisionFor(V, c.id) || { question: c.title }))}</a></h3>${c.challenges[0] ? `<p class="small">Challenged by ${esc(c.challenges[0].by)}: ${esc(String(c.challenges[0].text).split('\n')[0])}</p>` : ''}<details class="record"><summary>Show the record</summary><p class="small mono">${esc(c.id)} · ${esc(c.state)} · ${c.challenges.map((x) => esc(x.id)).join(', ')}</p></details></li>`).join('')}</ul></section>` : ''; })()}
+   ${delegated.length ? `<section class="decided-for-you" aria-labelledby="h-for"><h2 id="h-for">Decided for you <b>${delegated.length}</b></h2><ul class="d-cards">${delegated.map((d) => { const o = (d.options || []).find((y) => y.id === d.delegated.option);
+@@ -1198,14 +1209,15 @@ function askAnswer(org, option, note) {
+   // owner just because nobody said who is at the keyboard (cl-1.crm.decisions, 1 Dec 2026). The demo keeps Owner A.
+   const by = myName() || (MODE === 'demo' ? 'Owner A' : '');
+   if (!by) { const e = $('#d-error'); if (e) e.textContent = 'Say who you are first (your name, top right); an answer is recorded with it.'; else alert('Say who you are first (your name, top right); an answer is recorded with it.'); return; }
+-  const d = decisionFor(V, org), o = (d?.options || []).find((x) => x.id === option), lead = V.leads.find((l) => l.org === org);
++  const d = decisionFor(V, org), lead = V.leads.find((l) => l.org === org);
++  const o = (d?.options || []).find((x) => x.id === option) || (option === OTHER_OPTION ? { id: OTHER_OPTION, label: 'Other' } : null), other = o && !(d?.options || []).includes(o);
+   let files = null, err = null;
+   try { files = answerFiles(V, org, { option, note, by, at: nowIso() }); } catch (e) { err = e; }
+   ask('Record this decision?', () => { if (err) throw err; return files; }, (() => {
+     const to = files && files.find((f) => f.path.startsWith('crm/leads/'))?.record?.stage;
+     return `<p><strong>You answered: ${esc(o?.label || option)}.</strong>${o?.then ? ` ${esc(o.then)}.` : ''}</p>`
+       + (lead && to && to !== lead.stage ? `<p>The lead moves from ${esc(stageName(lead.stage))} to ${esc(stageName(to))}.</p>` : '')
+-      + `<p>${note ? `Your note: ${esc(note)}` : 'No note.'}</p>`
++      + (other ? `<p>Your words: ${esc(note)}</p><p class="small muted">No option's next step is taken: whoever asked reads your words and acts on them.</p>` : `<p>${note ? `Your note: ${esc(note)}` : 'No note.'}</p>`)
+       + `<p class="small muted">${MODE === 'demo' && !myName() ? 'Recorded as yours (Owner A in the demo).' : `Recorded by ${esc(by)}.`}</p>`;
+   })());
+ }
+@@ -1631,17 +1643,29 @@ function wireActions() {
+   $('#edit-hot')?.addEventListener('submit', (ev) => { ev.preventDefault(); ask('Change this case?', () => onboardingFile(V, ev.target.dataset.case, { stage: $('#h-stage').value, waits: $('#h-waits').value, next_step: $('#h-next').value.trim(), next_step_due: $('#h-due').value, by: me(), at: nowIso() })); });
+   $('#add-hot')?.addEventListener('submit', (ev) => { ev.preventDefault(); ask('Start a case?', () => onboardingFile(V, newCaseId(), { stage: 'invited', org: $('#h-org').value || null, by: me(), at: nowIso() })); });
+   $('#welcome-hide')?.addEventListener('click', () => { try { localStorage.setItem(WELCOME_KEY, '1'); } catch {} $('.welcome')?.remove(); });
+-  $('#decide')?.addEventListener('submit', (ev) => { ev.preventDefault(); const option = ev.submitter?.value; if (!option) return; askAnswer(ev.target.dataset.org, option, ($('#d-note')?.value || '').trim()); });
++  $('#decide')?.addEventListener('submit', (ev) => { ev.preventDefault(); const option = ev.submitter?.value; if (!option) return;
++    const words = ev.submitter?.closest('.d-other') ? ($('#d-other')?.value || '').trim() : null;
++    if (words === '') { $('#d-error').textContent = NO_WORDS; $('#d-other').focus(); return; }
++    askAnswer(ev.target.dataset.org, option, words ?? ($('#d-note')?.value || '').trim()); });
++  for (const f of document.querySelectorAll('form.d-other-form')) f.addEventListener('submit', (ev) => { ev.preventDefault();
++    const box = f.querySelector('.d-other-words'), words = box.value.trim(), err = f.querySelector('[role=alert]'); err.textContent = '';
++    if (!words) { err.textContent = NO_WORDS; box.focus(); return; }
++    askAnswer(f.dataset.otherDec, OTHER_OPTION, words); });
+   wireFollowUp(); wireCrud(); wireCreate();
+   $('#edit-lead')?.addEventListener('submit', (ev) => { ev.preventDefault(); ask('Change this lead?', () => leadEditFile(V, ev.target.dataset.org, { stage: $('#l-stage').value, owner: $('#l-owner').value.trim(), next_step: $('#l-next').value.trim(), next_step_due: $('#l-due').value, links: $('#l-links')?.value, at: nowIso() })); });
+   $('#add-org')?.addEventListener('submit', (ev) => { ev.preventDefault(); ask('Add this company?', () => companyFiles(V, { id: newId('o'), name: $('#o-name').value, domain: $('#o-domain').value, kind: $('#o-kind').value, next_step: $('#o-next').value.trim(), owner: me(), at: nowIso() })); });
+   checkKeys();
+   if ($('#for-you-note')) forYouNote();
++  for (const f of document.querySelectorAll('form.decide')) f.addEventListener('change', (ev) => { const r = ev.target; if (r.type !== 'radio') return;
++    const box = f.querySelector(`[data-other="${CSS.escape(r.name.slice(2))}"]`); if (!box) return; const on = r.value === 'other';
++    box.disabled = !on; box.required = on; if (on) box.focus(); });
+   for (const f of document.querySelectorAll('form.decide')) f.addEventListener('submit', async (ev) => { ev.preventDefault(); const id = f.dataset.dec, st = f.querySelector('[data-decst]');
+-    const choice = {}; for (const inp of f.querySelectorAll('input[type=radio]:checked')) choice[inp.name.slice(2)] = inp.value;
++    const choice = {}, other = {}; for (const inp of f.querySelectorAll('input[type=radio]:checked')) choice[inp.name.slice(2)] = inp.value;
++    for (const [k, v] of Object.entries(choice)) if (v === 'other') { const box = f.querySelector(`[data-other="${CSS.escape(k)}"]`), w = (box?.value || '').trim();
++      if (!w) { st.className = 'warn'; st.textContent = `Not sent: write your own words next to Other${k === 'choice' ? '' : ` (${k})`}.`; box?.focus(); return; } other[k] = w; }
+     try { st.className = 'muted small'; st.textContent = 'Signing and sending…'; const r = await ME.forYou(); const it = r.items.find((x) => x.id === id && x.decision);
+-      if (!it) throw new Error('the question is gone'); const a = await ME.answerDecision(it.decision, { choice, text: f.querySelector('[data-note]').value }, me());
+-      st.className = 'small'; st.textContent = `Sent: ${Object.entries(a.choice).map(([k, v]) => `${k} ${v}`).join(', ') || 'your note'}, signed with your key. The agent that asked will act on it.`; f.querySelector('button').textContent = 'Answer again'; }
++      if (!it) throw new Error('the question is gone'); const a = await ME.answerDecision(it.decision, { choice, other, text: f.querySelector('[data-note]').value }, me());
++      st.className = 'small'; st.textContent = `Sent: ${Object.entries(a.choice).map(([k, v]) => `${k} ${v}${v === 'other' && a.other?.[k] ? ` (${a.other[k]})` : ''}`).join(', ') || 'your note'}, signed with your key. The agent that asked will act on it.`; f.querySelector('button').textContent = 'Answer again'; }
+     catch (e) { st.className = 'warn'; st.textContent = 'Not sent: ' + e.message; } });
+   $('#basis-form')?.addEventListener('submit', (ev) => { ev.preventDefault(); if (!me()) return askName(); const person = $('#b-person').value, text = $('#b-text').value.trim();
+     ask(text ? 'Record this basis for email?' : 'Withdraw this basis for email?', () => basisFile(V, { person, text, by: me(), at: nowIso() })); });
+diff --git a/crm/site/me.js b/crm/site/me.js
+index 146654f..3b21f9f 100644
+--- a/crm/site/me.js
++++ b/crm/site/me.js
+@@ -594,13 +594,17 @@ async function sealTo(pem, text) {
+   const w = await subtle.encrypt({ name: 'RSA-OAEP' }, pub, await subtle.exportKey('raw', aes));
+   return btoa(JSON.stringify({ v: 2, w: b64s(w), i: b64s(iv), c: b64s(c) }));
+ }
+-// Answer one decision: { choice: { home: 'a', mark: 'a' } or {}, text: 'free text' }. Returns the signed request.
+-export async function answerDecision(decision, { choice = {}, text = '' }, name = '') {
++// Answer one decision: { choice: { home: 'a', mark: 'a' } or {}, other: { mark: 'own words' }, text: 'free text' }.
++// A group answered "other" carries its words in other[group] (Dinis Cruz, 8 Dec 2026: "I should always have a sort of
++// other option"); other is left out when no group is "other", so every earlier answer keeps its shape. Returns the signed request.
++export async function answerDecision(decision, { choice = {}, other = {}, text = '' }, name = '') {
++  const own = Object.fromEntries(Object.entries(choice).filter(([, v]) => v === 'other').map(([k]) => [k, String(other[k] || '').trim().slice(0, 500)]));
++  if (Object.values(own).some((w) => !w)) throw new Error('an Other answer needs your own words');
+   await unlock({ step: true });
+   const id = await existingIdentity(); if (!id) throw new Error('log in first, on the You page');
+   const cfg = await (await fetch('send/inbox.json', { cache: 'no-store' })).json();
+   if (!cfg?.vault_id || !cfg.append_token || !cfg.recipient?.encrypt) throw new Error('the answer lane is not set up');
+-  const items_json = JSON.stringify({ kind: 'decision-answer', decision_id: decision.id, asked_by: decision.agent || '', choice, text: String(text).trim(), answered_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z') });
++  const items_json = JSON.stringify({ kind: 'decision-answer', decision_id: decision.id, asked_by: decision.agent || '', choice, ...(Object.keys(own).length ? { other: own } : {}), text: String(text).trim(), answered_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z') });
+   const sig = b64s(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, id.sign, new TextEncoder().encode(items_json)));
+   const request = { type: 'crm.request/v1', to: cfg.agent, site: location.origin, sent_at: new Date().toISOString(), from: name || '(no name set)',
+     signed: { key: id.bundle.signing_fingerprint, alg: 'ECDSA-P256-SHA256-P1363', sig, bundle: { encrypt: id.bundle.encrypt, sign: id.bundle.sign, label: id.bundle.label, fingerprint: id.bundle.fingerprint, signing_fingerprint: id.bundle.signing_fingerprint } }, items_json };
+diff --git a/crm/site/style.css b/crm/site/style.css
+index dc9c482..e311cd7 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -442,6 +442,16 @@ html[data-theme="night"] { color-scheme: dark; --bg: #121513; --fg: #e9ece6; --m
+ .d-opt.chosen { outline: 4px solid var(--focus); outline-offset: 2px; }
+ .d-note { grid-column: 1 / -1; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+ .d-note input { font: inherit; font-size: 15px; min-height: 40px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
++/* "Other: say it in your own words" on every decision (Dinis Cruz, 8 Dec 2026; cl-2.crm.ux): one quiet row under the options. */
++.d-other { grid-column: 1 / -1; }
++.d-other summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--accent); }
++.d-other[open] { display: grid; gap: 6px; }
++.d-other label { font-size: 14px; color: var(--muted); }
++.d-other textarea, .fy-other-words input { font: inherit; font-size: 15px; width: 100%; box-sizing: border-box; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
++.d-other button { justify-self: start; min-height: 44px; }
++.d-other-form [role=alert]:empty { display: none; }
++.fy-other-words { display: block; margin: 0 0 6px 34px; font-size: 14px; color: var(--muted); }
++.fy-other-words input:disabled { opacity: .5; }
+ .dgraph { margin: 6px 0; } .dgraph svg { width: 100%; max-width: 640px; height: auto; display: block; }
+ .dgraph .edge { stroke: var(--line); stroke-width: 2; } .dgraph .e-owner { stroke: var(--accent); stroke-dasharray: 5 4; }
+ .dgraph .n-center { fill: var(--accent); } .dgraph .n-center.answered { fill: var(--muted); }
+diff --git a/crm/tests/browser-decision.cjs b/crm/tests/browser-decision.cjs
+index b4c98bd..a358438 100644
+--- a/crm/tests/browser-decision.cjs
++++ b/crm/tests/browser-decision.cjs
+@@ -120,6 +120,41 @@ const check = (ok, what) => { if (!ok) errors.push(what); };
+     const sw = await p.evaluate(() => document.documentElement.scrollWidth); check(sw <= 390, `task decision: page is ${sw} px wide`);
+     await ctx.close();
+   }
++  // "Other: say it in your own words" on every decision (Dinis Cruz, 8 Dec 2026 ~02:07 UTC: "I should always have a sort
++  // of other option"; cl-2.crm.ux): on the Decisions cards and on the decision's page; nothing is prepared with the box
++  // empty; the confirm step shows the words and moves no lead; after Write it the page says "Decided: Other: <words>".
++  for (const width of [390, 1440]) {
++    const ctx = await b.newContext({ viewport: { width, height: 900 } });
++    const p = await ctx.newPage();
++    p.on('pageerror', (e) => errors.push(`other ${width}: page error ${e.message}`));
++    await go(p, BASE + '#/decisions');
++    const card = '.decisions-waiting .d-card-wrap';
++    check(!!(await p.$(`${card} details.d-other`)), `other ${width}: a card has no Other`);
++    const href = await p.$eval(`${card} a`, (a) => a.getAttribute('href'));
++    await p.click(`${card} details.d-other summary`);
++    await p.click(`${card} form.d-other-form button[type=submit]`);
++    check(/Write your answer in the box first/.test(await p.textContent(`${card} form.d-other-form [role=alert]`)), `other ${width}: an empty card answer is not refused`);
++    check(!(await p.$('#pending')), `other ${width}: an empty card answer was prepared`);
++    await p.fill(`${card} .d-other-words`, 'Neither yet: ask Owner B (made up)');
++    await p.click(`${card} form.d-other-form button[type=submit]`); await p.waitForSelector('#pending');
++    const sum = (await p.textContent('#pending .pending-summary').catch(() => '')) || '';
++    check(/You answered: Other\./.test(sum) && /Your words: Neither yet: ask Owner B \(made up\)/.test(sum), `other ${width}: the confirm step does not show Other and the words ("${sum.trim().slice(0, 120)}")`);
++    check(!/The lead moves/.test(sum), `other ${width}: an Other answer moves the lead`);
++    const sw = await p.evaluate(() => document.documentElement.scrollWidth); check(sw <= width, `other ${width}: page is ${sw} px wide`);
++    if (OUT && width === 390) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, 'other-confirm-390.png'), fullPage: true }); }
++    await p.click('#w-go'); await p.waitForTimeout(800);
++    await p.goto(BASE + href); await p.waitForSelector('.decision');
++    check(/Decided: Other: Neither yet: ask Owner B \(made up\)/.test(await p.textContent('.decision .d-answer')), `other ${width}: the page does not say "Decided: Other: <words>"`);
++    // The decision's own page: Other under the options, refused while empty.
++    await p.click('#decide details.d-other summary');
++    await p.click('#decide details.d-other button[type=submit]');
++    check(/Write your answer in the box first/.test(await p.textContent('#d-error')), `other ${width}: an empty answer on the page is not refused`);
++    await p.fill('#d-other', 'Both, in turn (made up)');
++    await p.click('#decide details.d-other button[type=submit]'); await p.waitForSelector('#pending');
++    check(/Your words: Both, in turn \(made up\)/.test(await p.textContent('#pending')), `other ${width}: the page's Other answer is not prepared`);
++    if (OUT && width === 390) await p.screenshot({ path: path.join(OUT, 'other-page-390.png'), fullPage: true });
++    await ctx.close();
++  }
+   await b.close();
+   console.log('errors:', JSON.stringify(errors));
+   process.exit(errors.length ? 1 : 0);
+diff --git a/crm/tests/browser-foryou.cjs b/crm/tests/browser-foryou.cjs
+index fb49347..9e2d4cd 100644
+--- a/crm/tests/browser-foryou.cjs
++++ b/crm/tests/browser-foryou.cjs
+@@ -42,11 +42,23 @@ fs.mkdirSync(path.join(S, 'shots'), { recursive: true });
+   await p.route('https://dev.send.sgraph.ai/api/vault/append/write/testlane', (r) => { appended = r.request().postDataJSON(); r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }); });
+   await p.goto(T + '#/today'); await p.waitForSelector('#for-you-note:not([hidden])', { timeout: 30000 }); console.log('today:', (await p.textContent('#for-you-note')).trim());
+   await p.click('#for-you-note a'); await p.waitForSelector('form.decide', { timeout: 30000 }); console.log('page:', await p.textContent('main h2'));
+-  await p.check('input[name="g-colour"][value="b"]'); await p.check('input[name="g-shape"][value="a"]');
++  // "Other" on every group (Dinis Cruz, 8 Dec 2026; cl-2.crm.ux): its words box is off until Other is chosen, then
++  // required; nothing is sent while it is empty; the signed answer carries choice[group] "other" and other[group].
++  const box = 'input[data-other="colour"]';
++  if (!(await p.isDisabled(box))) errs.push('Other: the words box is on before Other is chosen');
++  await p.check('input[name="g-colour"][value="other"]'); await p.check('input[name="g-shape"][value="a"]');
++  if (await p.isDisabled(box)) errs.push('Other: the words box stays off once Other is chosen');
++  if (!(await p.$eval(box, (i) => i.required))) errs.push('Other: the words box is not required once Other is chosen');
++  await p.click('form.decide button[type=submit]'); await p.waitForTimeout(300);
++  if (appended || /Sent/.test(await p.textContent('[data-decst]'))) errs.push('Other: sent with no words');
++  await p.fill(box, 'Teal, if we have it');
+   await p.click('form.decide button[type=submit]'); await p.waitForFunction(() => /Sent|Not sent/.test(document.querySelector('[data-decst]').textContent), null, { timeout: 30000 });
+   const answerText = await p.textContent('[data-decst]'); console.log('answer:', answerText);
+   if (!/^Sent/.test(answerText.trim())) errs.push('the answer was not sent: ' + answerText.trim().slice(0, 80));
+-  const sealedOk = appended && typeof appended.payload === 'string' && !/colour|shape|test-pick/.test(atob(appended.payload));
++  if (!/colour other \(Teal, if we have it\)/.test(answerText) || !/shape a/.test(answerText)) errs.push('Other: the signed answer does not carry choice and other: ' + answerText.trim().slice(0, 120));
++  await p.check('input[name="g-colour"][value="b"]');
++  if (!(await p.isDisabled(box))) errs.push('Other: the words box stays on after another option is chosen');
++  const sealedOk = appended && typeof appended.payload === 'string' && !/colour|shape|test-pick|Teal/.test(atob(appended.payload));
+   console.log('appended and sealed (no plain text in it):', sealedOk);
+   await p.screenshot({ path: path.join(S, 'shots', 'for-you.png') }); fs.rmSync(tmp, { recursive: true, force: true });
+   console.log('errors:', errs); await b.close();
+diff --git a/crm/tests/decisions.test.mjs b/crm/tests/decisions.test.mjs
+index 200ba08..3e5c4bf 100644
+--- a/crm/tests/decisions.test.mjs
++++ b/crm/tests/decisions.test.mjs
+@@ -99,3 +99,25 @@ test('due may carry a time: among hard deadlines the earliest comes first, befor
+   assert.equal(crm.decisionDueAt({ due: '2026-12-02T01:51:00Z' }), Date.parse('2026-12-02T01:51:00Z'));
+   assert.equal(crm.decisionDueAt({}), null);
+ });
++
++// "Other" (Dinis Cruz, 8 Dec 2026 ~02:07 UTC: "I should always have a sort of other option"). By cl-2.crm.ux@dinis.
++test('every decision takes an Other answer in the decider\'s own words; it needs the words and moves nothing', () => {
++  const v = vault(org('d1'), dec('d1'));
++  assert.throws(() => crm.answerFiles(v, 'd1', { option: 'other', by: 'Owner A', at: AT }), /own words/);
++  assert.throws(() => crm.answerFiles(v, 'd1', { option: 'other', note: '   ', by: 'Owner A', at: AT }), /own words/);
++  assert.throws(() => crm.answerFiles(v, 'd1', { option: 'other', note: 'later', at: AT }), /who gave it/);
++  const out = crm.answerFiles(v, 'd1', { option: 'other', note: 'neither: ask Owner B first', by: 'Owner A', at: AT });
++  assert.deepEqual(out.map((f) => f.path), ['crm/decisions/d1.json']);
++  assert.deepEqual(out[0].record.answer, { option: 'other', note: 'neither: ask Owner B first', by: 'Owner A', at: AT });
++  const w = vault(org('d1'), { [out[0].path]: out[0].text });
++  assert.deepEqual(crm.checkCrm(w), []);
++  assert.equal(crm.answerLabel(crm.decisionFor(w, 'd1')), 'Other');
++  assert.deepEqual(crm.decisionQueue(w, NOW).map((r) => r.id), []);
++  assert.equal(crm.answerLabel(crm.decisionFor(vault(org('d1'), dec('d1', { answer: { option: 'yes', by: 'Owner A', at: AT } })), 'd1')), 'Yes');
++  // An Other answer with no words, written by hand, is caught by the check; an unknown option still is.
++  assert.match(crm.checkCrm(vault(org('d1'), dec('d1', { answer: { option: 'other', by: 'Owner A', at: AT } }))).join(' '), /Other answer needs/);
++  assert.match(crm.checkCrm(vault(org('d1'), dec('d1', { answer: { option: 'maybe', by: 'Owner A', at: AT } }))).join(' '), /needs an option/);
++  // A decision with its own option "other" keeps it as a named option.
++  const own = vault(org('d1'), dec('d1', { options: [...opts, { id: 'other', label: 'Something else' }] }));
++  assert.equal(crm.answerFiles(own, 'd1', { option: 'other', by: 'Owner A', at: AT })[0].record.answer.option, 'other');
++});
+diff --git a/crm/tests/tasks.test.mjs b/crm/tests/tasks.test.mjs
+index 0940b8d..f5216e1 100644
+--- a/crm/tests/tasks.test.mjs
++++ b/crm/tests/tasks.test.mjs
+@@ -39,6 +39,10 @@ test('a task held as a company moves to crm.task/1, with its decision', () => {
+   const answered = crm.answerFiles(w, 'org-task0099', { option: 'parked', by: 'Owner A', at: AT });
+   assert.deepEqual(answered.map((f) => f.path), ['crm/decisions/org-task0099.json', 'crm/tasks/org-task0099.json']);
+   assert.equal(answered[1].record.stage, 'done');
++  // An Other answer on a task's decision records the words and leaves the task where it is (cl-2.crm.ux, 8 Dec 2026).
++  const other = crm.answerFiles(w, 'org-task0099', { option: 'other', note: 'split it in two first', by: 'Owner A', at: AT });
++  assert.deepEqual(other.map((f) => f.path), ['crm/decisions/org-task0099.json']);
++  assert.deepEqual(other[0].record.answer, { option: 'other', note: 'split it in two first', by: 'Owner A', at: AT });
+   assert.equal(crm.decisionGraph(w, 'org-task0099').center.name, 'Write the glossary');
+ });
+ 
+-- 
+2.43.0
+

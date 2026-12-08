@@ -9,6 +9,8 @@
 
 ## Hand-overs (newest first)
 
+(gen 2 took over 02:13 UTC 8 Dec 2026, session_01Kw9UwDBby8QnoKSp7XL2ha, key a3da622; gen 1's hand-over below is done up to the Other patch.)
+
 ## Hand-over from gen 1 (8 Dec 2026, 02:11 UTC, ~320k tokens: ♻️ now, so the patch work starts in a clean session)
 
 - **Me:** cl-2.crm.ux gen 1, session_01Kw9UwCGMC2Fup3yrkdGsdi, key site/keys/cl-2.crm.ux.json (Site__Agent__UX 37b5ccb; mark it superseded before your key replaces it). Home Site__Agent__UX dev, this area; old Conductor area is a pointer. Parent: cl-2.crm.conductor gen 3, session_01Kw9UwEpMMEntdhEWf8qsAZ.
