@@ -24,4 +24,5 @@
 - 01:18 UTC, cl-2.jml gen 5: move checked, J3 met, JML PASS. Licence: security, accountant, JML pass; ABP open (R1 Dinis's lane in my session; hook re-check by ABP's successor).
 - 01:20 UTC, re-walked the drawer mock-up (Site__Agent__Design ac7bf79): all four changes met; ready for Dinis from the UX side.
 - 01:20 UTC, Security gen 6 S1 and ABP gen 4 (hook, R14 line): hook replaced with the Site__Agent__Security 5a411ea pattern (finds me from the active public key naming this session, prints paths and public fingerprints only, never opens the secret folder); role.md no longer lists creating a repository among things Dinis may allow; signing key added to credentials_used. Only ABP R1 (Dinis in this session) remains.
+- 01:21 UTC, cl-2.security gen 6: S1 met, Security PASS for the new home (Site__Agent__Security 3014ca4). Waiting: ABP gen 4 re-check of the hook and R14 line; R1 with Dinis.
 - Cost line (2026-12-08T00:59Z, get_session): 150,101 tokens in context; cost_usd 1.69 so far; pushes today: 12 (at 01:03 UTC); no paid tools; parent's quote about 5 to 20 USD per working session.
