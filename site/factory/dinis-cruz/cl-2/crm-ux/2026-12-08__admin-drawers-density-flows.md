@@ -81,3 +81,42 @@ Admin is "the CRM of the CRM": the owner's place to see what he asked, what wait
 
 - Push or overlay at wide widths (llm-dev asked, 397770b). Proposal: push from 1100 px, overlay below.
 - Ask and Feedback on Admin pages: may they appear there (owner only), or only in the app?
+
+## 8. Folded in: Dinis's brain dump, R13, R15, R17 (relayed by blackhat-eu ~21:19 UTC 8 Dec; Site__Agent__Conductor 28cff88)
+
+Words as relayed in requests.md; flows are mine, to agree with llm-dev and the designer.
+
+### R13 Experiments: POCs and MVPs as feature toggles, on and off; good ones promoted to the main UI
+A page under Admin: **/admin/experiments/**, owner only.
+
+| Flow | He wants to | On the page | Done when |
+|---|---|---|---|
+| E1 See | know what experiments exist | one row each: name, what it does in one line, state (off, on for me, promoted), since, who builds it | every toggle in the code has a row (a test checks it) |
+| E2 Try | turn one on for himself | a switch (button, aria-pressed); kept in this browser only; the app shows a small "Experiment" tag where it appears | the feature appears at once, without a rebuild |
+| E3 Stop | turn it off | the same switch, or "Turn off" on the tag | the app is as before; nothing in the vault changed |
+| E4 Promote | make a good one part of the main UI | "Ask to promote" sends a Feedback item naming it | it shows in his requests (A2), then the keeper merges it as default on |
+
+Rules: an experiment never writes to a vault unless the same write exists outside it; toggles are a JSON list (id, title, line, owner, default) the build reads, so llm-dev's code and this page share one source.
+
+### R15 One person view: everything about a person, then the message, then a draft, send, monitor replies
+Builds on the R8 person page (#/person/<id>, patch H, not landed). "We're in the phase of sending. Then next ... receiving."
+
+| Flow | He wants to | Does | Done when |
+|---|---|---|---|
+| P1 Know | see everything about one person | opens a contact: card (company, role, met, last contact), threads, notes, sessions they were in, proposed actions | one screen at 1440 px; nothing needs another tab |
+| P2 Define | decide what to say | "Write a message": purpose (follow up, intro, ask), the points; Ask drawer can draft from the card | a draft he has read, in the vault |
+| P3 Draft | put it where it is sent | "Make a Gmail draft" (or "Copy for LinkedIn"); with cl-2.crm.gmail's lane | the draft is in Gmail, the card says "Draft in Gmail, HH:MM UTC" |
+| P4 Send | send it | sends from Gmail himself (the CRM never sends on its own in this phase) | the card says "Sent HH:MM UTC" once seen |
+| P5 Watch | see replies | the card lists replies on the thread; Hot list surfaces a reply | a reply shows on the card and in Hot list |
+
+Sessions as aggregators (people, topic, images, notes, proposed actions), distinct from one-to-one conversations: on P1 a "Sessions" block lists the sessions the person was in, each opening a session page (people, topic, notes, actions); a session's proposed actions link back to each person's P2.
+
+### R17 Two users of the same data: Dinis in the UI, the note-taking agent in the vault
+| Flow | Who | Needs | Done when |
+|---|---|---|---|
+| S1 Read what the agent wrote | Dinis | each note says who wrote it (agent or him) and when | the UI shows "by <agent>, HH:MM UTC" on agent notes |
+| S2 Correct it | Dinis | edit a note; the edit is a new version, the agent's stays readable | the agent sees his edit at its next read |
+| S3 Write for him | agent | the vault's files in the shape the UI reads (one schema, versioned) | what the agent writes appears in the UI without a conversion |
+| S4 Not overwrite | both | a write that would replace a newer version says so and keeps both | no silent loss; the UI shows "changed by <agent> since you opened it" |
+
+For llm-dev and blackhat-eu: S3 and S4 are the data side; I hold the words and where they show.

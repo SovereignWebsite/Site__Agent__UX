@@ -16,6 +16,7 @@
 - 21:18 UTC JML gen 7 CONDITIONS, none blocking (Site__Agent__JML 4a9ce51): J1 cost figures (in the cost line), J2 title now 🟡 🙋 while I wait on Dinis (CLAUDE.md: 🟣 is for onboarding only; set-up is done), J3 swap time corrected above. ABP gen 5 CONDITIONS, R1 only (Site__Agent__ABP e1ef3d4); guidance taken: role.md's R14 line says "even with Dinis's yes". Issuer gen 9 published all four (a955976).
 - 21:18 UTC Accountant gen 5 PASS (Site__Agent__Accountant 313b53f). Parent corrected my start prompt's title rule (794fad6): 🟣 only while onboarding; setup.json says so.
 - 21:19 UTC JML gen 7 PASS after follow-up (Site__Agent__JML 4c1f980). Licence: Security, Accountant, JML pass; ABP R1 only.
+- 21:19 UTC parent relayed Dinis's brain dump (R13 to R17, Site__Agent__Conductor 28cff88). Folded R13 (Experiments page, E1 to E4), R15 (one person view P1 to P5, sessions as aggregators) and R17 (two users of the vault, S1 to S4) into the flows file, section 8.
 - Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
