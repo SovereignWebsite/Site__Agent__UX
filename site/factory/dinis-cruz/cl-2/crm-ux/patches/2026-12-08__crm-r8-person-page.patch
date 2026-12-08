@@ -1,0 +1,161 @@
+From 29a7895907f48a9c96af9685d28212d7e28b47c2 Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.ux" <cl-2.crm.ux@dinis>
+Date: Tue, 8 Dec 2026 02:40:21 +0000
+Subject: [PATCH] crm/site: R8, a person's own page: Contacts names click
+ through to it
+
+Dinis Cruz, ~02:11 UTC 8 Dec 2026 (relayed by cl-2.crm.conductor, requests.md R8): "Contacts: click a
+person through to their page (only companies link today)"; and, as blackhat-eu described his picture,
+Contacts columns wrap to three lines.
+
+- #/person/<id>: name, company (linked), role, email, where we met, last contact, key; their mail
+  threads and what was logged with them; read only, edits stay on the company page; "No such person"
+  for an unknown id. Page title and agent view records as the company page has them.
+- Contacts: each Name links to its person; from 641 px the cells keep to one line (phones still
+  wrap, so a 320 px page never scrolls sideways).
+- Test: browser-person.cjs (390 and 1440). Node 361 pass; drift none; leak scan OK; browser person,
+  ux, decision, demo-member and coldwalk pass.
+
+Applies after the density patch (cl-2.crm.ux), on A, B, C and the Other patch over df1c97d.
+
+Agent: cl-2.crm.ux@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDBby8QnoKSp7XL2ha
+---
+ crm/site/app.js              | 30 ++++++++++++++++++++----
+ crm/site/style.css           |  2 ++
+ crm/tests/browser-person.cjs | 44 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 72 insertions(+), 4 deletions(-)
+ create mode 100644 crm/tests/browser-person.cjs
+
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 278af9d..b33f9b9 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -549,8 +549,25 @@ function contactsPage() {
+   // One line on what Contacts is, beside People (cl-1.crm.design, 21:45 UTC, before the member's walk).
+   return `<h1>Contacts</h1>
+   <p class="muted">Everyone in this vault, with their company, email threads and when we were last in touch. People shows the team, our agents and synthetic users.</p>
+-  ${canEdit() ? CV_.personForm(CV().orgs.map((o) => o.name).sort((a, b) => a.localeCompare(b))) : ''}<div class="scroll"><table class="grid"><thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Email</th><th>Key</th><th>Threads</th><th>Last contact</th></tr></thead>
+-  <tbody>${contacts(V).map((p) => `<tr><td>${esc(p.name)}</td><td><a href="#/company/${esc(p.org)}">${esc(p.org_name)}</a></td><td>${esc(p.role || '')}</td><td>${esc(p.email)}</td><td>${p.key_fp ? `<span class="badge key" data-keycheck="${esc(p.id)}" title="${esc(p.key_fp)}">Key ${esc(short(p.key_fp))}: checking…</span>` : '<span class="muted small">none</span>'}</td><td class="num">${p.threads}</td><td>${day(p.last_contact)}</td></tr>`).join('')}</tbody></table></div>`;
++  ${canEdit() ? CV_.personForm(CV().orgs.map((o) => o.name).sort((a, b) => a.localeCompare(b))) : ''}<div class="scroll"><table class="grid contacts"><thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Email</th><th>Key</th><th>Threads</th><th>Last contact</th></tr></thead>
++  <tbody>${contacts(V).map((p) => `<tr><td><a href="#/person/${esc(p.id)}">${esc(p.name)}</a></td><td><a href="#/company/${esc(p.org)}">${esc(p.org_name)}</a></td><td>${esc(p.role || '')}</td><td>${esc(p.email)}</td><td>${p.key_fp ? `<span class="badge key" data-keycheck="${esc(p.id)}" title="${esc(p.key_fp)}">Key ${esc(short(p.key_fp))}: checking…</span>` : '<span class="muted small">none</span>'}</td><td class="num">${p.threads}</td><td>${day(p.last_contact)}</td></tr>`).join('')}</tbody></table></div>`;
++}
++
++// A person's own page (R8, Dinis Cruz ~02:11 UTC 8 Dec 2026, relayed by cl-2.crm.conductor: "Contacts: click a person
++// through to their page (only companies link today)"). What the vault holds about them, read only: company, role, email,
++// where we met, key, their mail threads and what was logged with them. Edits stay on the company page. By cl-2.crm.ux.
++function personPage(id) {
++  const p = (V?.people || []).find((x) => x.id === id), back = trailBack();
++  if (!p) return `<p>No such person. <a href="#/contacts">Back to Contacts</a></p>`;
++  const c = contacts(V).find((x) => x.id === id) || {}, co = p.org ? company(V, p.org, NOW) : null;
++  const threads = (co?.threads || []).filter((t) => t.person === id), log = p.org ? timeline(V, p.org).filter((e) => e.person === id) : [];
++  return `<p><a href="${esc(back.h)}">← ${esc(back.t)}</a></p>
++  <h1>${esc(p.name)}</h1>
++  <dl class="facts">${p.org ? `<dt>Company</dt><dd><a href="#/company/${esc(p.org)}">${esc(c.org_name || p.org)}</a></dd>` : ''}${p.role ? `<dt>Role</dt><dd>${esc(p.role)}</dd>` : ''}<dt>Email</dt><dd>${(p.emails || []).map(esc).join(', ') || '<span class="muted small">to add</span>'}</dd>${p.met ? `<dt>Where we met</dt><dd>${esc(p.met)}</dd>` : ''}<dt>Last contact</dt><dd>${c.last_contact ? day(c.last_contact) : '<span class="muted small">none yet</span>'}</dd><dt>Key</dt><dd>${c.key_fp ? `<span class="badge key" title="${esc(c.key_fp)}">Key ${esc(short(c.key_fp))}</span>` : '<span class="muted small">none</span>'}</dd></dl>
++  <h2>Mail threads</h2><ul class="list">${threads.map((t) => `<li><strong>${esc(t.subject)}</strong> <span class="muted">${day(t.last_date)} · ${t.direction === 'outbound' ? 'we wrote last' : 'they wrote last'}</span></li>`).join('') || '<li class="muted">None</li>'}</ul>
++  <h2>Activity</h2><ul class="list">${log.map((e) => `<li>${esc(String(e.at).slice(0, 10))} <span class="badge">${esc(e.kind)}</span> ${esc(e.summary)}</li>`).join('') || '<li class="muted">None</li>'}</ul>
++  ${p.org ? `<p class="muted small">To change their details or log something, go to <a href="#/company/${esc(p.org)}">their company</a>.</p>` : ''}
++  <details class="record"><summary>Show the record</summary><p class="small mono">${esc(p.id)}${p.type ? ` · ${esc(p.type)}` : ''}</p></details>`;
+ }
+ 
+ // Hand-made links. A press shows exactly what will be written; only a second press writes it, one
+@@ -1731,6 +1748,7 @@ const PAGE_TITLES = { decisions: 'Decisions', welcome: 'Welcome', for: 'For you'
+ function readTrail() { try { const t = JSON.parse(sessionStorage.getItem(TRAIL_KEY) || '[]'); return Array.isArray(t) ? t.filter((e) => e && typeof e.h === 'string' && e.h.startsWith('#/')) : []; } catch { return []; } }
+ function pageTitle(page, id, query) {
+   if (page === 'company') return V?.orgs.find((o) => o.id === id)?.name || 'Company';
++  if (page === 'person') return V?.people.find((x) => x.id === id)?.name || 'Person';
+   if (page === 'decision') { const d = decisionFor(V, id); return d ? `Decision: ${d.task ? allTasks().find((t) => t.id === d.task)?.title || dTitle(d) : dTitle(d)}` : 'Decision'; }
+   if (page === 'task') return allTasks().find((t) => t.id === id)?.title || 'Task';
+   if (page === 'initiative') return (V?.initiatives || []).find((i) => i.id === id)?.title || 'Initiative';
+@@ -1991,6 +2009,10 @@ function askView() {
+     ] };
+   }
+   if (page === 'follow-ups') return { title: 'Follow-ups', vault, confidential, records: followUps(V, NOW).map((f) => rec('follow-up', f)) };
++  if (page === 'person') { const p = V.people.find((x) => x.id === id); if (!p) return { title: 'No such person', vault, confidential, records: [] };
++    const c = contacts(V).find((x) => x.id === id) || {};
++    return { title: p.name, vault, confidential, records: [rec('person', { name: p.name, company: c.org_name || '', role: p.role || '', email: (p.emails || [])[0] || '', met: p.met || '', last_contact: c.last_contact || '' }),
++      ...(p.org ? timeline(V, p.org).filter((e) => e.person === id).map((e) => rec('activity', { at: e.at, kind: e.kind, summary: e.summary, by: e.by || '' })) : [])] }; }
+   if (page === 'contacts') return { title: 'Contacts', vault, confidential, records: contacts(V).map((p) => rec('contact', { name: p.name, company: p.org_name, role: p.role || '', email: p.email, threads: p.threads, last_contact: p.last_contact || '' })) };
+   if (page === 'today' || !page) {
+     const d = dashboard(CV(), NOW, { me: me() });
+@@ -2060,7 +2082,7 @@ async function agentView(page, query, kind) {
+ const agentViewLinks = (page) => ((VIEW_PAGES.includes(page) || AGENT_ONLY(page)) && !NO_HUMAN_PAGE.includes(page) ? `<p class="agent-view-links muted small">For agents: this page as <a href="#/${page}?view=agent">JSON</a> or <a href="#/${page}?view=md">Markdown</a>.</p>` : '');
+ 
+ // The pages a route can name; anything else is "That page is not here", never a silent Lead board.
+-const KNOWN_PAGES = ['', 'today', 'open', 'welcome', 'decisions', 'company', 'decision', 'task', 'create', 'initiatives', 'initiative', 'draft', 'threads', 'import', 'me', 'follow-ups', 'contacts', 'people', 'hot', 'outbox', 'for', 'board'];
++const KNOWN_PAGES = ['', 'today', 'open', 'welcome', 'decisions', 'company', 'person', 'decision', 'task', 'create', 'initiatives', 'initiative', 'draft', 'threads', 'import', 'me', 'follow-ups', 'contacts', 'people', 'hot', 'outbox', 'for', 'board'];
+ const knownPage = (page) => KNOWN_PAGES.includes(page || '') || AV.AGENT_PAGES.includes(page) || NO_HUMAN_PAGE.includes(page);
+ const notHerePage = (path) => { const shown = path.length > 40 ? path.slice(0, 39) + '…' : path;
+   return `<h1>That page is not here</h1>
+@@ -2092,7 +2114,7 @@ async function route() {
+   if (page && demoMemberOn()) { const st = dmStore(); if (st && page !== 'me') FV.noteSeen(st, DM_SEEN, 'visited', '#' + path); }
+   else if (page && !(page === 'me' && demoMember(query))) FV.noteSeen(store(), VAULT_ID, 'visited', '#' + path); // for done_when visited (Next for you); never from the demo member's You
+   if (!page || page === 'today' || page === 'welcome') SEEN_VAULT_CREATED = (await ME.vaults().catch(() => [])).some((x) => x.role === 'crm' || x.role === 'personal');
+-  const body = barred ? notHerePage(path) : page === 'open' ? await openPage() : page === 'welcome' ? welcomePage() : page === 'decisions' ? decisionsPage() : page === 'company' ? companyPage(id) : page === 'decision' ? decisionPage(id) : page === 'task' ? taskPage(id) : page === 'create' ? await createPage(query) : page === 'initiatives' ? FU.initiativesPage(V, { canEdit: canEdit(), me: me() }) + CRUD.deletedSection(V) : page === 'initiative' ? initiativePageCrud(id) : page === 'draft' ? draftPage(decodeURIComponent(id || '')) : page === 'today' ? todayPage(query) : page === 'threads' ? threadsPage() : page === 'import' ? importPage() : page === 'me' ? await mePage(query) : page === 'follow-ups' ? followUpsPage() : page === 'contacts' ? contactsPage() : page === 'people' ? peoplePage() : page === 'hot' ? hotPage(query) : page === 'outbox' ? outboxPage() : page === 'for' ? await forYouPage() : knownPage(page) ? board() : notHerePage(path);
++  const body = barred ? notHerePage(path) : page === 'open' ? await openPage() : page === 'welcome' ? welcomePage() : page === 'decisions' ? decisionsPage() : page === 'company' ? companyPage(id) : page === 'person' ? personPage(id) : page === 'decision' ? decisionPage(id) : page === 'task' ? taskPage(id) : page === 'create' ? await createPage(query) : page === 'initiatives' ? FU.initiativesPage(V, { canEdit: canEdit(), me: me() }) + CRUD.deletedSection(V) : page === 'initiative' ? initiativePageCrud(id) : page === 'draft' ? draftPage(decodeURIComponent(id || '')) : page === 'today' ? todayPage(query) : page === 'threads' ? threadsPage() : page === 'import' ? importPage() : page === 'me' ? await mePage(query) : page === 'follow-ups' ? followUpsPage() : page === 'contacts' ? contactsPage() : page === 'people' ? peoplePage() : page === 'hot' ? hotPage(query) : page === 'outbox' ? outboxPage() : page === 'for' ? await forYouPage() : knownPage(page) ? board() : notHerePage(path);
+   $('#main').innerHTML = newKeyPanel() + pendingPanel() + body + (knownPage(page) ? agentViewLinks(page || 'today') : '');
+   if (PENDING && !$('#pending')) ($('#main h1') ? $('#main h1').insertAdjacentHTML('afterend', pendingAway()) : $('#main').insertAdjacentHTML('afterbegin', pendingAway()));
+   // Coming back to the change's own page, the Log form holds its draft again, once (cl-4.crm.design, 3 Dec 2026).
+diff --git a/crm/site/style.css b/crm/site/style.css
+index 4f79f4a..230ec96 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -755,3 +755,5 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+   .bar nav > a, .bar .nav-more-btn, .bar .ask-btn, .bar .fb-btn { padding-inline: 6px; }
+   button.mode, #mode { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ }
++/* Contacts (R8, cl-2.crm.ux, 8 Dec 2026: "columns wrap to three lines"): one line per cell from 641 px; phones keep wrapping, so a 320 px page never scrolls sideways. */
++@media (min-width: 641px) { table.grid.contacts td, table.grid.contacts th { white-space: nowrap; } }
+diff --git a/crm/tests/browser-person.cjs b/crm/tests/browser-person.cjs
+new file mode 100644
+index 0000000..ce35cc5
+--- /dev/null
++++ b/crm/tests/browser-person.cjs
+@@ -0,0 +1,44 @@
++// R8 (Dinis Cruz ~02:11 UTC 8 Dec 2026, relayed by cl-2.crm.conductor: "Contacts: click a person through to their page"):
++// on the demo, every Name on Contacts links to #/person/<id>; the page names the person, links their company, lists their
++// mail threads and activity, and has no sideways scroll; Contacts rows stay on one line from 641 px. At 390 and 1440.
++//   node crm/tests/browser-person.cjs   (built site at http://localhost:8765)   By cl-2.crm.ux@dinis, 8 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const { go } = require('./lib/go.cjs');
++const BASE = 'http://localhost:8765/';
++const errors = [], check = (ok, what) => { if (!ok) errors.push(what); };
++(async () => {
++  const b = await chromium.launch();
++  for (const width of [390, 1440]) {
++    const p = await b.newPage({ viewport: { width, height: 900 } });
++    p.on('pageerror', (e) => errors.push(`${width}: page error ${e.message}`));
++    await go(p, BASE + '#/contacts');
++    const rows = await p.$$eval('table.grid.contacts tbody tr', (trs) => trs.map((tr) => {
++      const td = tr.querySelector('td');
++      return { a: td.querySelector('a')?.getAttribute('href') || null, name: td.textContent.trim(), oneLine: [...tr.querySelectorAll('td')].every((c) => getComputedStyle(c).whiteSpace === 'nowrap') };
++    }));
++    check(rows.length > 0, `${width}: no contacts in the demo`);
++    check(rows.every((r) => r.a && r.a.startsWith('#/person/')), `${width}: a Name does not link to its person`);
++    check(width < 641 || rows.every((r) => r.oneLine), `${width}: a Contacts cell may wrap`);
++    const cw = await p.evaluate(() => document.documentElement.scrollWidth); check(cw <= width, `${width}: Contacts page is ${cw} px wide (the table scrolls in its own box)`);
++    const first = rows[0];
++    await p.click(`table.grid.contacts a[href="${first.a}"]`); await p.waitForFunction((n) => document.querySelector('main h1')?.textContent.trim() === n, first.name, { timeout: 10000 }).catch(() => {});
++    check((await p.textContent('main h1')).trim() === first.name, `${width}: the person page is not named ${first.name}`);
++    check(!!(await p.$('main dl.facts a[href^="#/company/"]')), `${width}: the person page does not link their company`);
++    const text = await p.textContent('main');
++    check(/Mail threads/.test(text) && /Activity/.test(text), `${width}: no threads or activity sections`);
++    const sw = await p.evaluate(() => document.documentElement.scrollWidth); check(sw <= width, `${width}: person page is ${sw} px wide`);
++    await p.goto(BASE + '#/person/nobody-here'); await p.waitForTimeout(500);
++    check(/No such person/.test(await p.textContent('main')), `${width}: an unknown person is not said plainly`);
++    await p.close();
++  }
++  // At least one demo person has a thread or an activity listed on their page.
++  const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); let any = false;
++  await go(p, BASE + '#/contacts');
++  for (const h of await p.$$eval('table.grid.contacts td:first-child a', (as) => as.map((a) => a.getAttribute('href')).slice(0, 8))) {
++    await p.goto(BASE + h); await p.waitForTimeout(300);
++    if ((await p.$$('main ul.list li:not(.muted)')).length) { any = true; break; }
++  }
++  check(any, 'no demo person shows a thread or an activity');
++  await b.close();
++  console.log('errors:', JSON.stringify(errors)); process.exit(errors.length ? 1 : 0);
++})().catch((e) => { console.error(e); process.exit(1); });
+-- 
+2.43.0
+
