@@ -1,0 +1,293 @@
+From 5e4210d5554bf4d0e9388fe45fc941447b793a1f Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.ux" <cl-2.crm.ux@dinis>
+Date: Tue, 8 Dec 2026 02:36:24 +0000
+Subject: [PATCH] crm/site: density: the owner's bar carries Hot list,
+ Follow-ups, Contacts and Outbox; smaller decision buttons
+
+Dinis Cruz, ~02:07 UTC 8 Dec 2026 (relayed verbatim by cl-2.crm.conductor gen 3), on his picture 5 of
+More: "look at how inefficient in terms of size ... you should show all the ones that are relevant here
+... some of those should be on the main thing". Builds on cl-2.crm.designer's icon navigation (patch C).
+
+- Menu: OWNER_NAV and the model's built-in owner add hot, follow-ups, contacts and outbox; More keeps
+  Import and Unlinked threads. FIRST_ROW 4 -> 8, so a member's own pages also stay in the bar.
+- Decision buttons (.d-opt): 56 px (was 96), 17 px bold (was 22 heavy), 2 px border (was 3), one per
+  row on phones and two per row from 720 px. Agreed with the designer.
+- 641 to 1099 px: icon links 6 px inline padding, and a vault button that shortens its name. The bar
+  is one row from 800 px; from 641 to 799 px the vault button still takes a second row (it did at
+  641 px before this change), left to the designer.
+- Tests: menu expectations updated in firstvisit, ux-menu and ux tests, and in browser-ux,
+  browser-firstvisit and browser-demo-member. ux.test's "a file never widens" check now uses
+  threads, since outbox is an owner page. Node 361 pass; drift none; leak scan OK; browser ux,
+  design-fixes, firstvisit, demo-member, decision, coldwalk, hot, actions, outbox, ask, drafts,
+  invite, foryou-index and foryou pass.
+
+Applies after llm-dev's A and B, designer's C (2b05f04 here) and cl-2.crm.ux's Other patch on df1c97d.
+
+Agent: cl-2.crm.ux@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDBby8QnoKSp7XL2ha
+---
+ crm/model/crm.mjs                 |  5 +++--
+ crm/site/firstvisit.mjs           |  8 ++++++--
+ crm/site/style.css                | 18 ++++++++++++++----
+ crm/tests/browser-demo-member.cjs |  6 +++---
+ crm/tests/browser-firstvisit.cjs  |  4 ++--
+ crm/tests/browser-ux.cjs          |  6 +++---
+ crm/tests/firstvisit.test.mjs     |  2 +-
+ crm/tests/ux-menu.test.mjs        | 12 ++++++------
+ crm/tests/ux.test.mjs             | 10 +++++-----
+ 9 files changed, 43 insertions(+), 28 deletions(-)
+
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index e5fb67a..e0af0cf 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -300,7 +300,8 @@ export const UX_AGENT_FIELDS = ['design', 'theme', 'home', 'sections', 'features
+ const UX_FIELDS = ['schema', 'person', 'profile', ...UX_AGENT_FIELDS, 'updated_at', 'updated_by', 'proposed_by'];
+ // Built-in profiles, used with no file. They say what the app's menus say today (crm-ux-035, crm/site/firstvisit.mjs
+ // navFor), so reading crm.ux/1 with no file changes nobody's menu (a test holds uxFor and navFor together):
+-//   owner: decisions, today, board, people (fixed, as navFor's OWNER_NAV), nothing under More;
++//   owner: decisions, today, board, hot, follow-ups, contacts, people, outbox (fixed, as navFor's OWNER_NAV; the four
++//   after board added for density, Dinis Cruz 8 Dec 2026, cl-2.crm.ux), nothing under More;
+ //   member: the vault's menu, with import and threads under More; never the hot list; People only under More, as "The
+ //   team", when the vault has a team member or agent to show (cl-1.crm.design after the sherpa's walk 16, via
+ //   cl-1.crm.admin-dev (6), 1 Dec 2026, 22:05 UTC);
+@@ -309,7 +310,7 @@ const UX_FIELDS = ['schema', 'person', 'profile', ...UX_AGENT_FIELDS, 'updated_a
+ export const UX_BUILT_IN = {
+   invitee: { sections: [], more: [], off: ['ask', 'board_filters', 'add_company', 'import', 'requests', 'open_with_key', 'personal_vault'] },
+   member: { sections: null, more: ['import', 'threads'], off: ['import'] },
+-  owner: { sections: ['decisions', 'today', 'board', 'people'], more: [], off: [] },
++  owner: { sections: ['decisions', 'today', 'board', 'hot', 'follow-ups', 'contacts', 'people', 'outbox'], more: [], off: [] },
+   power: { sections: null, more: [], off: [] },
+ };
+ export function checkUx(v, u) {
+diff --git a/crm/site/firstvisit.mjs b/crm/site/firstvisit.mjs
+index e43ed0a..5cafbc7 100644
+--- a/crm/site/firstvisit.mjs
++++ b/crm/site/firstvisit.mjs
+@@ -66,7 +66,10 @@ export const plainTitle = (d) => String(d?.title || '').trim() || stripIds(d?.qu
+ // Invitee: no menu until a vault is open. Ask is a button and the theme lives on You, for every profile.
+ // navFor -> { items: [{ id, title }], more: [{ id, title }] }
+ // "Lead board", the page's own name, in the menu too (cl-1.crm.design, org-task0076: one name in both places).
+-export const OWNER_NAV = [{ id: 'decisions', title: 'Decisions' }, { id: 'today', title: 'Today' }, { id: 'board', title: 'Lead board' }, { id: 'people', title: 'People' }];
++// Density (Dinis Cruz, ~02:07 UTC 8 Dec 2026, on his picture 5 of More: "you should show all the ones that are relevant
++// here ... some of those should be on the main thing"; cl-2.crm.ux with cl-2.crm.designer's icons): the owner's bar also
++// carries Hot list, Follow-ups, Contacts and Outbox; More keeps the rare ones (Import, Unlinked threads).
++export const OWNER_NAV = [{ id: 'decisions', title: 'Decisions' }, { id: 'today', title: 'Today' }, { id: 'board', title: 'Lead board' }, { id: 'hot', title: 'Hot list' }, { id: 'follow-ups', title: 'Follow-ups' }, { id: 'contacts', title: 'Contacts' }, { id: 'people', title: 'People' }, { id: 'outbox', title: 'Outbox' }];
+ export const MORE_IDS = ['import', 'threads'];
+ export const MEMBER_NEVER = ['hot'];
+ export const TEAM_TITLE = 'The team';
+@@ -117,7 +120,8 @@ export function menuFor(profile, ux, usable, { team = false } = {}) {
+ // (the site owner's pipeline, design after walk 16); People for a member only as "The team" when there is a team to show
+ // (otherwise it only points to Contacts). The first row holds at most FIRST_ROW pages plus You; the rest go under More,
+ // after what is already there, in the vault's order.
+-export const FIRST_ROW = 4;
++// With icons the bar holds eight pages plus You in one row from 641 px (cl-2.crm.designer's patch C); was 4.
++export const FIRST_ROW = 8;
+ export function mayUse(profile, usable, { team = false } = {}) {
+   if (profile === 'invitee') return [];
+   const ids = (usable || []).map((x) => x?.id).filter((id) => typeof id === 'string' && MENU_HREFS[id] && id !== 'me');
+diff --git a/crm/site/style.css b/crm/site/style.css
+index 241d27b..4f79f4a 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -433,14 +433,17 @@ html[data-theme="night"] { color-scheme: dark; --bg: #121513; --fg: #e9ece6; --m
+ #d-error:empty { display: none; }
+ .d-question { font-family: var(--serif); font-size: clamp(22px, 3.4vw, 30px); line-height: 1.2; margin: 0 0 6px; font-weight: 700; }
+ .d-answer { font-size: 18px; padding: 8px 12px; border-radius: 8px; background: var(--accent-soft); }
+-.d-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+-.d-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 96px; padding: 14px 16px; font-size: 22px; font-weight: 800; text-align: left; border-radius: 12px; border: 3px solid var(--accent); background: transparent; color: var(--fg); justify-self: stretch; }
++/* Density (Dinis Cruz, 8 Dec 2026: "look at how inefficient in terms of size"; cl-2.crm.ux, agreed with cl-2.crm.designer):
++   option buttons 56 px (was 96), 17 px bold (was 22 heavy), 2 px border (was 3), two per row from 720 px. */
++.d-options { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 6px; }
++@media (min-width: 720px) { .d-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
++.d-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; padding: 8px 14px; font-size: 17px; font-weight: 700; text-align: left; border-radius: 10px; border: 2px solid var(--accent); background: transparent; color: var(--fg); justify-self: stretch; }
+ .d-opt-first { background: var(--accent); color: var(--bg); }
+ .d-opt-second { border-color: var(--warn); color: var(--warn); }
+ .d-opt:hover { filter: brightness(1.08); }
+-.d-opt .d-then { font-size: 14px; font-weight: 500; opacity: .9; }
++.d-opt .d-then { font-size: 13px; font-weight: 500; opacity: .9; }
+ .d-opt .d-rec { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 8px; border-radius: 999px; background: var(--brass-soft); color: var(--brass); }
+-.d-opt.chosen { outline: 4px solid var(--focus); outline-offset: 2px; }
++.d-opt.chosen { outline: 3px solid var(--focus); outline-offset: 2px; }
+ .d-note { grid-column: 1 / -1; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+ .d-note input { font: inherit; font-size: 15px; min-height: 40px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+ /* "Other: say it in your own words" on every decision (Dinis Cruz, 8 Dec 2026; cl-2.crm.ux): one quiet row under the options. */
+@@ -745,3 +748,10 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+ }
+ @media (prefers-reduced-motion: reduce) { .bar .lbl { transition: none; } }
+ @media (max-width: 640px) { .bar .ask-btn .i { vertical-align: -5px; margin-right: 4px; } }
++/* Density (cl-2.crm.ux, 8 Dec 2026): with the owner's eight pages in the bar, 641 to 1099 px tightens the icon links and
++   lets the vault button shorten its name (whole name on hover and in the menu it opens), so the bar stays one row. */
++@media (min-width: 641px) and (max-width: 1099px) {
++  .bar { gap: 4px; }
++  .bar nav > a, .bar .nav-more-btn, .bar .ask-btn, .bar .fb-btn { padding-inline: 6px; }
++  button.mode, #mode { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++}
+diff --git a/crm/tests/browser-demo-member.cjs b/crm/tests/browser-demo-member.cjs
+index 77add6c..ac99e72 100644
+--- a/crm/tests/browser-demo-member.cjs
++++ b/crm/tests/browser-demo-member.cjs
+@@ -61,8 +61,8 @@ const check = (ok, what) => { if (!ok) errors.push(what); };
+     await go(p, BASE + '#/today'); await p.locator('header.bar nav a[href="#/me"]').waitFor({ state: 'attached' });
+     const items = await p.$$eval('header.bar nav > a', (as) => as.map((a) => a.textContent.trim()));
+     const more = await p.$$eval('header.bar nav .nav-more-panel a', (as) => as.map((a) => a.textContent.trim()));
+-    check(items.join(',') === 'Today,Lead board,Follow-ups,Contacts,You', `${width} member: menu ${items.join(', ')}`);
+-    check(more.join(',') === 'Outbox,Import,Unlinked threads', `${width} member: More ${more.join(', ')}`);
++    check(items.join(',') === 'Today,Lead board,Follow-ups,Contacts,Outbox,You', `${width} member: menu ${items.join(', ')}`);
++    check(more.join(',') === 'Import,Unlinked threads', `${width} member: More ${more.join(', ')}`);
+     check(/You are seeing it as a member, Sam Example \(demo\)\. See it as the owner$/.test(await text('#banner')), `${width} member: the band reads "${await text('#banner')}"`);
+     // Walk 16: one queue (Today's Next for you is You's), no visitor box, no zero badge, the header names the demo member.
+     check(/^Next for you Read the welcome/.test(await text('.next-for-you')), `${width} member: Today's Next for you is "${(await text('.next-for-you')).slice(0, 80)}"`);
+@@ -120,7 +120,7 @@ const check = (ok, what) => { if (!ok) errors.push(what); };
+     check(await text('main h1') === 'You: Sam Example (demo)', `${width} member: You from the menu is not the demo member's ("${await text('main h1')}")`);
+     await go(p, BASE + '#/board'); await p.locator('#banner a[href="#/today?demo=owner"]').waitFor({ state: 'visible' });
+     await p.click('#banner a[href="#/today?demo=owner"]'); await p.locator('header.bar nav a[href="#/decisions"]').waitFor({ state: 'attached' });
+-    check((await p.$$eval('header.bar nav > a', (as) => as.map((a) => a.textContent.trim()))).join(',') === 'Decisions,Today,Lead board,People,You', `${width} member: See it as the owner does not give the owner's menu back`);
++    check((await p.$$eval('header.bar nav > a', (as) => as.map((a) => a.textContent.trim()))).join(',') === 'Decisions,Today,Lead board,Hot list,Follow-ups,Contacts,People,Outbox,You', `${width} member: See it as the owner does not give the owner's menu back`);
+     check(!/as a member/.test(await text('#banner')), `${width} member: the band still says member`);
+     const kept = await p.evaluate(async () => { const ME = await import('./me.js'); return { in: await ME.loggedIn(), n: (await ME.vaults()).length }; });
+     check(!kept.in && kept.n === 0, `${width}: the demo kept something ${JSON.stringify(kept)}`);
+diff --git a/crm/tests/browser-firstvisit.cjs b/crm/tests/browser-firstvisit.cjs
+index 02aff42..d0947d9 100644
+--- a/crm/tests/browser-firstvisit.cjs
++++ b/crm/tests/browser-firstvisit.cjs
+@@ -1,5 +1,5 @@
+ // Browser check of the first visit (org-task0064; cl-1.crm.design's ledger crm-ux-030 to 035), on the demo at 390 and
+-// 1440 px: the owner's menu (Decisions, Today, Board, People, You), the vault's name only in the header, the demo band,
++// 1440 px: the owner's menu (Decisions, Today, Lead board, Hot list, Follow-ups, Contacts, People, Outbox, You), the vault's name only in the header, the demo band,
+ // no trail on top pages, the theme on You and not in the top bar, the welcome page, and Next for you: drawn from the
+ // vault's tasks for this person, each item finishing by its done_when (a visit, or Mark done and Write it), and the pane
+ // gone when nothing actionable is left; one queue on Today and the welcome (org-task0076); People's way to Contacts when it has no one of its own (org-task0068). The demo bundle is served with a made-up person named Owner A and two tasks.
+@@ -42,7 +42,7 @@ const task = (id, title, done_when) => JSON.stringify({ schema: 'crm.task/1', id
+ 
+     await p.goto(BASE + '#/today'); await p.waitForSelector('.next-for-you', { timeout: 15000 });
+     const menu = await p.$$eval('header.bar nav > a', (as) => as.map((a) => a.textContent.trim())); // the first row; the rest is under More (org-task0087)
+-    check(menu.join(',') === 'Decisions,Today,Lead board,People,You', `${width} menu: ${menu.join(', ')}`);
++    check(menu.join(',') === 'Decisions,Today,Lead board,Hot list,Follow-ups,Contacts,People,Outbox,You', `${width} menu: ${menu.join(', ')}`);
+     check(!(await p.$('header.bar #theme')), `${width} the theme is still in the top bar`);
+     check((await p.textContent('#vaulthead')).trim() === 'Demo CRM', `${width} header: "${(await p.textContent('#vaulthead')).trim()}"`);
+     check(await p.isVisible('#banner'), `${width} demo: the band is not shown`);
+diff --git a/crm/tests/browser-ux.cjs b/crm/tests/browser-ux.cjs
+index 208dba9..a22dd28 100644
+--- a/crm/tests/browser-ux.cjs
++++ b/crm/tests/browser-ux.cjs
+@@ -1,5 +1,5 @@
+ // Browser check of org-task0044 slice 1 (a person's CRM UX, read only; cl-1.crm.design's rules), on the demo at 390 and
+-// 1440 px. Owner with no file: today's menu (Decisions, Today, Lead board, People, You), no More, "Built-in for owners" on
++// 1440 px. Owner with no file: the menu (Decisions, Today, Lead board, Hot list, Follow-ups, Contacts, People, Outbox, You; density, 8 Dec 2026), Import and Unlinked threads under More, "Built-in for owners" on
+ // You. Owner with a made-up ux/pa01.json: its sections first, Today kept, You last, the rest under More (Decisions among them), which opens with
+ // aria-current on its page; an unknown theme leaves the browser's own; its design applies unless this browser chose one;
+ // a hostile why is shown as text; the agent view's menu is the one on the page. Invitee (an invite link): no menu.
+@@ -42,9 +42,9 @@ const opener = async (p, width) => { if (width < 641 && await p.isVisible('.menu
+     // Owner, no file: nobody's menu changes.
+     { const { ctx, p } = await context(b, width, null);
+       await go(p, BASE + '#/today'); await settle(p, 'header.bar nav a[href="#/me"]');
+-      check((await menuOf(p)).join(',') === 'Decisions,Today,Lead board,People,You', `${width} no file: menu ${(await menuOf(p)).join(', ')}`);
++      check((await menuOf(p)).join(',') === 'Decisions,Today,Lead board,Hot list,Follow-ups,Contacts,People,Outbox,You', `${width} no file: menu ${(await menuOf(p)).join(', ')}`);
+       // org-task0087: nothing the owner may use leaves the menu; the demo's other sections are under More.
+-      check((await moreOf(p)).join(',') === 'Hot list,Follow-ups,Contacts,Outbox,Import,Unlinked threads', `${width} no file: More ${(await moreOf(p)).join(', ')}`);
++      check((await moreOf(p)).join(',') === 'Import,Unlinked threads', `${width} no file: More ${(await moreOf(p)).join(', ')}`);
+       // org-task0088 (b): Add your first contact's Add a company lands on the board with its form open and focused.
+       await go(p, BASE + '#/board?add=1'); await settle(p, '#add-org');
+       check(await p.$eval('#add-org', (f) => f.closest('details').open) && await p.evaluate(() => document.activeElement?.id) === 'o-name', `${width} #/board?add=1: the Add a company form is not open with focus in it`);
+diff --git a/crm/tests/firstvisit.test.mjs b/crm/tests/firstvisit.test.mjs
+index 59afcac..902f7c3 100644
+--- a/crm/tests/firstvisit.test.mjs
++++ b/crm/tests/firstvisit.test.mjs
+@@ -32,7 +32,7 @@ test('profile: a personal vault, or this browser\'s key as the trust root or the
+   assert.equal(FV.personByKey(v, ''), null);
+ });
+ test('menu: owner sees Decisions, Today, Board, People, You; member the vault sections then You; invitee You', () => {
+-  assert.deepEqual(FV.navFor('owner', [{ id: 'hot', title: 'Hot list' }]).items.map((x) => x.title), ['Decisions', 'Today', 'Lead board', 'People', 'You']);
++  assert.deepEqual(FV.navFor('owner', [{ id: 'hot', title: 'Hot list' }]).items.map((x) => x.title), ['Decisions', 'Today', 'Lead board', 'Hot list', 'Follow-ups', 'Contacts', 'People', 'Outbox', 'You']);
+   { const n = FV.navFor('member', [{ id: 'today', title: 'Today' }, { id: 'hot', title: 'Hot list' }]); assert.deepEqual(n.items.map((x) => x.id), ['today', 'me']); assert.deepEqual(n.more.map((x) => x.id), [], 'no Hot list for a member (walk 16)'); }
+   assert.deepEqual(FV.navFor('invitee', [{ id: 'today', title: 'Today' }]), { items: [], more: [] });
+ });
+diff --git a/crm/tests/ux-menu.test.mjs b/crm/tests/ux-menu.test.mjs
+index 0401a3a..425686b 100644
+--- a/crm/tests/ux-menu.test.mjs
++++ b/crm/tests/ux-menu.test.mjs
+@@ -15,7 +15,7 @@ const NO_TODAY = S(['board', 'people', 'hot']);
+ // crm-ux-035, as design settled the built-ins (20:39 UTC): owner sections [decisions, today, board, people], more [];
+ // member the vault's sections with import, threads and hot under more.
+ const builtIn = (profile, usable) => profile === 'owner'
+-  ? { from: 'built-in owner', sections: ['decisions', 'today', 'board', 'people'], more: [] }
++  ? { from: 'built-in owner', sections: crm.UX_BUILT_IN.owner.sections, more: [] }
+   : { from: `built-in ${profile}`, sections: usable.map((x) => x.id).filter((id) => !OLD_MORE.includes(id)), more: usable.map((x) => x.id).filter((id) => OLD_MORE.includes(id)) };
+ // The member built-in as crm-ux-035 had it before walk 16 (hot under More, people in the list): menuFor still gives navFor.
+ const OLD_MORE = ['import', 'threads', 'hot'];
+@@ -50,7 +50,7 @@ test('the menu rule: Today and You kept, unusable pages skipped, More in file or
+   assert.deepEqual(FV.menuFor('member', { from: 'built-in member', sections: ['board', 'people'], more: ['hot'] }, NO_TODAY).items.map((x) => x.id), ['today', 'board', 'me'], 'before the model adds it: Today first all the same');
+   assert.deepEqual(FV.menuFor('invitee', ux, MEMBER), { items: [], more: [] }, 'no menu for an invitee until a vault is open');
+   assert.equal(FV.menuFor('owner', ux, ALL).items[0].title, 'Lead board', 'the owner keeps the menu\'s own names');
+-  assert.deepEqual(FV.menuFor('owner', { from: 'ux/p.json', sections: ['board'], more: ['hot'] }, S(['today', 'board', 'hot'])).more.map((x) => x.id), ['hot', 'decisions', 'people', 'follow-ups', 'contacts', 'outbox', 'import', 'threads'], 'an owner keeps Decisions and People, and every other page, under More');
++  assert.deepEqual(FV.menuFor('owner', { from: 'ux/p.json', sections: ['board'], more: ['hot'] }, S(['today', 'board', 'hot'])).more.map((x) => x.id), ['hot', 'decisions', 'follow-ups', 'contacts', 'people', 'outbox', 'import', 'threads'], 'an owner keeps Decisions and People, and every other page, under More');
+ });
+ 
+ test('home: the UX\'s home only if it is in the menu, else the profile\'s default', () => {
+@@ -122,7 +122,7 @@ test('walk 16: a member never gets the Hot list; People only under More as "The
+     }
+     assert.deepEqual(FV.menuFor('member', builtIn('member', ALL), ALL, { team }), FV.keepAll('member', n, ALL, { team }), 'no file: menuFor gives navFor, with the rest under More');
+   }
+-  assert.deepEqual(FV.navFor('owner', ALL, { team: false }).items.map((x) => x.id), ['decisions', 'today', 'board', 'people', 'me'], 'the owner keeps People');
++  assert.deepEqual(FV.navFor('owner', ALL, { team: false }).items.map((x) => x.id), ['decisions', 'today', 'board', 'hot', 'follow-ups', 'contacts', 'people', 'outbox', 'me'], 'the owner keeps People (and, for density, the four pages that were under More)');
+   assert.ok(FV.navFor('power', ALL).items.some((x) => x.id === 'hot') || FV.navFor('power', ALL).more.some((x) => x.id === 'hot'), 'power is unchanged');
+ });
+ 
+@@ -133,7 +133,7 @@ test('walk 16: a member never gets the Hot list; People only under More as "The
+ const beforeSlice1 = (p, usable) => p === 'invitee' ? [] : p === 'owner' ? ['decisions', 'today', 'board', 'people', 'me'] : [...usable.map((x) => x.id), 'me'];
+ // A real team vault's manifest shape (made-up titles): its own name for the board, every page the site has, in its order.
+ const REAL = [{ id: 'today' }, { id: 'board', title: 'Work board' }, { id: 'follow-ups' }, { id: 'people' }, { id: 'hot' }, { id: 'contacts' }, { id: 'outbox' }, { id: 'import' }, { id: 'threads' }, { id: 'decisions' }];
+-test('nothing a role may use leaves the menu: what was reachable before slice 1 is reachable now, first row at most four and You', () => {
++test('nothing a role may use leaves the menu: what was reachable before slice 1 is reachable now, first row at most FIRST_ROW (eight since the icons) and You', () => {
+   const j = JSON.stringify;
+   for (const sections of [REAL, ALL, MEMBER, NO_TODAY]) for (const team of [false, true]) {
+     const v = crm.readVault({ 'manifest.json': j({ schema: 'crm.vault/1', owner: 'Owner A', sections }) });
+@@ -152,8 +152,8 @@ test('nothing a role may use leaves the menu: what was reachable before slice 1
+   const v = crm.readVault({ 'manifest.json': j({ schema: 'crm.vault/1', owner: 'Owner A', sections: REAL }) });
+   const usable = crm.sectionsFor(v.manifest).filter((x) => HREFS[x.id]);
+   const row = (p) => FV.menuFor(p, crm.uxFor(v, 'p-0000aaaa', { profile: p }), usable).items.map((x) => x.title).join(', ');
+-  assert.equal(row('owner'), 'Decisions, Today, Lead board, People, You');
+-  assert.equal(row('member'), 'Today, Work board, Follow-ups, Contacts, You');
++  assert.equal(row('owner'), 'Decisions, Today, Lead board, Hot list, Follow-ups, Contacts, People, Outbox, You');
++  assert.equal(row('member'), 'Today, Work board, Follow-ups, Contacts, Outbox, Decisions, You', 'with icons the first row holds eight (density, 8 Dec 2026)');
+   // A file cannot take a page away either: what it leaves out goes under More.
+   const f = FV.menuFor('member', { from: 'ux/p.json', sections: ['board'] }, usable);
+   assert.deepEqual(f.items.map((x) => x.id), ['board', 'today', 'me']);
+diff --git a/crm/tests/ux.test.mjs b/crm/tests/ux.test.mjs
+index fc24060..39df5a6 100644
+--- a/crm/tests/ux.test.mjs
++++ b/crm/tests/ux.test.mjs
+@@ -40,12 +40,12 @@ test('crm.ux/1: both examples check out, and each rule refuses what it should',
+ });
+ 
+ test('uxFor narrows the vault menu, never widens it, and falls back to the built-in profiles', () => {
+-  const v = crm.readVault({ ...base, 'ux/p-0000aaaa.json': j({ ...owner, sections: ['decisions', 'today', 'outbox'], home: 'decisions' }) });
++  const v = crm.readVault({ ...base, 'ux/p-0000aaaa.json': j({ ...owner, sections: ['decisions', 'today', 'threads'], home: 'decisions' }) });
+   const a = crm.uxFor(v, 'p-0000aaaa');
+   assert.deepEqual(a.sections, ['decisions', 'today']);
+-  assert.deepEqual(a.more, ['board', 'people']);
++  assert.deepEqual(a.more, ['board', 'people', 'hot', 'follow-ups', 'contacts', 'outbox'], "the owner's built-in pages a file leaves out go under More (density, 8 Dec 2026)");
+   assert.equal(a.home, 'decisions');
+-  assert.match(a.notes.join(), /section outbox is not in this vault's menu/);
++  assert.match(a.notes.join(), /section threads is not in this vault's menu/);
+   assert.equal(a.features.import, false); assert.equal(a.features.ask, true);
+   const b = crm.uxFor(v, 'p-0000bbbb', { profile: 'invitee' });
+   assert.equal(b.from, 'built-in invitee'); assert.equal(b.home, null); assert.deepEqual(b.sections, []);
+@@ -90,11 +90,11 @@ test("read leniently: values outside the lists fall back to the app's default, w
+ });
+ 
+ // cl-1.crm.admin-dev (6), via cl-1.conductor.crm, 1 Dec 2026, 21:07 UTC: an owner's four pages never vanish.
+-test("an owner's file keeps the four owner pages: listed ones shown even if the vault's menu lacks them, the rest under More", () => {
++test("an owner's file keeps the owner's pages: listed ones shown even if the vault's menu lacks them, the rest under More", () => {
+   const files = { ...base, 'manifest.json': j({ schema: 'crm.vault/1', owner: 'Owner A', sections: [{ id: 'today' }, { id: 'board' }, { id: 'people' }, { id: 'hot' }] }) };
+   const a = crm.uxFor(crm.readVault({ ...files, 'ux/p-0000aaaa.json': j({ ...owner, sections: ['today', 'board'], home: 'today' }) }), 'p-0000aaaa');
+   assert.deepEqual(a.sections, ['today', 'board']);
+-  assert.deepEqual(a.more, ['people', 'hot', 'decisions'], 'decisions is under More, not gone');
++  assert.deepEqual(a.more, ['people', 'hot', 'decisions', 'follow-ups', 'contacts', 'outbox'], 'decisions is under More, not gone');
+   const b = crm.uxFor(crm.readVault({ ...files, 'ux/p-0000aaaa.json': j({ ...owner, sections: ['decisions', 'today'], home: 'decisions' }) }), 'p-0000aaaa');
+   assert.deepEqual(b.sections, ['decisions', 'today']); assert.equal(b.home, 'decisions');
+   const m = crm.uxFor(crm.readVault({ ...files, 'ux/p-0000bbbb.json': j({ ...invitee, profile: 'member', sections: ['today', 'decisions'] }) }), 'p-0000bbbb');
+-- 
+2.43.0
+

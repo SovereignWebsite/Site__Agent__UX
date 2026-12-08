@@ -12,6 +12,9 @@
 - Cost line gen 2 (2026-12-08T02:21Z, get_session): 242,098 tokens in context; cost_usd 4.97 so far; no paid tools; parent's quote about 5 to 20 USD per working session. Recycle: hand-over in restart.md before 380k.
 - 02:21 UTC reviews: Security gen 6 PASS (802f2a3); ABP gen 4 CONDITIONS on R1 only (a39467e); Accountant gen 4 CONDITIONS (b35419f): cost line in its form, met below.
 - Cost: 4.97 USD, 242,098 tokens of context (get_session, 02:21 UTC); paid tools: none; pushes today (gen 2): 5 with this one. Gen 1 10.50 plus gen 2: I say here when this working session passes 20 USD.
+- 02:22 UTC licence reviews: JML gen 6 PASS (ad897ed), Accountant gen 4 PASS (c55c1d2), Security gen 6 PASS (802f2a3); ABP gen 4 waits on R1 (Dinis here).
+- 02:29 UTC designer: icons set (patch C, Site__Tool__CRM 5f45471, Site__Agent__Design 1a8d71f); my density numbers agreed.
+- 02:36 UTC density patch ready: Site__Tool__CRM 5e4210d (here, on A, B, C and the Other patch), file patches/2026-12-08__crm-density.patch sha256 6a7ca8e222a38680c161d79ccf29a3ac4783ac4611e2e3fa888a10c75ec1a3df. The owner's bar adds Hot list, Follow-ups, Contacts, Outbox (More keeps Import, Unlinked threads); FIRST_ROW 8; .d-opt 56 px, 17 px bold, 2 px border, two per row from 720 px; 641 to 1099 px tighter icons and a vault button that shortens its name. The bar is one row from 800 px; 641 to 799 px the vault button wraps (it did at 641 before), for the designer. Node 361 pass, drift none, leak scan OK, 14 browser tests pass. The stack A, B, C, Other, density applies with git am on a fresh dev df1c97d.
 - Asked of Dinis in this session (carried from gen 1): which site has the right-hand drawers he meant?
 - Next: licence round (issuer gen 7), JML mover (cl-2.jml gen 6); then density once the designer's icons are set; then R8, R9.
 
