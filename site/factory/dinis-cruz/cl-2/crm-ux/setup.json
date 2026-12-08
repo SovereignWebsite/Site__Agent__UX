@@ -61,7 +61,9 @@
   "model": "not named in pushed files: read it from get_session",
   "wake": "on demand only: a message from Dinis in this session, my parent, my teammates or a reviewer; no scheduled task",
   "paid_tools": "none",
-  "quote": "about 5 to 20 USD per working session (parent's quote, its now.md 8 Dec); no paid tools"
+  "quote": "about 5 to 20 USD per working session (parent's quote, its now.md 8 Dec); no paid tools",
+  "cost_line": "now.md, one line per wake or milestone: USD and tokens from get_session with the time read, paid tools, pushes today, where the session stands against the quote, items delivered",
+  "quote_rule": "parent's quote about 5 to 20 USD per working session; say in now.md when it passes 20 USD; no paid tool without a quote and Dinis's yes"
  },
  "recycle": {
   "mark": 380000,
