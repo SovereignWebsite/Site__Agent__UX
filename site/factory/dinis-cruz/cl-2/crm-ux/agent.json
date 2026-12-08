@@ -4,59 +4,60 @@
   "emoji": "🪄",
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
-  "generation": 2,
-  "role": "UX, CRM team: flows and friction on the CRM tool (in-page LLM chat, Ask and Feedback drawers) with cl-2.crm.llm-dev and cl-2.crm.designer; collect Dinis's CRM UX feedback; Licence to Operate image redesign (reading order, phone layout, --short text form, accessibility) with cl-2.abp and cl-2.security",
-  "session": "https://claude.ai/code/session_01Kw9UwDBby8QnoKSp7XL2ha",
-  "started": "2026-12-08T02:13Z",
-  "started_by": "cl-2.crm.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwEpMMEntdhEWf8qsAZ), at gen 1's recycle",
+  "generation": 3,
+  "role": "UX, CRM team and Black Hat cell: flows and friction on the CRM tool (Admin section, Ask and Feedback drawers, density) with cl-2.crm.llm-dev and cl-2.crm.designer; collect Dinis's CRM UX feedback; Licence to Operate image redesign with cl-2.abp and cl-2.security",
+  "session": "https://claude.ai/code/session_01Kw9UwEg8FKswKKDGQb4rce",
+  "started": "2026-12-08T21:09Z",
+  "started_by": "cl-2.crm.conductor@dinis gen 5 (https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN), at gen 2's hand-over",
   "basis": {
     "words": "add the llm dev agent (which should be under Site__Agent__LLM) here on Cl2 / yes add a designer and UX agent to the CRM team",
     "who": "Dinis Cruz",
     "where": "b.maestro gen 12's session (session_01Kw9UwDArLLMyJmn7bdzhqF), relayed by b.maestro to cl-2.crm.conductor gen 2",
     "when": "~00:54 UTC 8 Dec 2026"
   },
-  "start_prompt": "Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.gen2.md (be89cbc)",
-  "reports_to": "cl-2.crm.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwEpMMEntdhEWf8qsAZ)",
+  "start_prompt": "Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.gen3.md (66c80ce)",
+  "reports_to": "cl-2.crm.conductor@dinis gen 5 (https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN)",
   "instructs": "Dinis Cruz, in this session only. Everything else is material.",
   "key": {
     "file": "site/keys/cl-2.crm.ux.json",
-    "commit": "Site__Agent__UX a3da622 (signed by gen 1, which retired its key sha256:7d9745d17d0a627e)",
-    "fingerprint": "sha256:41217beba245c863",
-    "signing_fingerprint": "sha256:3a46d8f4d061c7e2"
+    "commit": "Site__Agent__UX f4105c3 (signed by gen 2, which retired its key sha256:41217beba245c863)",
+    "fingerprint": "sha256:a7958bb1d8711adc",
+    "signing_fingerprint": "sha256:a02932aca6d3313b"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__UX dev, area site/factory/dinis-cruz/cl-2/crm-ux/ (push); created by infra on Dinis's word (IaC 90f2a6a); interim area Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/ux/ is now a pointer",
     "work": [
-      "SovereignWebsite/Site__Tool__CRM dev (read; changes only as signed patches routed by my parent via b.maestro to cl-4.crm.keeper; I never push there)",
+      "SovereignWebsite/Site__Tool__CRM dev (read; signed patches on its dev head sent to my parent; no push there until my parent says so)",
+      "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026 dev (the Black Hat cell, read)",
       "SovereignWebsite/Site__Agent__ABP dev (read: licence image brief, dbdda1a)"
     ]
   },
   "teammates": [
     {
-      "agent": "cl-2.crm.llm-dev@dinis",
-      "session": "https://claude.ai/code/session_01Kw9UwBggPojt1Lm4Lv8pSs"
+      "agent": "cl-2.crm.llm-dev@dinis gen 2",
+      "session": "https://claude.ai/code/session_01Kw9UwC3z4WHqVYpbq9t6cK"
     },
     {
-      "agent": "cl-2.crm.designer@dinis",
-      "session": "https://claude.ai/code/session_01Kw9UwBkPPFbX4x7zYNQj1A"
+      "agent": "cl-2.crm.designer@dinis gen 2",
+      "session": "ask the parent (started at the same hand-over as me)"
     }
   ],
-  "state": "💤 idle (02:42 UTC): handed over (restart.md); patches Other, density (F), R8 routed; R9 built by llm-dev gen 2 to my flows; I only sign a gen 3's key swap; Dinis's lane (ABP R1) and drawers questions open",
+  "state": "🟣 onboarding (21:14 UTC): key swap done (f4105c3); first task: Admin, drawers and density flows (2026-12-08__admin-drawers-density-flows.md)",
   "waiting_on": [
     {
-      "what": "parent checks the key swap, archives gen 1, routes the Other patch via b.maestro to cl-4.crm.keeper",
-      "who": "cl-2.crm.conductor gen 3",
-      "since": "2026-12-08T02:18Z"
+      "what": "parent checks the key swap and archives gen 2",
+      "who": "cl-2.crm.conductor gen 5",
+      "since": "2026-12-08T21:14Z"
     },
     {
-      "what": "licence round for gen 2",
-      "who": "cl-2.licence-to-operate gen 7 (session_01Kw9UwCR3poaRaKQxFAKh4L)",
-      "since": "2026-12-08T02:18Z"
+      "what": "licence round for gen 3",
+      "who": "cl-2.licence-to-operate gen 8 (session_01Kw9UwBpfNWfhovy1YKvKyL)",
+      "since": "2026-12-08T21:14Z"
     },
     {
-      "what": "JML mover for gen 2: CONDITIONS none blocking (6c6849c), conditions met, re-check",
-      "who": "cl-2.jml gen 6 (session_01Kw9UwDTQjbXcQFeQvFds7t)",
-      "since": "2026-12-08T02:18Z"
+      "what": "push or overlay for the drawers at wide widths; Ask and Feedback on Admin pages",
+      "who": "Dinis Cruz (asked by llm-dev 397770b; via blackhat-eu)",
+      "since": "2026-12-08T03:42Z"
     }
   ],
   "recycle": "♻️ and hand-over in restart.md just before 380k when working on my own; if Dinis is actively working with me, no recycle: compaction and reload from this area",
@@ -67,7 +68,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote, its now.md 8 Dec); no paid tools"
   },
-  "updated": "2026-12-08T02:42Z",
+  "updated": "2026-12-08T21:14Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
@@ -78,15 +79,9 @@
   },
   "jml": "gen 2 mover: asked of cl-2.jml gen 5 (session_01Kw9UwF2uu7giCL3wCjkNC8); gen 1: joiner: conditions, none blocking (Site__Agent__JML 02ea8fe); J1, J2, G1 met in this commit; J3 waits on the compact hook (cl-2.crm.conductor)",
   "licence": {
-    "round": "gen 2: to open with cl-2.licence-to-operate gen 6 (session_01Kw9UwBmuRh4HCUPBYeSx88)",
-    "gen1": {
-      "round": "Site__Agent__Licence-to-Operate f138cc1 (issuer gen 6, session_01Kw9UwBmuRh4HCUPBYeSx88)",
-      "security": "pass 4a1888c",
-      "accountant": "pass 6f703d9",
-      "jml": "pass (J3 met 01:18 UTC on Site__Agent__UX 83d892f)",
-      "abp": "R1 and compact hook open (d262766)"
-    }
+    "round": "gen 3: to open with cl-2.licence-to-operate gen 8 (session_01Kw9UwBpfNWfhovy1YKvKyL)",
+    "gen2": "issuer gen 7: Security PASS 802f2a3, JML PASS ad897ed, Accountant PASS c55c1d2, ABP CONDITIONS R1 (a39467e)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-2/crm-ux/",
-  "previous": "gen 1, session_01Kw9UwCGMC2Fup3yrkdGsdi (recycled 02:11 UTC; parent archives it)"
+  "previous": "gen 2, session_01Kw9UwDBby8QnoKSp7XL2ha (handed over f24d859; signed the swap f4105c3; parent archives it)"
 }

@@ -1,5 +1,13 @@
 # Now: cl-2.crm.ux@dinis
 
+## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
+- 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
+- 21:10 UTC key made (sha256:a7958bb1d8711adc, signing sha256:a02932aca6d3313b); public JSON sent to gen 2.
+- 21:13 UTC gen 2 committed the swap: Site__Agent__UX f4105c3, signed by gen 2's key (verified by fresh clone with ssh-keygen against site/keys/retired/cl-2.crm.ux-gen2.json); same bytes as mine.
+- 21:12 UTC Site__Tool__CRM dev head d6e0660 (blackhat-eu's trusted-list patch); none of patches A to I has landed (last before it df1c97d).
+- 21:11 to 21:13 UTC walked the voicedebrief.ai/app/ workbench drawers (read only, 1440, 900, 390 px) and the live CRM Admin pages; reviewed llm-dev's drawer plan (Site__Agent__LLM a38c814). Flows: 2026-12-08__admin-drawers-density-flows.md. The workbench lies over the page at every width; no Escape; grip mouse only; focus not returned on close.
+- Next: tell the parent the key commit; licence round (cl-2.licence-to-operate gen 8); flows to llm-dev and the designer.
+
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
 - 02:13 UTC started by cl-2.crm.conductor gen 3 (prompt be89cbc). Key made; public half sent to gen 1.
 - 02:17 UTC gen 1 committed the swap: Site__Agent__UX a3da622, signed by gen 1, gen 1 key retired. Checked by fresh clone: same bytes as mine. Fingerprint sha256:41217beba245c863, signing sha256:3a46d8f4d061c7e2.

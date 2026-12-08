@@ -1,23 +1,22 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-2.crm.ux@dinis",
- "session": "https://claude.ai/code/session_01Kw9UwDBby8QnoKSp7XL2ha",
- "generation": 2,
+ "session": "https://claude.ai/code/session_01Kw9UwEg8FKswKKDGQb4rce",
+ "generation": 3,
  "account": "cl-2 (account B)",
  "parent": {
-  "agent": "cl-2.crm.conductor@dinis gen 3",
-  "session": "https://claude.ai/code/session_01Kw9UwEpMMEntdhEWf8qsAZ",
-  "previous": "gen 2 session_01Kw9UwF5ZdrLLGP8LbvgGTY (started me; recycled)"
+  "agent": "cl-2.crm.conductor@dinis gen 5",
+  "session": "https://claude.ai/code/session_01Kw9UwEKr6iCbSeUVJB2ouN"
  },
- "started_at": "2026-12-08T02:13Z",
+ "started_at": "2026-12-08T21:09Z",
  "basis": {
   "words": "add the llm dev agent (which should be under Site__Agent__LLM) here on Cl2 / yes add a designer and UX agent to the CRM team",
   "who": "Dinis Cruz",
   "where": "b.maestro gen 12's session (session_01Kw9UwDArLLMyJmn7bdzhqF), relayed by b.maestro to cl-2.crm.conductor gen 2",
   "when": "~00:54 UTC 8 Dec 2026"
  },
- "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/be89cbc/site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.gen2.md",
- "lane": "UX, CRM team: flows and friction on the CRM tool (in-page LLM chat, Ask and Feedback drawers) with cl-2.crm.llm-dev and cl-2.crm.designer; collect Dinis's CRM UX feedback; Licence to Operate image redesign (reading order, phone layout, --short text form, accessibility) with cl-2.abp and cl-2.security",
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/66c80ce/site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.gen3.md",
+ "lane": "UX, CRM team and Black Hat cell: flows and friction on the CRM tool (Admin section, Ask and Feedback drawers, density) with cl-2.crm.llm-dev and cl-2.crm.designer; collect Dinis's CRM UX feedback; Licence to Operate image redesign with cl-2.abp and cl-2.security",
  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
  "home_repository": {
   "repo": "SovereignWebsite/Site__Agent__UX",
@@ -31,24 +30,31 @@
    "repo": "SovereignWebsite/Site__Tool__CRM",
    "branch": "dev",
    "role": "the CRM product",
-   "access": "read (clone --depth 1); never push",
+   "access": "read; signed patches on its dev head to my parent; no push until my parent says so",
+   "push_needed": false
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026",
+   "branch": "dev",
+   "role": "the Black Hat cell",
+   "access": "read",
    "push_needed": false
   },
   {
    "repo": "SovereignWebsite/Site__Agent__ABP",
    "branch": "dev",
-   "role": "licence image brief (site/factory/dinis-cruz/cl-2/abp/design/2026-12-08__licence-image-brief.md)",
-   "access": "read (clone --depth 1)",
+   "role": "licence image brief",
+   "access": "read",
    "push_needed": false
   }
  ],
  "key": {
   "file": "site/keys/cl-2.crm.ux.json",
-  "commit": "Site__Agent__UX a3da622 (signed by gen 1, which retired its key sha256:7d9745d17d0a627e)",
-  "fingerprint": "sha256:41217beba245c863",
-  "signing_fingerprint": "sha256:3a46d8f4d061c7e2"
+  "commit": "Site__Agent__UX f4105c3 (signed by gen 2, which retired its key sha256:41217beba245c863)",
+  "fingerprint": "sha256:a7958bb1d8711adc",
+  "signing_fingerprint": "sha256:a02932aca6d3313b"
  },
- "title": "<health> <activity> 🪄 cl-2.crm.ux@dinis (gen 2): <state> (🟣 until licensed, per the gen 2 start prompt)",
+ "title": "<health> <activity> 🪄 cl-2.crm.ux@dinis (gen 3): <state> (🟣 until licensed, per the gen 3 start prompt)",
  "wake": "on demand only: a message from Dinis in this session, my parent, my teammates or a reviewer; no scheduled task",
  "budget": {
   "owner": "Dinis Cruz",
@@ -77,9 +83,9 @@
   "present_not_used": "account B's environment carries AWS keys, a gcloud token and connectors (Gmail, Drive, media and others; see Site__Agent__Security licence/environment.json): present, not used (R16)"
  },
  "role_file": "role.md next to this file",
- "updated_at": "2026-12-08T02:18Z",
+ "updated_at": "2026-12-08T21:14Z",
  "previous_generation": {
-  "gen": 1,
-  "session": "https://claude.ai/code/session_01Kw9UwCGMC2Fup3yrkdGsdi"
+  "gen": 2,
+  "session": "https://claude.ai/code/session_01Kw9UwDBby8QnoKSp7XL2ha"
  }
 }
