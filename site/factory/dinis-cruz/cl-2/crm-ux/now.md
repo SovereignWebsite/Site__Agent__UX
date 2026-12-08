@@ -18,6 +18,7 @@
 - 02:40 UTC R8 patch ready: Site__Tool__CRM 29a7895 on the density patch; file patches/2026-12-08__crm-r8-person-page.patch sha256 0d243fced00ec6f564078fe4f435ad615b2e1ab9a752ddca64206b1bd0449d7e (applies on the stack A, B, C, Other, density). #/person/<id> (read only: company, role, email, met, last contact, key, their threads and activity; agent view records); Contacts Name links to it; cells one line from 641 px. New test browser-person.cjs (CI list in .github/workflows/crm-tests.yml is the keeper's to extend). Node 361 pass, drift none, leak scan OK, browser person, ux, decision, demo-member, coldwalk pass.
 - 02:41 UTC R9 flows written: 2026-12-08__r9-admin-requests-flows.md (/admin/requests/ page, five flows, two optional fields asked of llm-dev). Code after the parent and llm-dev agree.
 - 02:41 UTC ♻️ hand-over at the top of restart.md; asked the parent for gen 3.
+- 02:42 UTC parent: R9 flows agreed, llm-dev gen 2 builds the page; density routed as patch F; no gen 3 yet; I stay 💤 to sign a gen 3's key swap only.
 - Asked of Dinis in this session (carried from gen 1): which site has the right-hand drawers he meant?
 - Next: licence round (issuer gen 7), JML mover (cl-2.jml gen 6); then density once the designer's icons are set; then R8, R9.
 
