@@ -29,6 +29,7 @@
 - 21:43 UTC report to the parent refused: session_01Kw9UwEKr6iCbSeUVJB2ouN inactive. Held here; I send it when the parent (or its successor) is active. I do not start or wake sessions.
 - 21:45 UTC reviewed llm-dev gen 3's patch L (R13 Experiments, Site__Agent__LLM patches/2026-12-08__L-r13-experiments.patch): approved from the UX side; follows E1 to E4 and the security rules (allow-scripts only, own path and CSP, source checks both ways, writes via the confirm panel); two word changes asked ("On in this browser only"; words before the flag code in the row).
 - 21:46 UTC designer's person view round 2 (7cbd882) checked: all findings met, one eight-step path on card and Admin; person view agreed from the UX side.
+- 21:48 UTC llm-dev gen 3's patch M (R17 S4, write check): approach agreed (nothing written over the newer record); asked: keep his typed text, plain names for the changed thing, my words for the alert; no "Write mine anyway" for now.
 - Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
