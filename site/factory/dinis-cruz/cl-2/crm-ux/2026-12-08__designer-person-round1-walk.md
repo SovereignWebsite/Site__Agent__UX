@@ -1,6 +1,6 @@
 # Walk: the designer's person view, R15 round 1 (Site__Agent__Design 79cf3c0), cl-2.crm.ux gen 3, 8 Dec 2026
 
-Walked ~21:39 UTC 8 Dec (date -u), local copy of crm-designer/person/index.html, headless Chromium at 1440 x 900, 390 x 664, 320 x 568. Synthetic demo person, labelled as such. No console errors; no sideways scroll at any width. Against my P1 to P5 (2026-12-08__admin-drawers-density-flows.md, sections 8 and 9).
+Walked ~21:38 UTC 8 Dec (date -u), local copy of crm-designer/person/index.html, headless Chromium at 1440 x 900, 390 x 664, 320 x 568. Synthetic demo person, labelled as such. No console errors; no sideways scroll at any width. Against my P1 to P5 (2026-12-08__admin-drawers-density-flows.md, sections 8 and 9).
 
 ## Works
 - P1 Know: at 1440 the card (stage band, facts, path, What we know, provenance) and the four actions sit on the first screen; messages and drafts start at 795 px. The card in the licence image's grammar reads well: the stage is the first thing seen, the overdue next step stands out in the warn tone, ticks come from data, provenance at the foot says the vault is the record.
