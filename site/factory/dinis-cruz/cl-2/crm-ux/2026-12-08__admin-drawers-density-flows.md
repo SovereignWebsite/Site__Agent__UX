@@ -150,3 +150,9 @@ Section 8 holds. What it missed, now added:
 ### Experiments: two more rules
 - "we have to create the MVP, we have to create 2 or 3 views of this, and then once I experiment ... we go, yeah, this makes sense": an experiment may hold two or three variants; E2 lets him pick one.
 - "you could even put code sometimes that can start on a Vault and that ends up on the main UI": an experiment's code may load from a vault (allow-listed, our domains only), and moves into the repository when promoted.
+
+### Experiments: security rule (cl-2.security addendum, Site__Agent__Security 8cbaaab, F-B1 high, relayed by the parent ~21:23 UTC)
+Code that starts from a vault never runs on the origin that holds vault keys and tokens. Folded into the flows:
+- **E2 Try (vault-loaded code and variants):** such an experiment opens in a sandboxed frame with an opaque origin (sandbox without allow-same-origin) or on another origin; it gets only the data the page passes to it by message, never a token or key. The page says so in one line on the tag: "Experiment, runs apart from your vault keys".
+- **E4 Promote:** only as signed, versioned files in the repository (the /latest/ and /vN/ folders, R14), reviewed like any other change; never by copying vault code onto the main origin.
+- Experiments that are plain repository code (no vault code) keep E2 as written in section 8.
