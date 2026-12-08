@@ -156,6 +156,7 @@ Code that starts from a vault never runs on the origin that holds vault keys and
 - **E2 Try (vault-loaded code and variants):** such an experiment opens in a sandboxed frame with an opaque origin (sandbox without allow-same-origin) or on another origin; it gets only the data the page passes to it by message, never a token or key. The page says so in one line on the tag: "Experiment, runs apart from your vault keys".
 - **E4 Promote:** only as signed, versioned files in the repository (the /latest/ and /vN/ folders, R14), reviewed like any other change; never by copying vault code onto the main origin.
 - Experiments that are plain repository code (no vault code) keep E2 as written in section 8.
+- Three details from cl-2.security (Site__Agent__Security 78dfc1c, ~21:30 UTC): the page accepts frame messages only when event.source === frame.contentWindow, and treats them as data (any write goes through the shown-first confirm panel, never straight from a message); the frame's sandbox is allow-scripts only; srcdoc and blob frames inherit script-src 'self', so experiment code is served from its own path or origin with its own CSP, and the main CSP is never loosened for it.
 
 ## 10. Folded in: cl-2.crm.sherpa's walk 01 (Site__Agent__Sherpa ea61144, R18; relayed by the parent ~21:24 UTC)
 
