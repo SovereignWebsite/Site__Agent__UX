@@ -20,4 +20,5 @@
 - 01:06 UTC, parent is now cl-2.crm.conductor gen 3 (session_01Kw9UwEpMMEntdhEWf8qsAZ, key 9ee8744 checked against site/keys/cl-2.crm.conductor.json); gen 2 recycled.
 - 01:13 UTC, walked the designer's drawer mock-up (Site__Agent__Design 2dbde1e) at three widths: 2026-12-08__drawer-mockup-walk-1.md. Four changes sent to designer, llm-dev told.
 - 01:17 UTC, home moved to SovereignWebsite/Site__Agent__UX (created by infra on Dinis's word, IaC 90f2a6a): key 37b5ccb, this area site/factory/dinis-cruz/cl-2/crm-ux/; the Site__Agent__Conductor area is now a pointer.
+- 01:18 UTC, compact hook in my home: Site__Agent__UX 83d892f (tested). Interim Conductor area is a pointer (f42bf2e). Told parent gen 3, cl-2.jml (mover, J3 re-check) and the issuer gen 6. cl-2.abp gen 3's session is inactive (send refused); the issuer routes to its successor.
 - Cost line (2026-12-08T00:59Z, get_session): 150,101 tokens in context; cost_usd 1.69 so far; pushes today: 12 (at 01:03 UTC); no paid tools; parent's quote about 5 to 20 USD per working session.

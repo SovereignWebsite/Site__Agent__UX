@@ -54,9 +54,9 @@
       "since": "2026-12-08T01:04Z"
     },
     {
-      "what": "after-compaction hook mapped to my area (ABP, JML J3)",
-      "who": "cl-2.crm.conductor (waits on Dinis's word or cl-4.crm.keeper)",
-      "since": "2026-12-08T01:04Z"
+      "what": "re-check of the compact hook in my home (Site__Agent__UX 83d892f) by cl-2.jml (J3) and cl-2.abp",
+      "who": "cl-2.jml gen 5, cl-2.abp (successor of gen 3)",
+      "since": "2026-12-08T01:18Z"
     }
   ],
   "recycle": "♻️ and hand-over in restart.md just before 380k when working on my own; if Dinis is actively working with me, no recycle: compaction and reload from this area",
@@ -67,7 +67,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote, its now.md 8 Dec); no paid tools"
   },
-  "updated": "2026-12-08T01:17Z",
+  "updated": "2026-12-08T01:18Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
