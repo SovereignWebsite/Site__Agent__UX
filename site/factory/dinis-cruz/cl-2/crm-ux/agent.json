@@ -45,9 +45,9 @@
   "state": "🟣 onboarding (21:14 UTC): key swap done (f4105c3); first task: Admin, drawers and density flows (2026-12-08__admin-drawers-density-flows.md)",
   "waiting_on": [
     {
-      "what": "current cl-2.licence-to-operate session (gen 8's refused as inactive)",
-      "who": "cl-2.crm.conductor gen 5",
-      "since": "2026-12-08T21:15Z"
+      "what": "licence round for gen 3",
+      "who": "cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW)",
+      "since": "2026-12-08T21:16Z"
     },
     {
       "what": "licence round for gen 3",
@@ -79,7 +79,7 @@
   },
   "jml": "gen 2 mover: asked of cl-2.jml gen 5 (session_01Kw9UwF2uu7giCL3wCjkNC8); gen 1: joiner: conditions, none blocking (Site__Agent__JML 02ea8fe); J1, J2, G1 met in this commit; J3 waits on the compact hook (cl-2.crm.conductor)",
   "licence": {
-    "round": "gen 3: to open with cl-2.licence-to-operate gen 8 (session_01Kw9UwBpfNWfhovy1YKvKyL)",
+    "round": "gen 3: asked of cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW) 21:16 UTC",
     "gen2": "issuer gen 7: Security PASS 802f2a3, JML PASS ad897ed, Accountant PASS c55c1d2, ABP CONDITIONS R1 (a39467e)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-2/crm-ux/",

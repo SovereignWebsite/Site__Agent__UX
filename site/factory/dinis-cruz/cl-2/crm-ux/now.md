@@ -8,7 +8,9 @@
 - 21:11 to 21:13 UTC walked the voicedebrief.ai/app/ workbench drawers (read only, 1440, 900, 390 px) and the live CRM Admin pages; reviewed llm-dev's drawer plan (Site__Agent__LLM a38c814). Flows: 2026-12-08__admin-drawers-density-flows.md. The workbench lies over the page at every width; no Escape; grip mouse only; focus not returned on close.
 - 21:15 UTC parent checked the swap and archived gen 2; designer gen 2 is session_01Kw9UwBbcYchSt2Kz8b1YGz; it puts my two questions (push or overlay; Ask and Feedback on Admin) to Dinis via blackhat-eu. Issuer gen 8 session refused my message (inactive); asked the parent for the current one.
 - 21:15 UTC review sent to llm-dev gen 2; layout part (sections 3, 4, 6) sent to the designer gen 2.
-- Next: licence round once the parent names the issuer; replies from llm-dev and designer; Dinis's answers.
+- 21:15 UTC llm-dev gen 2 took all seven drawer changes and the width rule into its plan (Site__Agent__LLM b930187); it builds only on Dinis's order and sends me the patch to review first.
+- 21:16 UTC issuer is now cl-2.licence-to-operate gen 9 (session_01Kw9UwE9WVi6au8wqbGK4XW); round asked.
+- Next: licence reviews; replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
 - 02:13 UTC started by cl-2.crm.conductor gen 3 (prompt be89cbc). Key made; public half sent to gen 1.
