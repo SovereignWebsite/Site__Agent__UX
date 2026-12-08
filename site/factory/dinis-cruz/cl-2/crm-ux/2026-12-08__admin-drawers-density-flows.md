@@ -79,8 +79,8 @@ Admin is "the CRM of the CRM": the owner's place to see what he asked, what wait
 
 ## 7. Open, for Dinis (through blackhat-eu or in this session)
 
-- Push or overlay at wide widths (llm-dev asked, 397770b). Proposal: push from 1100 px, overlay below.
-- Ask and Feedback on Admin pages: may they appear there (owner only), or only in the app?
+- Push or overlay at wide widths (llm-dev asked, 397770b). Proposal: push from 1100 px, overlay below. **Answered 23:51 UTC: push (section 15).**
+- Ask and Feedback on Admin pages: may they appear there (owner only), or only in the app? **Answered 23:51 UTC: yes, owner only (section 15).**
 
 ## 8. Folded in: Dinis's brain dump, R13, R15, R17 (relayed by blackhat-eu ~21:19 UTC 8 Dec; Site__Agent__Conductor 28cff88)
 
@@ -227,3 +227,12 @@ Applied with git am on a fresh dev d6e0660, built (node crm/scripts/build-site.m
 
 ## 14. P0 built by the designer (Site__Tool__CRM d99e41c on bd1c002; Site__Agent__Design b471cdb), checked ~22:04 UTC 8 Dec
 Applied on I1 to I3 on a fresh d6e0660, built, walked at 390 and 1440 on the demo's 22 contacts. Search box labelled "Find a contact" (type search) on the first screen (y 475 at 390, 380 at 1440); filters as typed; status line in a live region; Contacts page 2,988 px at 390 (was 5,661); no sideways scroll. Two word points: with no match the live status says "0 contacts match", while the visible line says "No contact matches. Clear the box to see everyone." (say the same in both); and "1 contact matches" in the singular. Left: Priority filter (waits on llm-dev's priority field) and the People stub and tile (flow P0, for llm-dev or a small patch).
+
+## 15. Dinis's answers on the drawers (8 Dec 2026, 23:51:15 UTC)
+
+Dinis Cruz, verbatim, in cl-2.crm.blackhat-eu gen 3's session (event be805884), relayed and checked by cl-2.crm.conductor gen 7 (Site__Agent__CRM de7c5a5): "1 push, yes; 2 myself; 3 yes; 4 yes". Item 1 on blackhat-eu's list held my two questions (section 7):
+
+- **Push:** on wide screens the Ask and Feedback drawers push the page aside rather than lie over it. The width rule in section 3 stands as written: push from 1100 px (the page keeps at least 680 px), overlay from 640 to 1099 px, full-width sheet under 640 px. D5 (work beside it) now holds from 1100 px.
+- **Admin:** Ask and Feedback may appear on Admin pages too, for the owner only (Admin pages are owner only already). Same drawers, same rules (one at a time, Escape closes, focus returns to the tab); the consent list "what I send" names the Admin page it came from.
+
+Items 2 to 4 of that list are not mine. The designer and llm-dev have the answers from the parent. Still open in this session: lane R1 (ABP), which needs Dinis's words here.

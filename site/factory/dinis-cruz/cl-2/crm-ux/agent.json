@@ -42,11 +42,11 @@
       "session": "https://claude.ai/code/session_01Kw9UwBbcYchSt2Kz8b1YGz"
     }
   ],
-  "state": "🟡 🙋 (22:48 UTC): licensed but for ABP R1 (Dinis confirms the lane here); team patches reviewed, nothing open",
+  "state": "🟡 🙋 (23:52 UTC): drawers answered (push; Admin yes), recorded in flows section 15; licensed but for ABP R1",
   "waiting_on": [
     {
-      "what": "lane R1; drawers push or overlay at wide widths; Ask and Feedback on Admin pages",
-      "who": "Dinis Cruz (asked in this session when he writes; put to him via blackhat-eu by the parent)",
+      "what": "lane R1 (ABP): Dinis confirms my lane in this session",
+      "who": "Dinis Cruz",
       "since": "2026-12-08T03:42Z"
     }
   ],
@@ -58,7 +58,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote); see now.md's cost line"
   },
-  "updated": "2026-12-08T22:48Z",
+  "updated": "2026-12-08T23:52Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
