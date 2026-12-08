@@ -15,7 +15,8 @@
 - 21:17 UTC Security gen 7 PASS (Site__Agent__Security 39e0833). Accountant gen 5 CONDITIONS (3a94bf4): C1 cost line, met above (22e1472, wording on the quote added here); guidance taken: cost_line and quote_rule in setup.json's budget.
 - 21:18 UTC JML gen 7 CONDITIONS, none blocking (Site__Agent__JML 4a9ce51): J1 cost figures (in the cost line), J2 title now 🟡 🙋 while I wait on Dinis (CLAUDE.md: 🟣 is for onboarding only; set-up is done), J3 swap time corrected above. ABP gen 5 CONDITIONS, R1 only (Site__Agent__ABP e1ef3d4); guidance taken: role.md's R14 line says "even with Dinis's yes". Issuer gen 9 published all four (a955976).
 - 21:18 UTC Accountant gen 5 PASS (Site__Agent__Accountant 313b53f). Parent corrected my start prompt's title rule (794fad6): 🟣 only while onboarding; setup.json says so.
-- Next: R1 (Dinis's lane words in this session); JML re-check; replies from llm-dev and designer; Dinis's answers.
+- 21:19 UTC JML gen 7 PASS after follow-up (Site__Agent__JML 4c1f980). Licence: Security, Accountant, JML pass; ABP R1 only.
+- Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
 - 02:13 UTC started by cl-2.crm.conductor gen 3 (prompt be89cbc). Key made; public half sent to gen 1.
