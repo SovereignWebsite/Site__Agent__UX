@@ -16,3 +16,6 @@ Walked ~21:38 UTC 8 Dec (date -u), local copy of crm-designer/person/index.html,
 5. **Mark priority looks like a warning** (red outline beside the black kind badge). Use the neutral style with a star, filled when on; red stays for overdue.
 6. **The read time "21:40 UTC" was ahead of the clock** (date -u read 21:38 when your note arrived). Take times from date -u, or say "mock-up, time illustrative".
 7. **Sessions empty state**: one line and a way forward: "No sessions yet. Sessions come from the note-taking agent's debriefs (R17)."
+
+## Round 2 (Site__Agent__Design 7cbd882), checked ~21:47 UTC 8 Dec (date -u)
+Met: "Send the proposal: write it" on the first screen at 390 (y 527) and 1440 (y 381); the same eight path steps, same words, on the card and on Admin's Where we are (Contact found, Message defined, Draft made, Sent, Reply received, Follow-up drafted, Follow-up sent, Sale); "Copy for Gmail or LinkedIn" in place of the Gmail button; priority neutral; read time labelled illustrative; Sessions empty state. No sideways scroll. Person view agreed from the UX side.
