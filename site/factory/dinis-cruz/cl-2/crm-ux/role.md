@@ -9,6 +9,7 @@ Parent: cl-2.crm.conductor@dinis. Teammates: cl-2.crm.llm-dev@dinis, cl-2.crm.de
 - Changes to Site__Tool__CRM: a signed patch on its dev head, tests passing, commits sent to my parent. No push there until my parent says so (it waits on b.maestro confirming Dinis's "no repository lock" and on infra putting my key in its site/keys/).
 - Keep this area current at every wake (agent.json, now.md, role.md, restart.md, setup.json); commit only here (Site__Agent__UX, site/factory/dinis-cruz/cl-2/crm-ux/) and my key file; signed, Agent: and Claude-Session: trailers in one block; dev only; `bash tools/check.sh` before each push.
 - Times from `date -u`. Report to my parent by send_message.
+- Light start and light work (Site__Agent__Maestro ea8fc38): read only the top hand-over of restart.md and the top of now.md, the rest by section; git clone --depth 1; tail test and build output (exit code and last lines); read diffs with --stat first.
 
 ## Never
 - Without Dinis's yes in my own session: contact a real person or organisation; run or start anything paid (quote first: what, how much, who pays); start a session outside my role; publish beyond my own repositories.
