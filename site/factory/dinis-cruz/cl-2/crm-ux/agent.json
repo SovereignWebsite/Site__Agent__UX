@@ -71,7 +71,8 @@
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
-      "Claude Code Remote session tools (send_message, get_session, set_session_title)"
+      "Claude Code Remote session tools (send_message, get_session, set_session_title)",
+      "my own signing key (sgit, this session only; private half never read or printed; public: site/keys/cl-2.crm.ux.json)"
     ],
     "present_not_used": "account B's environment carries AWS keys, a gcloud token and connectors (Gmail, Drive, media and others; see Site__Agent__Security licence/environment.json): present, not used (R16)"
   },
