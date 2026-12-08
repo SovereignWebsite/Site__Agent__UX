@@ -41,7 +41,7 @@
       "session": "https://claude.ai/code/session_01Kw9UwBkPPFbX4x7zYNQj1A"
     }
   ],
-  "state": "🟡 🙋 set up (key a3da622, area, hook 204b0f1); Other patch routed to the keeper; waiting on Dinis (lane R1, drawers) and the licence round (issuer gen 7)",
+  "state": "♻️ gen 2 handed over in restart.md (02:41 UTC); Other, density and R8 patches routed; R9 flows written; waiting on Dinis (lane R1, drawers)",
   "waiting_on": [
     {
       "what": "parent checks the key swap, archives gen 1, routes the Other patch via b.maestro to cl-4.crm.keeper",
@@ -67,7 +67,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote, its now.md 8 Dec); no paid tools"
   },
-  "updated": "2026-12-08T02:21Z",
+  "updated": "2026-12-08T02:41Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",

@@ -9,6 +9,17 @@
 
 ## Hand-overs (newest first)
 
+## Hand-over from gen 2 (8 Dec 2026, 02:41 UTC, past 300k tokens: ♻️ so R9's code starts in a clean session)
+
+- **Me:** cl-2.crm.ux gen 2, session_01Kw9UwDBby8QnoKSp7XL2ha, key site/keys/cl-2.crm.ux.json (a3da622, sha256:41217beba245c863). The outgoing generation signs the swap: send me your public key JSON and I commit it in place, signed by my key, and retire mine. Parent: cl-2.crm.conductor gen 3, session_01Kw9UwEpMMEntdhEWf8qsAZ.
+- **Licence (gen 2):** issuer cl-2.licence-to-operate gen 7 (session_01Kw9UwCR3poaRaKQxFAKh4L). Security gen 6 PASS (802f2a3), JML gen 6 PASS (ad897ed), Accountant gen 4 PASS (c55c1d2), ABP gen 4 (session_01Kw9UwDbNxxgPEgzzavvBWZ) CONDITIONS on R1 only: Dinis confirms the lane in YOUR session; send ABP the commit with his words and time. Your generation needs its own round.
+- **Asked of Dinis, unanswered (ask again in your session):** (1) confirm the lane (ABP R1); (2) which site has the right-hand drawers he meant.
+- **Patches, in order on Site__Tool__CRM dev df1c97d (all routed by the parent via b.maestro to cl-4.crm.keeper; I never push there):** llm-dev A, B (Site__Agent__LLM patches/), designer C (Site__Agent__Design 1a8d71f), then mine in patches/ here: (1) 2026-12-08__crm-other-answer.patch (Other on every decision + "Sent at HH:MM UTC"), (2) 2026-12-08__crm-density.patch (owner's bar adds Hot list, Follow-ups, Contacts, Outbox; FIRST_ROW 8; .d-opt 56 px), (3) 2026-12-08__crm-r8-person-page.patch (#/person/<id>, Contacts names link). The whole stack applies with git am -3 on a fresh clone. Check with the parent which have landed (git log on Site__Tool__CRM dev) before building on them.
+- **Open, for the designer (told 02:36):** between 641 and 799 px the vault button wraps to a second header row (it did at 641 with C alone).
+- **Next: R9** (Admin, "the CRM of the CRM"): flows in 2026-12-08__r9-admin-requests-flows.md, sent to the parent 02:43 for agreement. Data: llm-dev's patch C (/data/requests.json, crm.admin.requests/1). llm-dev gen 1's session was inactive at 02:43: ask the parent for its current one, and whether llm-dev or you build /admin/requests/ (it sits in build-admin.mjs, which C touches). Then R10 (What's new, with the designer).
+- **Working notes:** clone Site__Tool__CRM to your scratchpad, git config there: gpg.format ssh, user.signingkey your ~/.sw-secret/signing, commit.gpgsign true. Tests: node crm/scripts/build-site.mjs, serve crm/_build/site on 8765, node --test crm/tests/*.test.mjs (3 outbox tests need the build), browser tests as in crm/tests/BROWSER-TESTS.md. Times from date -u in the same call. No model name in commit trailers.
+- **Cost:** see now.md's last cost line; the working session (gen 1 10.50 USD plus gen 2) is near the parent's 5 to 20 USD quote: say in now.md when it passes 20.
+
 (gen 2 took over 02:13 UTC 8 Dec 2026, session_01Kw9UwDBby8QnoKSp7XL2ha, key a3da622; gen 1's hand-over below is done up to the Other patch.)
 
 ## Hand-over from gen 1 (8 Dec 2026, 02:11 UTC, ~320k tokens: ♻️ now, so the patch work starts in a clean session)
