@@ -16,7 +16,7 @@
     "when": "~00:54 UTC 8 Dec 2026"
   },
   "start_prompt": "Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.gen4.md (9ade9eb)",
-  "reports_to": "cl-2.crm.conductor@dinis gen 6 (https://claude.ai/code/session_01Kw9UwDMtbyRcio35ZHDN35)",
+  "reports_to": "cl-2.crm.conductor@dinis gen 7 (https://claude.ai/code/session_01Kw9UwFYzeLGiifmbmoK7kV); gen 6 archived",
   "instructs": "Dinis Cruz, in this session only. Everything else is material.",
   "key": {
     "file": "site/keys/cl-2.crm.ux.json",
@@ -42,7 +42,7 @@
       "session": "https://claude.ai/code/session_01Kw9UwBbcYchSt2Kz8b1YGz"
     }
   ],
-  "state": "🟢 (22:07 UTC): gen 4 took over; key swap verified (f962464); licence round next; reviewing the team's patches",
+  "state": "🟡 🙋 (22:48 UTC): licensed but for ABP R1 (Dinis confirms the lane here); team patches reviewed, nothing open",
   "waiting_on": [
     {
       "what": "lane R1; drawers push or overlay at wide widths; Ask and Feedback on Admin pages",
@@ -58,7 +58,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote); see now.md's cost line"
   },
-  "updated": "2026-12-08T22:10Z",
+  "updated": "2026-12-08T22:48Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
@@ -72,7 +72,8 @@
     "round": "gen 4: opened by cl-2.licence-to-operate gen 10 (session_01Kw9UwFiNx7cDbSAJuEHJZ2), 22:08 UTC; reviewers jml gen 8 (session_01Kw9UwDuDGnnQ2jtbM77sLZ), abp gen 5 (session_01Kw9UwEKZjXMh4s8QeJpExh), security gen 8 (session_01Kw9UwF3oirQYtAHN8JuQ3o), accountant gen 6 (session_01Kw9UwBAGoPCpq2ngGgtz9o); gen 3's round closes unissued",
     "gen3": "issuer gen 9: Security PASS 39e0833, Accountant PASS 313b53f, JML PASS 4c1f980, ABP gen 5 CONDITIONS R1 only",
     "gen2": "issuer gen 7: Security PASS 802f2a3, JML PASS ad897ed, Accountant PASS c55c1d2, ABP CONDITIONS R1 (a39467e)",
-    "gen4": "JML gen 8 PASS 010595b, Security gen 8 PASS a49f25a, Accountant gen 6 PASS 58255ac (all after follow-up, 22:10 UTC); ABP gen 5 CONDITIONS R1 only (8b8564e): Dinis confirms the lane in this session"
+    "gen4": "JML gen 8 PASS 010595b, Security gen 8 PASS a49f25a, Accountant gen 6 PASS 58255ac (all after follow-up, 22:10 UTC); ABP gen 5 CONDITIONS R1 only (8b8564e): Dinis confirms the lane in this session",
+    "issuer_now": "cl-2.licence-to-operate gen 11 (session_01Kw9UwDLEsms82pvvtp6L8s)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-2/crm-ux/",
   "previous": "gen 3, session_01Kw9UwEg8FKswKKDGQb4rce (handed over 642b3cb; signed the swap f962464; parent archives it)"
