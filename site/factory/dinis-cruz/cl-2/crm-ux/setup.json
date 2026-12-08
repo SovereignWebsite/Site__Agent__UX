@@ -1,0 +1,80 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.crm.ux@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwCGMC2Fup3yrkdGsdi",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {
+  "agent": "cl-2.crm.conductor@dinis gen 3",
+  "session": "https://claude.ai/code/session_01Kw9UwEpMMEntdhEWf8qsAZ",
+  "previous": "gen 2 session_01Kw9UwF5ZdrLLGP8LbvgGTY (started me; recycled)"
+ },
+ "started_at": "2026-12-08T00:56Z",
+ "basis": {
+  "words": "add the llm dev agent (which should be under Site__Agent__LLM) here on Cl2 / yes add a designer and UX agent to the CRM team",
+  "who": "Dinis Cruz",
+  "where": "b.maestro gen 12's session (session_01Kw9UwDArLLMyJmn7bdzhqF), relayed by b.maestro to cl-2.crm.conductor gen 2",
+  "when": "~00:54 UTC 8 Dec 2026"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/d1022e1/site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.md",
+ "lane": "UX, CRM team: flows and friction on the CRM tool (in-page LLM chat, Ask and Feedback drawers) with cl-2.crm.llm-dev and cl-2.crm.designer; collect Dinis's CRM UX feedback; Licence to Operate image redesign (reading order, phone layout, --short text form, accessibility) with cl-2.abp and cl-2.security",
+ "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__UX",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/crm-ux/",
+  "access": "push",
+  "previous": "interim Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/ux/ (pointer)"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "branch": "dev",
+   "role": "the CRM product",
+   "access": "read (clone --depth 1); never push",
+   "push_needed": false
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__ABP",
+   "branch": "dev",
+   "role": "licence image brief (site/factory/dinis-cruz/cl-2/abp/design/2026-12-08__licence-image-brief.md)",
+   "access": "read (clone --depth 1)",
+   "push_needed": false
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-2.crm.ux.json",
+  "commit": "Site__Agent__UX 37b5ccb (same key as Site__Agent__Conductor d992b04)",
+  "fingerprint": "sha256:7d9745d17d0a627e",
+  "signing_fingerprint": "sha256:001b8d351cf3b060"
+ },
+ "title": "<health> <activity> 🪄 cl-2.crm.ux@dinis (gen 1): <state> (🟣 while onboarding: to 🟢 once key, area and JML joiner are done, per Site__Agent__Maestro CLAUDE.md; the start prompt's '🟣 until licensed' differs, noted in now.md)",
+ "wake": "on demand only: a message from Dinis in this session, my parent, my teammates or a reviewer; no scheduled task",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "not named in pushed files: read it from get_session",
+  "wake": "on demand only: a message from Dinis in this session, my parent, my teammates or a reviewer; no scheduled task",
+  "paid_tools": "none",
+  "quote": "about 5 to 20 USD per working session (parent's quote, its now.md 8 Dec); no paid tools"
+ },
+ "recycle": {
+  "mark": 380000,
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.crm.conductor",
+  "exception": "no recycle while Dinis is actively working with me"
+ },
+ "licence": {
+  "file": "",
+  "commit": ""
+ },
+ "children": [],
+ "credentials_used": {
+  "used": [
+   "GitHub (session git proxy)",
+   "Claude Code Remote session tools (send_message, get_session, set_session_title)"
+  ],
+  "present_not_used": "account B's environment carries AWS keys, a gcloud token and connectors (Gmail, Drive, media and others; see Site__Agent__Security licence/environment.json): present, not used (R16)"
+ },
+ "role_file": "role.md next to this file",
+ "updated_at": "2026-12-08T01:17Z"
+}

@@ -1,0 +1,87 @@
+{
+  "agent": "cl-2.crm.ux@dinis",
+  "name": "cl-2.crm.ux",
+  "emoji": "🪄",
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "generation": 1,
+  "role": "UX, CRM team: flows and friction on the CRM tool (in-page LLM chat, Ask and Feedback drawers) with cl-2.crm.llm-dev and cl-2.crm.designer; collect Dinis's CRM UX feedback; Licence to Operate image redesign (reading order, phone layout, --short text form, accessibility) with cl-2.abp and cl-2.security",
+  "session": "https://claude.ai/code/session_01Kw9UwCGMC2Fup3yrkdGsdi",
+  "started": "2026-12-08T00:56Z",
+  "started_by": "cl-2.crm.conductor@dinis gen 2 (https://claude.ai/code/session_01Kw9UwF5ZdrLLGP8LbvgGTY)",
+  "basis": {
+    "words": "add the llm dev agent (which should be under Site__Agent__LLM) here on Cl2 / yes add a designer and UX agent to the CRM team",
+    "who": "Dinis Cruz",
+    "where": "b.maestro gen 12's session (session_01Kw9UwDArLLMyJmn7bdzhqF), relayed by b.maestro to cl-2.crm.conductor gen 2",
+    "when": "~00:54 UTC 8 Dec 2026"
+  },
+  "start_prompt": "site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.md (d1022e1)",
+  "reports_to": "cl-2.crm.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwEpMMEntdhEWf8qsAZ; key 9ee8744, sha256:ab05fc0755a084a7); gen 2 started me and recycled",
+  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+  "key": {
+    "file": "site/keys/cl-2.crm.ux.json",
+    "commit": "Site__Agent__UX 37b5ccb (same key as Site__Agent__Conductor d992b04)",
+    "fingerprint": "sha256:7d9745d17d0a627e",
+    "signing_fingerprint": "sha256:001b8d351cf3b060"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__UX dev, area site/factory/dinis-cruz/cl-2/crm-ux/ (push); created by infra on Dinis's word (IaC 90f2a6a); interim area Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/ux/ is now a pointer",
+    "work": [
+      "SovereignWebsite/Site__Tool__CRM dev (read; changes only as signed patches routed by my parent via b.maestro to cl-4.crm.keeper; I never push there)",
+      "SovereignWebsite/Site__Agent__ABP dev (read: licence image brief, dbdda1a)"
+    ]
+  },
+  "teammates": [
+    {
+      "agent": "cl-2.crm.llm-dev@dinis",
+      "session": "https://claude.ai/code/session_01Kw9UwBggPojt1Lm4Lv8pSs"
+    },
+    {
+      "agent": "cl-2.crm.designer@dinis",
+      "session": "https://claude.ai/code/session_01Kw9UwBkPPFbX4x7zYNQj1A"
+    }
+  ],
+  "state": "🟡 set up (key, area, joiner pushed; J3 compact hook open, blocked on the parent's side); asking Dinis which track first",
+  "waiting_on": [
+    {
+      "what": "which track first: CRM tool flows or Licence to Operate image",
+      "who": "Dinis Cruz, in this session",
+      "since": "2026-12-08T00:58Z"
+    },
+    {
+      "what": "lane confirmation in this session (ABP R1)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-08T01:04Z"
+    },
+    {
+      "what": "after-compaction hook mapped to my area (ABP, JML J3)",
+      "who": "cl-2.crm.conductor (waits on Dinis's word or cl-4.crm.keeper)",
+      "since": "2026-12-08T01:04Z"
+    }
+  ],
+  "recycle": "♻️ and hand-over in restart.md just before 380k when working on my own; if Dinis is actively working with me, no recycle: compaction and reload from this area",
+  "budget": {
+    "owner": "Dinis Cruz",
+    "model": "not named in pushed files: read it from get_session",
+    "wake": "on demand only: a message from Dinis in this session, my parent, my teammates or a reviewer; no scheduled task",
+    "paid_tools": "none",
+    "quote": "about 5 to 20 USD per working session (parent's quote, its now.md 8 Dec); no paid tools"
+  },
+  "updated": "2026-12-08T01:17Z",
+  "credentials_used": {
+    "used": [
+      "GitHub (session git proxy)",
+      "Claude Code Remote session tools (send_message, get_session, set_session_title)"
+    ],
+    "present_not_used": "account B's environment carries AWS keys, a gcloud token and connectors (Gmail, Drive, media and others; see Site__Agent__Security licence/environment.json): present, not used (R16)"
+  },
+  "jml": "joiner: conditions, none blocking (Site__Agent__JML 02ea8fe); J1, J2, G1 met in this commit; J3 waits on the compact hook (cl-2.crm.conductor)",
+  "licence": {
+    "round": "Site__Agent__Licence-to-Operate f138cc1 (issuer gen 6, session_01Kw9UwBmuRh4HCUPBYeSx88)",
+    "security": "pass 4a1888c",
+    "accountant": "pass 6f703d9",
+    "jml": "J3 open (250c83c)",
+    "abp": "R1 and compact hook open (d262766)"
+  },
+  "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-2/crm-ux/"
+}

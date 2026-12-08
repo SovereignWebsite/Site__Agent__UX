@@ -1,5 +1,17 @@
 {
   "about": "Each agent of this type and the path to its agent.json. Every agent adds its own entry when it starts.",
   "site": "sovereignwebsite.github.io/Site__Agent__UX",
-  "owners": []
+  "owners": [
+    {
+      "owner": "dinis-cruz",
+      "agents": [
+        {
+          "agent": "cl-2.crm.ux@dinis",
+          "account": "cl-2",
+          "project": "CRM team: UX",
+          "path": "/factory/dinis-cruz/cl-2/crm-ux/agent.json"
+        }
+      ]
+    }
+  ]
 }
