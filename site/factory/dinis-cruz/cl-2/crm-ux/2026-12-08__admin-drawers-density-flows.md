@@ -161,7 +161,7 @@ Code that starts from a vault never runs on the origin that holds vault keys and
 
 Sherpa walked v0.1.306 at 390 and 320 px on the demo vault. S2 is my R8 (patch H) and S5 my R4 (patch D), both not live. The rest, as flows:
 
-### Find a person (S1, S3) — before P1
+### Find a person (S1, S3), before P1
 | Flow | He wants to | Does | Done when |
 |---|---|---|---|
 | P0 Find | reach one person fast on his phone | Contacts: a search box at the top, filtering name, company and email as he types (input type search, label "Find a contact"); rows one line from 641 px (R8), compact cards below; Priority filter (section 9) beside it | one name found in two taps; 22 contacts no longer a 5,661 px scroll |
