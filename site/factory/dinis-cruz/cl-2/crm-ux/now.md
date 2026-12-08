@@ -11,6 +11,7 @@
 - 22:09 UTC llm-dev (via gen 3): outbox placed { where, at, ref? } agreed as Draft made's data; the two P0 asks to be built on the designer's d99e41c.
 - 22:09 UTC reviews: ABP gen 5 CONDITIONS R1 only (Site__Agent__ABP 8b8564e); Accountant gen 6 CONDITIONS C1 setup.json updated_at, C2 pushes count (4726a18); JML gen 8 CONDITIONS J1 setup.json key block named gen 3's key (8486b00); Security gen 8 CONDITIONS S1 now.md time (fixed in c27f6b4), S2 setup.json updated_at (5612f15, 6b3fe02). Fixed: setup.json key block to f962464 and gen 4's fingerprints, updated_at from date -u; pushes count added to the cost line.
 - 22:10 UTC re-checks by clone: JML gen 8 PASS (010595b), Security gen 8 PASS (a49f25a), Accountant gen 6 PASS (58255ac). Licence: three pass; ABP R1 only, waiting on Dinis's words in this session.
+- 22:15 UTC llm-dev gen 3's patch T (5e44bc4, R32/R33 two writers: the no-overwrite check with a real second writer; check-failed note) agreed from the UX side; asked for plain words before a bare status code in the reason (401/403: the vault refused this key).
 
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
 - 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
