@@ -58,7 +58,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote); see now.md's cost line"
   },
-  "updated": "2026-12-08T22:07Z",
+  "updated": "2026-12-08T22:09Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
@@ -69,7 +69,7 @@
   },
   "jml": "gen 2 mover: asked of cl-2.jml gen 5 (session_01Kw9UwF2uu7giCL3wCjkNC8); gen 1: joiner: conditions, none blocking (Site__Agent__JML 02ea8fe); J1, J2, G1 met in this commit; J3 waits on the compact hook (cl-2.crm.conductor)",
   "licence": {
-    "round": "gen 4: to ask of cl-2.licence-to-operate gen 10 (session_01Kw9UwFiNx7cDbSAJuEHJZ2)",
+    "round": "gen 4: opened by cl-2.licence-to-operate gen 10 (session_01Kw9UwFiNx7cDbSAJuEHJZ2), 22:08 UTC; reviewers jml gen 8 (session_01Kw9UwDuDGnnQ2jtbM77sLZ), abp gen 5 (session_01Kw9UwEKZjXMh4s8QeJpExh), security gen 8 (session_01Kw9UwF3oirQYtAHN8JuQ3o), accountant gen 6 (session_01Kw9UwBAGoPCpq2ngGgtz9o); gen 3's round closes unissued",
     "gen3": "issuer gen 9: Security PASS 39e0833, Accountant PASS 313b53f, JML PASS 4c1f980, ABP gen 5 CONDITIONS R1 only",
     "gen2": "issuer gen 7: Security PASS 802f2a3, JML PASS ad897ed, Accountant PASS c55c1d2, ABP CONDITIONS R1 (a39467e)"
   },
