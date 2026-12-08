@@ -51,9 +51,9 @@
  ],
  "key": {
   "file": "site/keys/cl-2.crm.ux.json",
-  "commit": "Site__Agent__UX f4105c3 (signed by gen 2, which retired its key sha256:41217beba245c863)",
-  "fingerprint": "sha256:a7958bb1d8711adc",
-  "signing_fingerprint": "sha256:a02932aca6d3313b"
+  "commit": "Site__Agent__UX f962464 (signed by gen 3, whose key is retired at site/keys/retired/cl-2.crm.ux-gen3.json, sha256:a7958bb1d8711adc)",
+  "fingerprint": "sha256:2be4bb3eba5e774b",
+  "signing_fingerprint": "sha256:96217b705388d01c"
  },
  "title": "<health> <activity> 🪄 cl-2.crm.ux@dinis (gen 4): <state> (🟣 only while onboarding, then 🟢, or 🟡 🙋 while waiting on Dinis: parent's correction 794fad6)",
  "wake": "on demand only: a message from Dinis in this session, my parent, my teammates or a reviewer; no scheduled task",
@@ -86,7 +86,7 @@
   "present_not_used": "account B's environment carries AWS keys, a gcloud token and connectors (Gmail, Drive, media and others; see Site__Agent__Security licence/environment.json): present, not used (R16)"
  },
  "role_file": "role.md next to this file",
- "updated_at": "2026-12-08T21:14Z",
+ "updated_at": "2026-12-08T22:09Z",
  "previous_generation": {
   "gen": 2,
   "session": "https://claude.ai/code/session_01Kw9UwDBby8QnoKSp7XL2ha"

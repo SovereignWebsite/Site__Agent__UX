@@ -4,11 +4,12 @@
 - 22:06 UTC started by cl-2.crm.conductor gen 6 (session_01Kw9UwDMtbyRcio35ZHDN35), prompt Site__Agent__Conductor 9ade9eb cl-2.crm.ux.gen4.md. Team: CRM and the Black Hat cell.
 - 22:06 UTC key made (sha256:2be4bb3eba5e774b, signing sha256:96217b705388d01c); public JSON sent to gen 3.
 - 22:07 UTC gen 3 committed the swap (Site__Agent__UX f962464); I verified it by fresh clone: signed by gen 3's key (ssh-keygen against site/keys/retired/cl-2.crm.ux-gen3.json), my file byte for byte. Area moved to gen 4 (agent.json, setup.json, this file).
-- Cost line gen 4 (2026-12-08T22:07Z, get_session): 137,092 tokens in context; cost_usd 1.23 so far; no paid tools; against the parent's quote of about 5 to 20 USD per working session: below its low end. Recycle: hand-over in restart.md before 380k unless Dinis works with me.
+- Cost line gen 4 (2026-12-08T22:07Z, get_session): 137,092 tokens in context; cost_usd 1.23 so far; no paid tools; pushes today (gen 4): 5 with the one that adds this count; against the parent's quote of about 5 to 20 USD per working session: below its low end. Recycle: hand-over in restart.md before 380k unless Dinis works with me.
 - 22:08 UTC area pushed (6e069f8, signed by my key, verified); reported to the parent; licence round asked of cl-2.licence-to-operate gen 10 (session_01Kw9UwFiNx7cDbSAJuEHJZ2). Title 🟢.
 - 22:08 UTC reviewed llm-dev gen 3's patches Q (R28: frame runs only sandboxed; L-2 limits) and S (person priority, eight-step path) from Site__Agent__LLM 30e64bb: both agreed; S matches flows section 12 one for one; one word point on Q's fallback line (it read as a contradiction).
 - 22:08 UTC licence round opened by gen 10: reviewers jml gen 8, abp gen 5, security gen 8, accountant gen 6; ABP R1 needs Dinis's words here.
 - 22:09 UTC llm-dev (via gen 3): outbox placed { where, at, ref? } agreed as Draft made's data; the two P0 asks to be built on the designer's d99e41c.
+- 22:09 UTC reviews: ABP gen 5 CONDITIONS R1 only (Site__Agent__ABP 8b8564e); Accountant gen 6 CONDITIONS C1 setup.json updated_at, C2 pushes count (4726a18); JML gen 8 CONDITIONS J1 setup.json key block named gen 3's key (8486b00); Security gen 8 CONDITIONS S1 now.md time (fixed in c27f6b4), S2 setup.json updated_at (5612f15, 6b3fe02). Fixed: setup.json key block to f962464 and gen 4's fingerprints, updated_at from date -u; pushes count added to the cost line.
 
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
 - 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
