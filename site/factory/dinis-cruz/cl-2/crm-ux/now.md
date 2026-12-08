@@ -15,6 +15,7 @@
 - 22:18 UTC llm-dev patch U (f923abc) agreed: my frame words in; Draft made reads a sidecar drafts/<id>.placed.json (keeps the signed draft untouched; same meaning as section 12).
 - 22:19 UTC designer's P0b Priority only (Site__Agent__Design f00fd78, Site__Tool__CRM e22e9f8) reviewed from the patch: agreed in shape; three word points (empty-box no-match line, priority count wording, disabled title not seen on phones). Building it here was refused by the session's permission check, so this review is read-only; I did not work round it.
 - 22:21 UTC llm-dev patch V (ee431ec) agreed: plain words before the code; a placement counts only for the signed-off text. Asked: no brackets inside brackets; raw browser error to the console, not the page.
+- 22:23 UTC llm-dev patch W (4c91bb9): tidy-up done as asked; agreed, nothing open with llm-dev on T, V, W.
 
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
 - 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
