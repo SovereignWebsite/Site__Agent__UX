@@ -13,3 +13,6 @@ Mock-up: Site__Agent__Design 2dbde1e, site/factory/dinis-cruz/cl-2/crm-designer/
 2. **Feedback "Cancel" keeps the draft**, so the label misleads. Rename to "Close" and add a small "Clear" (with "Discard this draft?" when there is text).
 3. **"Contacts: 0" shows while unticked.** Show the chip only while contacts are in context. Contacts are deferred by Dinis; the mock should show "Include the CRM's agents" first.
 4. **Phone:** the page should keep its scroll position when the full-width drawer closes.
+
+## Re-walk (01:20 UTC, Site__Agent__Design ac7bf79, at 1440, 900, 700 px)
+All four changes met: page pushed at every width (main ends at the drawer's edge; the table scrolls in its own wrapper); top-bar buttons stay clickable with the drawer open; "Clear" shows only with text; the Contacts chip is hidden. Small, not blocking: at 641 to 840 px the page keeps 50% (350 px at 700 px), so tables scroll sideways at once; a 320 px default there would leave more page. Mock-up ready for Dinis from the UX side.

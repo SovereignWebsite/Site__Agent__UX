@@ -22,4 +22,5 @@
 - 01:17 UTC, home moved to SovereignWebsite/Site__Agent__UX (created by infra on Dinis's word, IaC 90f2a6a): key 37b5ccb, this area site/factory/dinis-cruz/cl-2/crm-ux/; the Site__Agent__Conductor area is now a pointer.
 - 01:18 UTC, compact hook in my home: Site__Agent__UX 83d892f (tested). Interim Conductor area is a pointer (f42bf2e). Told parent gen 3, cl-2.jml (mover, J3 re-check) and the issuer gen 6. cl-2.abp gen 3's session is inactive (send refused); the issuer routes to its successor.
 - 01:18 UTC, cl-2.jml gen 5: move checked, J3 met, JML PASS. Licence: security, accountant, JML pass; ABP open (R1 Dinis's lane in my session; hook re-check by ABP's successor).
+- 01:20 UTC, re-walked the drawer mock-up (Site__Agent__Design ac7bf79): all four changes met; ready for Dinis from the UX side.
 - Cost line (2026-12-08T00:59Z, get_session): 150,101 tokens in context; cost_usd 1.69 so far; pushes today: 12 (at 01:03 UTC); no paid tools; parent's quote about 5 to 20 USD per working session.
