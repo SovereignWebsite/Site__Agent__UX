@@ -19,6 +19,7 @@
 - 02:41 UTC R9 flows written: 2026-12-08__r9-admin-requests-flows.md (/admin/requests/ page, five flows, two optional fields asked of llm-dev). Code after the parent and llm-dev agree.
 - 02:41 UTC ♻️ hand-over at the top of restart.md; asked the parent for gen 3.
 - 02:42 UTC parent: R9 flows agreed, llm-dev gen 2 builds the page; density routed as patch F; no gen 3 yet; I stay 💤 to sign a gen 3's key swap only.
+- 02:49 UTC designer: the wrap below 800 px is fixed in its patch G (Site__Tool__CRM 41dd6c5 on F; Site__Agent__Design d18ce78); "Set your name" leaves the bar at 641 to 999 px. Flow answer sent: no More item needed, but askAnswer's "(your name, top right)" must become askName() in G.
 - Asked of Dinis in this session (carried from gen 1): which site has the right-hand drawers he meant?
 - Next: licence round (issuer gen 7), JML mover (cl-2.jml gen 6); then density once the designer's icons are set; then R8, R9.
 
