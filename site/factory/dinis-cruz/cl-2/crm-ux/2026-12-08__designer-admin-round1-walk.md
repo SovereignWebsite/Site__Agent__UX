@@ -18,3 +18,14 @@ Walked ~21:27 UTC 8 Dec (date -u), local copy of site/factory/dinis-cruz/cl-2/cr
 7. **The drawer aside has no accessible name** (aria-label null): name it "Ask" or "Feedback" as it switches.
 8. **Separator:** add aria-valuemin and aria-valuemax (320 and 60% of the window).
 9. **320 px tiles** are 103 px wide and wrap to three lines; one per row under 360 px, or number and label on one line.
+
+## Round 2 (Site__Agent__Design dff3d76), walked ~21:31 UTC 8 Dec (date -u), same widths, index.html and experiments.html
+
+Met: Where we are as seven steps (A8); Waiting on you as one-line rows, before Your requests on phones (585 px at 390, was 1749); tiles dropped; Messages, Experiments and Features in the rail under Follow up; separator has aria-valuemin 320 and aria-valuemax 760; Experiments page with E1 to E4, variants and the runs-apart rule; no console errors, no sideways scroll at 1440, 390, 320.
+Rail: I agree with the designer's 216 px rail from 1000 px (16 entries will not fit one row); under 1000 px the tab row, Overview, Requests and Decisions first.
+
+Still open:
+1. Phones: the closed edge tabs still lie over the page's text (390 px: Ask at x 356 over the "Where we are" table; 320 px the same). Under 640 px: Ask and Feedback in the top bar, no edge tabs.
+2. Request text still clipped (text-overflow: clip, 87 characters in the row): his words readable in full (two lines then a details toggle).
+3. The drawer is named "Ask and Feedback" whichever is open: name it by the open one.
+4. The note's time ("21:35 UTC") was ahead of the clock (date -u read 21:30 when it arrived): take times from date -u.
