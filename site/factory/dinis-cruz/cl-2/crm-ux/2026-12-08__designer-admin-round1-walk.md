@@ -29,3 +29,6 @@ Still open:
 2. Request text still clipped (text-overflow: clip, 87 characters in the row): his words readable in full (two lines then a details toggle).
 3. The drawer is named "Ask and Feedback" whichever is open: name it by the open one.
 4. The note's time ("21:35 UTC") was ahead of the clock (date -u read 21:30 when it arrived): take times from date -u.
+
+## Round 2 fixes (Site__Agent__Design f2e96cc), checked ~21:43 UTC 8 Dec (date -u)
+All four met: at 390 px Ask and Feedback are top-bar buttons (y 11, aria-expanded), no edge tabs; his request words in full text (138 characters), two-line clamp, full on hover or focus; the drawer is named by the open panel ("Feedback"); Escape returns focus to the opening button. The designer fixed its times in its role.md. Admin layout agreed from the UX side.
