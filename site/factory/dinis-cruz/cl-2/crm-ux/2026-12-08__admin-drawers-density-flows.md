@@ -205,3 +205,19 @@ Stale data (S13 showed cl-1 decisions due 2 to 4 Dec): every answer built from a
 | I4 Send the key to the right person | know where it goes | "Send by email" fills the inviter's address from the invitation; if none, the page says "Send this to <inviter's name>, who invited you" | no mail opens with an empty To |
 | I5 Send something short | not paste a wall of code | the message is two lines and a short link or code; the full key is reached from it; the QR stays for in person | the WhatsApp message fits one phone screen |
 | I6 Try it in the demo safely | try the invitation without changing the demo | in the demo, making a key does not replace the walkthrough user; if it must, Today says "The demo now shows you, <name>, as a new team member" with "Back to Owner A" | Today in the demo is as before, or says why not |
+
+## 12. The path steps: one list, each from data (agreed with llm-dev gen 3, ~21:55 UTC 8 Dec)
+The person card and Admin's Where we are read one ordered list (pathSteps in the model). A step's date is the first time its rule held; where the data cannot tell, it reads "not yet", never guessed; views may fold steps, never rename them.
+
+| Step | Holds when |
+|---|---|
+| Contact found | a person record exists (its created or met date) |
+| Message defined | a draft for that person in drafts/ that he has approved (approved_at set); an agent's unapproved draft does not count |
+| Draft made | that approved text placed where it is sent: a Gmail draft id recorded, or "copied for LinkedIn or other" recorded with when |
+| Sent | an outgoing message to that person on a thread (mail record, or a logged action of kind email or linkedin with sent_at) |
+| Reply received | an incoming message from that person on a thread after the first sent |
+| Follow-up drafted | an approved draft dated after the reply, or after sent when there is no reply and the next step is a follow-up |
+| Follow-up sent | an outgoing message after the first sent |
+| Sale | the lead's stage is won, or a sale record exists |
+
+Also agreed: priority { on, by, at } on crm.person/1 (additive); a lead's write conflict names "<company>'s record".
