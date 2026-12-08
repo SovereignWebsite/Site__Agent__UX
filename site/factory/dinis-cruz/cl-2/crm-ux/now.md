@@ -31,6 +31,7 @@
 - 21:46 UTC designer's person view round 2 (7cbd882) checked: all findings met, one eight-step path on card and Admin; person view agreed from the UX side.
 - 21:48 UTC llm-dev gen 3's patch M (R17 S4, write check): approach agreed (nothing written over the newer record); asked: keep his typed text, plain names for the changed thing, my words for the alert; no "Write mine anyway" for now.
 - 21:54 UTC llm-dev gen 3 took L's and M's words (patches N, O); path vocabulary and priority agreed; data rule per step written, flows file section 12.
+- 21:57 UTC designer's I1 to I3 patch (Site__Tool__CRM bd1c002) applied on a fresh d6e0660, built and walked at 320, 390, 1440: all met; plain #/me keeping settings for explorers agreed. Section 13.
 - Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)

@@ -221,3 +221,6 @@ The person card and Admin's Where we are read one ordered list (pathSteps in the
 | Sale | the lead's stage is won, or a sale record exists |
 
 Also agreed: priority { on, by, at } on crm.person/1 (additive); a lead's write conflict names "<company>'s record".
+
+## 13. I1 to I3 built by the designer (Site__Tool__CRM bd1c002 as cee8245 here; Site__Agent__Design c01a5c5), checked ~21:57 UTC 8 Dec
+Applied with git am on a fresh dev d6e0660, built (node crm/scripts/build-site.mjs), served locally, walked at 320 x 568, 390 x 664, 1440 x 900. "Make my key" bottom at 517 px (320), 463 (390), 407 (1440): on the first screen everywhere; "How this works" folds the passkey text; no "Vault: Demo" anywhere on You before a vault; "No vault yet" shows in the bar at 1440 (hidden under 400 px, the heading says it); from=invitation shows the steps only (no How it looks, no Requests). A plain #/me keeps How it looks and Requests for a first-time explorer: agreed, I3 is about the invitation path. No sideways scroll.
