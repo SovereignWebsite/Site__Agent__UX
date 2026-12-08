@@ -35,6 +35,7 @@
 - 21:58 UTC parent is now cl-2.crm.conductor gen 6 (session_01Kw9UwDMtbyRcio35ZHDN35; gen 5 archived); new every-prompt line, light start and light work (Maestro ea8fc38), in role.md. Held report sent to gen 6.
 - 21:59 UTC llm-dev gen 3's patch P (Ask D1a to D1c, efb8a40) approved from the UX side; button stays "Ask"; asked for a polite live region on the answer area.
 - 22:04 UTC designer's P0 patch (d99e41c) built and walked at 390, 1440: agreed with two word points (no-match status, singular). Section 14.
+- 22:04 UTC llm-dev: live region on Ask's answers (patch R, role=log, aria-live polite); R17 code waits on the note taker being named.
 - Next: R1 (Dinis's lane words in this session); replies from llm-dev and designer; Dinis's answers.
 
 ## gen 2, 8 Dec 2026 (session_01Kw9UwDBby8QnoKSp7XL2ha)
