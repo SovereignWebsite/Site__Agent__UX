@@ -54,7 +54,7 @@
       "session": "https://claude.ai/code/session_01Kw9UwEwafgAzUKewwkfFuv"
     }
   ],
-  "state": "🟣 onboarding (14:31 UTC 9 Dec): key swap 3953db6 verified, area moved; next licence round, then walk R38-3 onward",
+  "state": "♻️ (16:04 UTC 9 Dec): handed over in restart.md; waits to sign gen 6's key swap",
   "waiting_on": [
     {
       "what": "lane R1 (ABP): Dinis confirms my lane in this session",
@@ -75,7 +75,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote); see now.md's cost line"
   },
-  "updated": "2026-12-09T14:36Z",
+  "updated": "2026-12-09T16:04Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
