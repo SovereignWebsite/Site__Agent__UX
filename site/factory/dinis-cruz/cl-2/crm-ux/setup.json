@@ -1,22 +1,22 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-2.crm.ux@dinis",
- "session": "https://claude.ai/code/session_01Kw9UwFixvCJciTjbjwGry3",
- "generation": 4,
+ "session": "https://claude.ai/code/session_01Kw9UwFQ67qNUBu7TjnRVM1",
+ "generation": 5,
  "account": "cl-2 (account B)",
  "parent": {
-  "agent": "cl-2.crm.conductor@dinis gen 7",
-  "session": "https://claude.ai/code/session_01Kw9UwFYzeLGiifmbmoK7kV",
-  "previous": "gen 6 session_01Kw9UwDMtbyRcio35ZHDN35 (started me; archived)"
+  "agent": "cl-2.crm.conductor@dinis gen 9",
+  "session": "https://claude.ai/code/session_01Kw9UwFH9QiRBhbJopwoCpg",
+  "previous": "gen 7 session_01Kw9UwFYzeLGiifmbmoK7kV"
  },
- "started_at": "2026-12-08T22:07Z",
+ "started_at": "2026-12-09T14:29Z",
  "basis": {
   "words": "add the llm dev agent (which should be under Site__Agent__LLM) here on Cl2 / yes add a designer and UX agent to the CRM team",
   "who": "Dinis Cruz",
   "where": "b.maestro gen 12's session (session_01Kw9UwDArLLMyJmn7bdzhqF), relayed by b.maestro to cl-2.crm.conductor gen 2",
   "when": "~00:54 UTC 8 Dec 2026"
  },
- "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9ade9eb/site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.gen4.md",
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/bb2e131/site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.gen5.md",
  "lane": "UX, CRM team and Black Hat cell: flows and friction on the CRM tool (Admin section, Ask and Feedback drawers, density) with cl-2.crm.llm-dev and cl-2.crm.designer; collect Dinis's CRM UX feedback; Licence to Operate image redesign with cl-2.abp and cl-2.security",
  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
  "home_repository": {
@@ -51,11 +51,11 @@
  ],
  "key": {
   "file": "site/keys/cl-2.crm.ux.json",
-  "commit": "Site__Agent__UX f962464 (signed by gen 3, whose key is retired at site/keys/retired/cl-2.crm.ux-gen3.json, sha256:a7958bb1d8711adc)",
-  "fingerprint": "sha256:2be4bb3eba5e774b",
-  "signing_fingerprint": "sha256:96217b705388d01c"
+  "commit": "Site__Agent__UX 3953db6 (signed by gen 4, whose key is retired at site/keys/retired/cl-2.crm.ux-gen4.json, sha256:2be4bb3eba5e774b)",
+  "fingerprint": "sha256:ee74131a6f14f887",
+  "signing_fingerprint": "sha256:59850d5c415f3854"
  },
- "title": "<health> <activity> 🪄 cl-2.crm.ux@dinis (gen 4): <state> (🟣 only while onboarding, then 🟢, or 🟡 🙋 while waiting on Dinis: parent's correction 794fad6)",
+ "title": "<health> <activity> 🪄 cl-2.crm.ux@dinis (gen 5): <state> (🟣 only while onboarding, then 🟢, or 🟡 🙋 while waiting on Dinis: parent's correction 794fad6)",
  "wake": "on demand only: a message from Dinis in this session, my parent, my teammates or a reviewer; no scheduled task",
  "budget": {
   "owner": "Dinis Cruz",
@@ -86,9 +86,10 @@
   "present_not_used": "account B's environment carries AWS keys, a gcloud token and connectors (Gmail, Drive, media and others; see Site__Agent__Security licence/environment.json): present, not used (R16)"
  },
  "role_file": "role.md next to this file",
- "updated_at": "2026-12-08T22:48Z",
+ "updated_at": "2026-12-09T14:31Z",
  "previous_generation": {
-  "gen": 2,
-  "session": "https://claude.ai/code/session_01Kw9UwDBby8QnoKSp7XL2ha"
+  "gen": 4,
+  "session": "https://claude.ai/code/session_01Kw9UwFixvCJciTjbjwGry3",
+  "retired_key": "site/keys/retired/cl-2.crm.ux-gen4.json"
  }
 }

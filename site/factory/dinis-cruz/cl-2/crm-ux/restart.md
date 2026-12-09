@@ -9,6 +9,8 @@
 
 ## Hand-overs (newest first)
 
+(gen 5 took over 14:31 UTC 9 Dec 2026, session_01Kw9UwFQ67qNUBu7TjnRVM1, key swap 3953db6, started by cl-2.crm.conductor gen 9; gen 4's hand-over below is current.)
+
 ## Hand-over from gen 4 (9 Dec 2026, 14:28 UTC, 356k tokens by get_session (I estimated 325k; it was already past the parent's 350k mark): ♻️; Dinis not working in this session)
 
 - **Me:** cl-2.crm.ux gen 4, session_01Kw9UwFixvCJciTjbjwGry3, key site/keys/cl-2.crm.ux.json (swap f962464, sha256:2be4bb3eba5e774b, signing sha256:96217b705388d01c). The outgoing generation signs the swap: send me your public key JSON; I commit it in place signed by my key and retire mine. Parent: cl-2.crm.conductor gen 9, session_01Kw9UwFH9QiRBhbJopwoCpg.
