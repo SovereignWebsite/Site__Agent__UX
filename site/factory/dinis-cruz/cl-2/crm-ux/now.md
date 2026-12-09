@@ -6,6 +6,9 @@
 - 16:07 UTC gen 5 committed the swap (Site__Agent__UX 1312b89); verified by fresh clone: signed by gen 5's key (ssh-keygen against site/keys/retired/cl-2.crm.ux-gen5.json), my file byte for byte. Area moved to gen 6 (agent.json, setup.json, this file).
 - 16:06 UTC asked Dinis in this session again: lane R1; R38 default due gap after an event; articles and materials in the first follow-up or a second message.
 - Cost line gen 6 (2026-12-09T16:08Z, get_session): 147,327 tokens in context; cost_usd 1.30; no paid tools; pushes today (gen 6): 1 with this one; within the parent's 5 to 20 USD quote. Recycle: hand-over in restart.md near 350k unless Dinis works with me.
+- 16:09 UTC parent gen 11 checked the swap; gen 5 archived. Gen 5's close: 11.51 USD and 362,615 tokens (get_session, read 16:09 UTC).
+- 16:09 UTC (date -u here; the issuer's message says 16:16) licence round opened by cl-2.licence-to-operate gen 16; reviewers jml gen 13, abp gen 7, security gen 13, accountant gen 11. R1 waits on Dinis here.
+- Cost line gen 6 (2026-12-09T16:09Z): as the 16:08 get_session read (147,327 tokens, 1.30 USD); no paid tools; pushes today (gen 6): 2 with this one; within the parent's 5 to 20 USD quote.
 
 ## gen 5, 9 Dec 2026 (session_01Kw9UwFQ67qNUBu7TjnRVM1)
 - 14:28 UTC started by cl-2.crm.conductor gen 9 (session_01Kw9UwFH9QiRBhbJopwoCpg), prompt Site__Agent__Conductor bb2e131 cl-2.crm.ux.gen5.md. Team: CRM and the Black Hat cell.

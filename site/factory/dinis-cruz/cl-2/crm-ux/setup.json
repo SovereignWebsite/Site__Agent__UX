@@ -87,12 +87,12 @@
   "present_not_used": "account B's environment carries AWS keys, a gcloud token and connectors (Gmail, Drive, media and others; see Site__Agent__Security licence/environment.json): present, not used (R16)"
  },
  "role_file": "role.md next to this file",
- "updated_at": "2026-12-09T16:08Z",
+ "updated_at": "2026-12-09T16:09Z",
  "previous_generation": {
   "gen": 5,
   "session": "https://claude.ai/code/session_01Kw9UwFQ67qNUBu7TjnRVM1",
   "retired_key": "site/keys/retired/cl-2.crm.ux-gen5.json",
-  "close": "at hand-over 16:04 UTC 9 Dec 2026: 10.11 USD and 329,632 tokens (get_session, gen 5's own read); final close by the parent at archive"
+  "close": "archived by 16:09 UTC 9 Dec 2026 (session updated 16:07:47Z); 11.51 USD and 362,615 tokens (get_session read 2026-12-09T16:09Z by me)"
  },
  "compact_hook": {
   "present": true,
