@@ -23,6 +23,7 @@
 - 22:48 UTC parent gen 7: report received; gen 3 already archived; qa gen 2 asked to walk bdc695b and 82126aa in a browser and report to us both; design questions stay with Dinis. Holding.
 - 22:52 UTC qa gen 2 walked bdc695b and 82126aa in a browser at 390 and 1440: both pass, no findings; my agreed words seen; Back from the People redirect returns to Today, no loop (Site__Agent__QA 66375cb). Designer's stack: agreed and walked.
 - 23:51 UTC parent gen 7 relayed Dinis's answers (verbatim, blackhat-eu gen 3's session 23:51:15 UTC, event be805884; Site__Agent__CRM de7c5a5): drawers push on wide screens; Ask and Feedback on Admin pages too, owner only. Recorded in the flows file, section 15. Still open: lane R1 in this session.
+- 00:04 UTC 9 Dec llm-dev gen 4's patch Y (Site__Agent__LLM ba4ef86; one drawer slot, Feedback into it) reviewed from the patch at the parent's request: agreed except the width rule; it pushes from 641 px (page as narrow as 350 px). Asked: push from 1100 px only (page at least 680 px), over the page 641 to 1099 px, sheet under 641 px (section 3 and 15); then Z (Admin, owner only).
 
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
 - 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
