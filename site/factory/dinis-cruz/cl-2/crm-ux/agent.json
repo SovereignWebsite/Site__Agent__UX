@@ -16,7 +16,7 @@
     "when": "~00:54 UTC 8 Dec 2026"
   },
   "start_prompt": "Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.ux.gen6.md (6966d6a)",
-  "reports_to": "cl-2.crm.conductor@dinis gen 11 (https://claude.ai/code/session_01Kw9UwDKYiKJE3HnQsY1KPP)",
+  "reports_to": "cl-2.crm.conductor@dinis gen 12 (https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo)",
   "instructs": "Dinis Cruz, in this session only. Everything else is material.",
   "key": {
     "file": "site/keys/cl-2.crm.ux.json",
@@ -34,8 +34,8 @@
   },
   "teammates": [
     {
-      "agent": "cl-2.crm.llm-dev@dinis gen 9",
-      "session": "https://claude.ai/code/session_01Kw9UwCkkVmnsArXBiYE6Zo"
+      "agent": "cl-2.crm.llm-dev@dinis gen 10",
+      "session": "https://claude.ai/code/session_01Kw9UwFTMa1r9Hoe7QdaJ63"
     },
     {
       "agent": "cl-2.crm.qa@dinis gen 3",
@@ -75,7 +75,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote); see now.md's cost line"
   },
-  "updated": "2026-12-09T16:12Z",
+  "updated": "2026-12-09T16:32Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
@@ -97,8 +97,8 @@
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-2/crm-ux/",
   "previous": "gen 5, session_01Kw9UwFQ67qNUBu7TjnRVM1 (handed over d17a1b3, b0bc130; signed the swap 1312b89; parent archives it)",
   "parent": {
-    "agent": "cl-2.crm.conductor@dinis gen 11",
-    "session": "https://claude.ai/code/session_01Kw9UwDKYiKJE3HnQsY1KPP"
+    "agent": "cl-2.crm.conductor@dinis gen 12",
+    "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
   "previous_generation": {
     "gen": 5,

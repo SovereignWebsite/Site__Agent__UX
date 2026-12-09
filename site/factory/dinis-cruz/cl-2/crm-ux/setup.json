@@ -5,9 +5,9 @@
  "generation": 6,
  "account": "cl-2 (account B)",
  "parent": {
-  "agent": "cl-2.crm.conductor@dinis gen 11",
-  "session": "https://claude.ai/code/session_01Kw9UwDKYiKJE3HnQsY1KPP",
-  "previous": "gen 10 (session_01Kw9UwAvX52fxeQNbsaKjwS, archived)"
+  "agent": "cl-2.crm.conductor@dinis gen 12",
+  "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
+  "previous": "gen 11 (session_01Kw9UwDKYiKJE3HnQsY1KPP, archived 16:22 UTC)"
  },
  "started_at": "2026-12-09T16:05Z",
  "basis": {
@@ -87,7 +87,7 @@
   "present_not_used": "account B's environment carries AWS keys, a gcloud token and connectors (Gmail, Drive, media and others; see Site__Agent__Security licence/environment.json): present, not used (R16)"
  },
  "role_file": "role.md next to this file",
- "updated_at": "2026-12-09T16:09Z",
+ "updated_at": "2026-12-09T16:32Z",
  "previous_generation": {
   "gen": 5,
   "session": "https://claude.ai/code/session_01Kw9UwFQ67qNUBu7TjnRVM1",
