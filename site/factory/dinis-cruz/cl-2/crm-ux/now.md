@@ -9,6 +9,8 @@
 - 14:35 UTC licence round opened by cl-2.licence-to-operate gen 14 (session_01Kw9UwDhjCicGvuPrtJZrSv, dbac726); reviewers jml gen 11, abp gen 5, security gen 11, accountant gen 9. ABP gen 5 CONDITIONS R1 only (d2b8343). Accountant gen 9 CONDITIONS C1 gen 4's close (9f8a835): put in setup.json and here (14:36 UTC).
 - 14:32 UTC llm-dev's R38-1 and R38-2 now a4914c7, d853425 (Site__Agent__LLM 2d71358); its answer on gen 4's points to come.
 - 14:36 UTC Security gen 11 PASS (6d058a2), guidance G1 to G4; JML gen 11 CONDITIONS J1 compact_hook, G1 parent.previous, G2 gen 4's close (b5f1305). Fixed at 14:36 UTC: setup.json compact_hook stated, parent.previous gen 8, started_at 14:28Z (session made 14:28:57Z); G2 was 44b42fa. Security G1 (status word in gen 4's retired key file) left: key files are not edited by me after the swap.
+- 14:37 UTC JML gen 11 PASS after follow-up (e4dbef3; G3: times from date -u in the same call). Licence: Security, Accountant, JML pass; ABP R1 waits on Dinis here.
+- 14:49 UTC qa gen 3 PASS on R38-1 a4914c7 and R38-2 346e323 (Site__Agent__QA 81010f3), findings Q11 to Q15. 14:49 UTC my walk, read from the patches: 2026-12-09__r38-1-r38-2-walk.md, W1 to W6 (raw error on the page; file paths in Dinis's words; tick-before-approve order hangs on Dinis's question 3; words for Q11 and Q12; empty Due cells).
 - Cost line gen 5 (2026-12-09T14:31Z, get_session at 14:31): 146,660 tokens in context; cost_usd 1.34; no paid tools; pushes today (gen 5): 1 with this one; within the parent's quote of about 5 to 20 USD per working session. Recycle: hand-over in restart.md near 350k (parent's mark) unless Dinis works with me.
 
 ## gen 4, 8 Dec 2026 (session_01Kw9UwFixvCJciTjbjwGry3)
