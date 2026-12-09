@@ -54,7 +54,7 @@
       "session": "https://claude.ai/code/session_01Kw9UwEwafgAzUKewwkfFuv"
     }
   ],
-  "state": "🟣 onboarding (gen 6): key swap 1312b89 verified; licence round next; then R38 walks after qa",
+  "state": "🟡 🙋 (16:12 UTC): set up (key swap 1312b89, area 270259a); waiting on Dinis in this session for lane R1 and two R38 questions; licence round open; R38 walks after qa",
   "waiting_on": [
     {
       "what": "lane R1 (ABP): Dinis confirms my lane in this session",
@@ -75,7 +75,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote); see now.md's cost line"
   },
-  "updated": "2026-12-09T16:09Z",
+  "updated": "2026-12-09T16:12Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
@@ -92,8 +92,18 @@
     "gen4": "JML gen 8 PASS 010595b, Security gen 8 PASS a49f25a, Accountant gen 6 PASS 58255ac (all after follow-up, 22:10 UTC); ABP gen 5 CONDITIONS R1 only (8b8564e): Dinis confirms the lane in this session",
     "issuer_now": "cl-2.licence-to-operate gen 16 (session_01Kw9UwCUb9PZyeCLwVgwLyQ)",
     "gen5": "Security gen 11 PASS (6d058a2); ABP gen 5 CONDITIONS R1 only (d2b8343); Accountant gen 9 C1 met 44b42fa; JML gen 11 J1, G1, G2 met in the next commit",
-    "gen6": "opened by cl-2.licence-to-operate gen 16 (session_01Kw9UwCUb9PZyeCLwVgwLyQ) 16:16 UTC; reviewers jml gen 13, abp gen 7, security gen 13, accountant gen 11; gen 5's round closed unissued"
+    "gen6": "opened by cl-2.licence-to-operate gen 16 (session_01Kw9UwCUb9PZyeCLwVgwLyQ) 16:16 UTC; reviewers jml gen 13, abp gen 7, security gen 13, accountant gen 11; gen 5's round closed unissued; Security gen 13 PASS eae48f1 (G1 fill setup.json licence at issue); Accountant gen 11 PASS 3ba8c1a; ABP gen 7 R1 only 3a10169; JML gen 13 J1, G2 (a5992d0) met in the next commit"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-2/crm-ux/",
-  "previous": "gen 5, session_01Kw9UwFQ67qNUBu7TjnRVM1 (handed over d17a1b3, b0bc130; signed the swap 1312b89; parent archives it)"
+  "previous": "gen 5, session_01Kw9UwFQ67qNUBu7TjnRVM1 (handed over d17a1b3, b0bc130; signed the swap 1312b89; parent archives it)",
+  "parent": {
+    "agent": "cl-2.crm.conductor@dinis gen 11",
+    "session": "https://claude.ai/code/session_01Kw9UwDKYiKJE3HnQsY1KPP"
+  },
+  "previous_generation": {
+    "gen": 5,
+    "session": "https://claude.ai/code/session_01Kw9UwFQ67qNUBu7TjnRVM1",
+    "retired_key": "site/keys/retired/cl-2.crm.ux-gen5.json",
+    "close": "archived by 16:09 UTC 9 Dec 2026; 11.51 USD and 362,615 tokens (get_session read 16:09 UTC)"
+  }
 }
