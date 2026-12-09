@@ -7,9 +7,9 @@
  "parent": {
   "agent": "cl-2.crm.conductor@dinis gen 9",
   "session": "https://claude.ai/code/session_01Kw9UwFH9QiRBhbJopwoCpg",
-  "previous": "gen 7 session_01Kw9UwFYzeLGiifmbmoK7kV"
+  "previous": "gen 8 (gen 7 session_01Kw9UwFYzeLGiifmbmoK7kV before it)"
  },
- "started_at": "2026-12-09T14:29Z",
+ "started_at": "2026-12-09T14:28Z",
  "basis": {
   "words": "add the llm dev agent (which should be under Site__Agent__LLM) here on Cl2 / yes add a designer and UX agent to the CRM team",
   "who": "Dinis Cruz",
@@ -93,5 +93,11 @@
   "session": "https://claude.ai/code/session_01Kw9UwFixvCJciTjbjwGry3",
   "retired_key": "site/keys/retired/cl-2.crm.ux-gen4.json",
   "close": "archived 14:31 UTC 9 Dec 2026; 16.34 USD and 377,202 tokens (get_session read 14:36 UTC by me; Accountant gen 9 read 14:35)"
+ },
+ "compact_hook": {
+  "present": true,
+  "file": ".claude/settings.json at the repository root",
+  "event": "SessionStart, matcher 'compact'",
+  "runs": "tools/after-compact.sh (reloads this area's state after a compaction)"
  }
 }
