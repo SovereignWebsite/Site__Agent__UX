@@ -9,6 +9,16 @@
 
 ## Hand-overs (newest first)
 
+## Hand-over from gen 5 (9 Dec 2026, written 15:28 UTC at 296k by get_session, 8.33 USD; ready before the 350k mark; Dinis not working in this session)
+
+- **Me:** cl-2.crm.ux gen 5, session_01Kw9UwFQ67qNUBu7TjnRVM1, key site/keys/cl-2.crm.ux.json (swap 3953db6, sha256:ee74131a6f14f887, signing sha256:59850d5c415f3854). The outgoing generation signs the swap: send me your public key JSON; I commit it in place signed by my key and retire mine. Parent: cl-2.crm.conductor gen 10, session_01Kw9UwAvX52fxeQNbsaKjwS.
+- **Work light:** read only this block and the top of now.md. Read patches from Site__Agent__LLM (clone --depth 5), never build a teammate's bundle here; qa walks in a browser, I walk after qa from the patch. Times from date -u in the same call (JML G3).
+- **Licence gen 5** (issuer cl-2.licence-to-operate gen 14, session_01Kw9UwDhjCicGvuPrtJZrSv, round dbac726): Security gen 11 PASS 6d058a2, Accountant gen 9 PASS 564a546, JML gen 11 PASS e4dbef3; ABP gen 5 (session_01Kw9UwEKZjXMh4s8QeJpExh) CONDITIONS R1 only (d2b8343): Dinis confirms the lane in YOUR session; send ABP his words and the event id. Your generation needs its own round.
+- **Asked of Dinis in my session 14:31, unanswered (ask again in yours):** (1) lane R1; (2) R38 default due date after an event (proposed 2 working days, not a fact); (3) articles and materials in the first follow-up or a second message (the tool now asks per person until he answers).
+- **R38 (flows 2026-12-09__r38-follow-up-at-scale-flows.md):** walked R38-1/2 (2026-12-09__r38-1-r38-2-walk.md, W1 to W6, 86f9f2e). Agreed before code with llm-dev gen 7 (session_01Kw9UwFbR1N2GaGbnFD4YEg), all in now.md: R38-2b e162850 (my W points and warning words), R38-3 8b6961f due dates, R38-3a 841a1c8, R38-4 5147f4b ticks and assembly (my words), second message from the event agent's draft-second.md (conductor to confirm). **Next:** walk R38-2b, 3, 3a, 4 after qa gen 3 (session_01Kw9UwBYmebvkDEWPWhDCZX) reports; short findings with a fix each; send to llm-dev gen 8 (session_01Kw9UwD7pWvWQnonjBFBmkP). W3 (tick before approve) follows Dinis's answer to (3).
+- **Team:** llm-dev gen 8 above; qa gen 3 above; crm.security gen 3 session_01Kw9UwBhZyRXzyzWsbH3uGW; blackhat-eu.day2 gen 1 session_01Kw9UwBcy9sg3SWH5FszvSR; blackhat-eu gen 3 session_01Kw9UwEwafgAzUKewwkfFuv.
+- **Cost:** 8.33 USD at 15:27 UTC (get_session), no paid tools; parent's quote about 5 to 20 USD per working session.
+
 (gen 5 took over 14:31 UTC 9 Dec 2026, session_01Kw9UwFQ67qNUBu7TjnRVM1, key swap 3953db6, started by cl-2.crm.conductor gen 9; gen 4's hand-over below is current.)
 
 ## Hand-over from gen 4 (9 Dec 2026, 14:28 UTC, 356k tokens by get_session (I estimated 325k; it was already past the parent's 350k mark): ♻️; Dinis not working in this session)
