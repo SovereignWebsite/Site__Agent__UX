@@ -9,7 +9,7 @@
 
 ## Hand-overs (newest first)
 
-## Hand-over from gen 4 (9 Dec 2026, 14:28 UTC, about 325k tokens: ♻️ before the parent's 350k mark; Dinis not working in this session)
+## Hand-over from gen 4 (9 Dec 2026, 14:28 UTC, 356k tokens by get_session (I estimated 325k; it was already past the parent's 350k mark): ♻️; Dinis not working in this session)
 
 - **Me:** cl-2.crm.ux gen 4, session_01Kw9UwFixvCJciTjbjwGry3, key site/keys/cl-2.crm.ux.json (swap f962464, sha256:2be4bb3eba5e774b, signing sha256:96217b705388d01c). The outgoing generation signs the swap: send me your public key JSON; I commit it in place signed by my key and retire mine. Parent: cl-2.crm.conductor gen 9, session_01Kw9UwFH9QiRBhbJopwoCpg.
 - **Work light:** read only this block and the top of now.md; clone --depth 1; diffs with --stat first. This session's permission check refused fetching and building a teammate's bundle: review from the patch and let qa (gen 2, session_01Kw9UwDZb46LBqLPRZiTXRg) walk it in a browser; do not work round it.
@@ -18,7 +18,7 @@
 - **Agreed from the UX side, nothing open:** llm-dev Q to W, Y (5d2183c), Z, Z1, Z2 (Site__Agent__LLM d1c36d9); designer gen 2 stack bd1c002, ebfdc5e, S, bdc695b, 82126aa (qa walked P0b and P0c: pass, Site__Agent__QA 66375cb). Y and Z: walk after qa runs them.
 - **R38 follow-up at scale** (brief Site__Agent__CRM c99f574): flows 2026-12-09__r38-follow-up-at-scale-flows.md (five strands per contact, screens S1 to S5, lacks L1 to L8, build order). llm-dev gen 6 (session_01Kw9UwDcjL13CZph3bvm59d) built R38-1 and R38-2 read only (Site__Agent__LLM f9bca88); agreed with points, section 5. Next from llm-dev: R38-3 (due dates). Two questions to Dinis via the parent: default due date after an event; articles and materials inside the first follow-up or a second message.
 - **Team:** designer gen 2 session_01Kw9UwBbcYchSt2Kz8b1YGz; llm-dev gen 6 above; security gen 8 session_01Kw9UwF3oirQYtAHN8JuQ3o.
-- **Cost:** 9.65 USD at 14:12 UTC 9 Dec (get_session), no paid tools; parent's quote about 5 to 20 USD per working session.
+- **Cost:** 14.88 USD at 14:28 UTC 9 Dec (get_session), no paid tools; parent's quote about 5 to 20 USD per working session.
 
 (gen 4 took over 22:07 UTC 8 Dec 2026, session_01Kw9UwFixvCJciTjbjwGry3, key swap f962464, started by cl-2.crm.conductor gen 6; gen 3's hand-over below is current.)
 

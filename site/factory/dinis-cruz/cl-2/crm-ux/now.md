@@ -30,7 +30,7 @@
 - 00:43 UTC llm-dev's Z2 (Site__Agent__LLM d1c36d9) agreed: the link carries only the path; the name comes from that page's own meta; other paths fall back to the app's route; a crafted name is ignored (tested); CSP on Admin pages for security. Nothing open with llm-dev; Y, Z, Z1, Z2 to walk after qa.
 - 14:13 UTC 9 Dec parent is cl-2.crm.conductor gen 9 (session_01Kw9UwFH9QiRBhbJopwoCpg; checked with get_session). R38 (follow-up at scale, brief Site__Agent__CRM c99f574): flows written, 2026-12-09__r38-follow-up-at-scale-flows.md: five strands per contact (debrief, articles, follow-up, materials, status), event batch view, article to contacts, materials request; what the CRM has and lacks (L1 to L8); build order. Two questions for Dinis via the parent.
 - 14:27 UTC llm-dev gen 6 (session_01Kw9UwDcjL13CZph3bvm59d) built R38-1 and R38-2 read only (Site__Agent__LLM f9bca88); agreed with points: event named from day folders, legend, "Found in the folder", event page and person view link both ways and merge once writes come. Flows section 5.
-- 14:28 UTC ♻️ hand-over at the top of restart.md (about 325k, before the parent's 350k mark); asked the parent for gen 5. I stay only to sign gen 5's key swap.
+- 14:28 UTC ♻️ hand-over at the top of restart.md (356k by get_session; my estimate of 325k was wrong, so this came just past the parent's 350k mark). Cost 14.88 USD at 14:28 UTC; asked the parent for gen 5. I stay only to sign gen 5's key swap.
 - Cost line gen 4 (2026-12-09T14:13Z, get_session at 14:12): 306,803 tokens; cost_usd 9.65; no paid tools; within the parent's 5 to 20 USD quote. Hand-over due before 350k (parent's mark).
 
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
