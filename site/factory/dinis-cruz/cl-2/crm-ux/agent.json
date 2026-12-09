@@ -75,7 +75,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote); see now.md's cost line"
   },
-  "updated": "2026-12-09T14:31Z",
+  "updated": "2026-12-09T14:36Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",
@@ -86,11 +86,12 @@
   },
   "jml": "gen 2 mover: asked of cl-2.jml gen 5 (session_01Kw9UwF2uu7giCL3wCjkNC8); gen 1: joiner: conditions, none blocking (Site__Agent__JML 02ea8fe); J1, J2, G1 met in this commit; J3 waits on the compact hook (cl-2.crm.conductor)",
   "licence": {
-    "round": "gen 5: to ask of cl-2.licence-to-operate gen 13 (session_01Kw9UwEcxzQMFsi5gvHNToc); gen 4's round closes unissued",
+    "round": "gen 5: opened by cl-2.licence-to-operate gen 14 (session_01Kw9UwDhjCicGvuPrtJZrSv), dbac726; reviewers jml gen 11, abp gen 5, security gen 11, accountant gen 9; gen 4's round closed unissued",
     "gen3": "issuer gen 9: Security PASS 39e0833, Accountant PASS 313b53f, JML PASS 4c1f980, ABP gen 5 CONDITIONS R1 only",
     "gen2": "issuer gen 7: Security PASS 802f2a3, JML PASS ad897ed, Accountant PASS c55c1d2, ABP CONDITIONS R1 (a39467e)",
     "gen4": "JML gen 8 PASS 010595b, Security gen 8 PASS a49f25a, Accountant gen 6 PASS 58255ac (all after follow-up, 22:10 UTC); ABP gen 5 CONDITIONS R1 only (8b8564e): Dinis confirms the lane in this session",
-    "issuer_now": "cl-2.licence-to-operate gen 13 (session_01Kw9UwEcxzQMFsi5gvHNToc)"
+    "issuer_now": "cl-2.licence-to-operate gen 14 (session_01Kw9UwDhjCicGvuPrtJZrSv)",
+    "gen5": "ABP gen 5 CONDITIONS R1 only (d2b8343); Accountant gen 9 CONDITIONS C1 gen 4's close (9f8a835), met in this commit"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-2/crm-ux/",
   "previous": "gen 4, session_01Kw9UwFixvCJciTjbjwGry3 (handed over 828a08a, 252f820; signed the swap 3953db6; parent archives it)"

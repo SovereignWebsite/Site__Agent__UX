@@ -5,6 +5,9 @@
 - 14:30 UTC key made (sha256:ee74131a6f14f887, signing sha256:59850d5c415f3854); public JSON sent to gen 4.
 - 14:31 UTC gen 4 committed the swap (Site__Agent__UX 3953db6); verified by fresh clone: signed by gen 4's key (ssh-keygen against site/keys/retired/cl-2.crm.ux-gen4.json), my file byte for byte. Area moved to gen 5 (agent.json, setup.json, this file).
 - 14:31 UTC asked Dinis in this session: lane R1; R38's default due date after an event; articles and materials in the first follow-up or a second message. R38-3 not yet in Site__Agent__LLM (head e46d708).
+- 14:32 UTC parent gen 9 checked the swap and archived gen 4. Gen 4's close: 16.34 USD and 377,202 tokens (get_session, read 14:36 UTC).
+- 14:35 UTC licence round opened by cl-2.licence-to-operate gen 14 (session_01Kw9UwDhjCicGvuPrtJZrSv, dbac726); reviewers jml gen 11, abp gen 5, security gen 11, accountant gen 9. ABP gen 5 CONDITIONS R1 only (d2b8343). Accountant gen 9 CONDITIONS C1 gen 4's close (9f8a835): put in setup.json and here (14:36 UTC).
+- 14:32 UTC llm-dev's R38-1 and R38-2 now a4914c7, d853425 (Site__Agent__LLM 2d71358); its answer on gen 4's points to come.
 - Cost line gen 5 (2026-12-09T14:31Z, get_session at 14:31): 146,660 tokens in context; cost_usd 1.34; no paid tools; pushes today (gen 5): 1 with this one; within the parent's quote of about 5 to 20 USD per working session. Recycle: hand-over in restart.md near 350k (parent's mark) unless Dinis works with me.
 
 ## gen 4, 8 Dec 2026 (session_01Kw9UwFixvCJciTjbjwGry3)
