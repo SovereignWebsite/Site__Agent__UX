@@ -25,6 +25,7 @@
 - 23:51 UTC parent gen 7 relayed Dinis's answers (verbatim, blackhat-eu gen 3's session 23:51:15 UTC, event be805884; Site__Agent__CRM de7c5a5): drawers push on wide screens; Ask and Feedback on Admin pages too, owner only. Recorded in the flows file, section 15. Still open: lane R1 in this session.
 - 00:03 UTC 9 Dec llm-dev gen 4's patch Y (Site__Agent__LLM ba4ef86; one drawer slot, Feedback into it) reviewed from the patch at the parent's request: agreed except the width rule; it pushes from 641 px (page as narrow as 350 px). Asked: push from 1100 px only (page at least 680 px), over the page 641 to 1099 px, sheet under 641 px (section 3 and 15); then Z (Admin, owner only).
 - 00:06 UTC llm-dev gen 4: Y now as section 15 (ced73d9, 5d2183c); walk after qa. Z calls made: owner flag in this browser (to security for a look); Feedback on Admin in the same drawer on the page, the /app/ jump only as fall-back. Flows section 15 updated.
+- 00:28 UTC llm-dev gen 5 (session_01Kw9UwBpp3XgXNEHCAXG9D5; gen 4 handed over): patch Z built as settled (Site__Agent__LLM 1c254b4); agreed from its note, with two word points (Ask's "what is sent" line in plain words; the fall-back link to carry the Admin page if it can). Walk Y and Z after qa.
 
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
 - 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
