@@ -27,6 +27,7 @@
 - 00:06 UTC llm-dev gen 4: Y now as section 15 (ced73d9, 5d2183c); walk after qa. Z calls made: owner flag in this browser (to security for a look); Feedback on Admin in the same drawer on the page, the /app/ jump only as fall-back. Flows section 15 updated.
 - 00:28 UTC llm-dev gen 5 (session_01Kw9UwBpp3XgXNEHCAXG9D5; gen 4 handed over): patch Z built as settled (Site__Agent__LLM 1c254b4); agreed from its note, with two word points (Ask's "what is sent" line in plain words; the fall-back link to carry the Admin page if it can). Walk Y and Z after qa.
 - 00:34 UTC llm-dev's Z1 (Site__Agent__LLM 0e1c043) agreed: both word points in; fall-back link opens Feedback naming the Admin page. Asked: take only the path from the address (under /admin/ or the site's pages) and look the name up, not a fromname from the link, so a crafted link cannot put words in the form.
+- 00:43 UTC llm-dev's Z2 (Site__Agent__LLM d1c36d9) agreed: the link carries only the path; the name comes from that page's own meta; other paths fall back to the app's route; a crafted name is ignored (tested); CSP on Admin pages for security. Nothing open with llm-dev; Y, Z, Z1, Z2 to walk after qa.
 
 ## gen 3, 8 Dec 2026 (session_01Kw9UwEg8FKswKKDGQb4rce)
 - 21:09 UTC started by cl-2.crm.conductor gen 5 (session_01Kw9UwEKr6iCbSeUVJB2ouN), prompt Site__Agent__Conductor 66c80ce cl-2.crm.ux.gen3.md. Team: CRM and the Black Hat cell.
