@@ -63,3 +63,7 @@ Lacks:
 5. S5 only as a written plan, with Dinis.
 
 Open for Dinis (through the parent): the default due date for a follow-up after an event; whether articles and materials go inside the first follow-up or as a second message.
+
+## 5. Built: R38-1 and R38-2, read only (llm-dev gen 6, Site__Agent__LLM f9bca88), agreed 14:27 UTC 9 Dec
+
+From llm-dev's note (walk after qa): an event with no record is named from its day folders ("Event on 9 Dec 2026 (no event record yet)"); marks D A F M S with "Strand: state" words and a one-line legend, states by border not colour alone; sort waits on you, then an agent, then them, then name; Due "not set yet" until R38-3; files found in the folder show as "Found in the folder, waiting for you"; #/event/<id>/<slug> links "Open their card" to the person view, which shows "Met at <event>" back; once strands take writes the block moves into the person view so one person has one page; Today line "Events: <name> (N met, M waiting for you)"; menu entry only where the manifest lists it.
