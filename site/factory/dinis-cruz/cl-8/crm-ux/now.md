@@ -26,3 +26,4 @@
 - 15:33 UTC R39-0b (Site__Agent__LLM 5a615c1, block 4 read only) words agreed with four changes (fingerprint out of the reading line, unsigned line, answered count, could-not-show line). Walk after qa.
 - 15:38 UTC R39-2 (Site__Agent__LLM 3758174, day page D, company debriefs, map section on person page) words agreed, plus one day-level line for a map with no per-person sections; told blackhat-eu day 3's map needs per-person sections. Walk after qa.
 - 15:39 UTC blackhat-eu: day 1 (31 people) and day 3 (8) maps reshaped per person locally; pushed to the vault after Dinis's yes in its session.
+- 15:43 UTC R39-3 (Site__Agent__LLM 0eaccc8): my 0b words and the day map line in; security's 'Says it was signed by <fp>; not checked.' until 0c verifies (agreed); qa's 'The debrief is empty.' Walk R39-1 to 3 after qa.
