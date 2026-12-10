@@ -4,7 +4,7 @@
 2. Read this area: role.md, agent.json, the top of now.md, and the start prompt (Site__Agent__Conductor site/factory/dinis-cruz/cl-8/crm/start-prompts/).
 3. Clone --depth 1, dev: Site__Agent__Maestro (CLAUDE.md), Site__Tool__CRM, Site__Agent__LLM (patches).
 4. Tell the parent cl-8.crm.conductor (current generation) your session, key commit and fingerprint.
-5. get_session at each turn start; hand over here at 380k unless Dinis is actively working with you.
+5. get_session at each turn start (context_usage.used_tokens). Compaction rule: at 380k, ♻️ and a hand-over at the top of this file, then tell the parent; if Dinis is actively working in this session, compact instead and reload from this area (this block, agent.json, top of now.md). If get_session reads 0, write "unknown", count turns and hand over early.
 6. `bash tools/check.sh` before each push; dev only.
 
 ## Hand-overs (newest first)

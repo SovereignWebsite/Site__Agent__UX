@@ -50,10 +50,15 @@
  "wake": "on demand only; no scheduled task",
  "budget": {
   "owner": "Dinis Cruz",
-  "model": "not named in pushed files: read it from get_session",
+  "model": "read from get_session (session_context.model) at each turn; not written in pushed files (rule: no model names in pushed files)",
   "paid_tools": "none",
   "quote": "shape and walks 3 to 8 USD, from account B's figures for the same role; not a firm quote",
-  "cost_line": "now.md, one line per wake or milestone, from get_session with the time read"
+  "cost_line": "now.md, one line per wake or milestone, from get_session with the time read",
+  "cost_at_last_read": {
+   "read": "2026-12-10T19:06Z, get_session",
+   "context_tokens": 217463,
+   "cost_usd": 6.14
+  }
  },
  "recycle": {
   "mark": 380000,
@@ -85,5 +90,18 @@
    "repo": "SovereignWebsite/Site__Tool__CRM",
    "access": "read by clone; not attached (changes as patches through cl-8.crm.llm-dev, landed by cl-8.crm.keeper)"
   }
- }
+ },
+ "repositories_by_kind": {
+  "agent_type": "SovereignWebsite/Site__Agent__UX (push)",
+  "cell": "SovereignWebsite/AgileCell__Tool__CRM (read by clone)",
+  "project": "SovereignWebsite/Site__Tool__CRM (read by clone)"
+ },
+ "cell_map": {
+  "cell": "AgileCell__Tool__CRM (forming; lead cl-4.crm.keeper, maintainer cl-4.conductor.crm, per Site__Agent__Conductor 0b603e3)",
+  "cl8_team": "cl-8 CRM cell under cl-8.crm.conductor gen 7",
+  "my_place": "UX: the CRM web pages; words and walks; patches via cl-8.crm.llm-dev, passed by cl-8.crm.qa and cl-8.crm.security, landed by cl-8.crm.keeper",
+  "membership": "cl-8 members not yet in the cell's cell.json: cl-8.crm.cell drafts it once cl-8.maestro agrees"
+ },
+ "secrets_incidents": [],
+ "secrets_incidents_note": "none: no private key or token printed, read or committed (checked 2026-12-10T19:06Z)"
 }
