@@ -117,6 +117,7 @@ Then R39-1 onwards as in section 5.
 ### Notes from replies (15:12 UTC)
 - llm-dev plan Site__Agent__LLM e1e12ab (cl-8/crm/llm-dev/plan.md, addendum): views over days/<date>/ in the vault app, same readVault, no new reader; analysis text stays out of Ask context unless crm.security says otherwise. Agreed. It answered before section 7; the write paths in 0c and 0d still need its plan.
 - blackhat-eu: no read marker is known in the vault (likely none). So in R39-0a the "New" mark is dropped; unread order needs a read record, which is a write: decide with security in 0c, or keep it in this browser only. Until then sort newest memo first.
+- crm.security rules for A and B (Site__Agent__Security b46d931, cl-8/crm-security/reviews/2026-12-10__r39-0-debrief-write-paths.md): path only from checked ids; create only, never touch the debrief or memo; one signed commit; text capped and shown as text; people data only in the vault (no browser storage, no Ask or model call); a finding shows as checked only when signed by a named researcher key. Page effects: "keep it in this browser only" for the read mark is out; the box shows the cap ("1,240 of 4,000 characters", cap to be set by llm-dev with security); a finding not signed by a researcher key keeps "To check" and cannot be accepted from the page; an unsaved draft in the box is lost on leaving, so the page asks "Leave without saving your detail?".
 
 ### Questions
 - To blackhat-eu: where the mini debriefs and memos sit in the vault, and the file names.

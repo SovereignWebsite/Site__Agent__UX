@@ -12,3 +12,4 @@
 - 15:11 UTC blackhat-eu on M1: cannot read map.md yet (lw6wfak9 not sealed to it; Dinis's yes pending there); day 2 maps lack crm.vault/1 ids; field names to follow. Shape note added (section 6).
 - 15:12 UTC parent relayed Dinis (~15:09 UTC): shape the mini debriefs per memo first, with add detail (A his, B researchers'). Section 7 of the shape file: page MD, list, words, write paths for security, build R39-0a to 0d.
 - 15:13 UTC llm-dev's read-path plan e1e12ab agreed (no new reader, Ask context excludes analysis). blackhat-eu still without vault; no read marker known, so 'New' dropped from R39-0a.
+- 15:13 UTC crm.security rules for A and B (Site__Agent__Security b46d931) folded into section 7: no browser storage (read mark only through a vault write), cap shown, unsigned findings stay 'To check', leave-without-saving prompt.
