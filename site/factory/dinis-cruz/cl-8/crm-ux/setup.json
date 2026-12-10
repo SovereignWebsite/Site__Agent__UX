@@ -56,9 +56,27 @@
   "quote": "shape and walks 3 to 8 USD, from account B's figures for the same role; not a firm quote",
   "cost_line": "now.md, one line per wake or milestone, from get_session with the time read",
   "cost_at_last_read": {
-   "read": "2026-12-10T19:06Z, get_session",
-   "context_tokens": 217463,
-   "cost_usd": 6.14
+   "read": "2026-12-10T19:16Z, get_session",
+   "context_tokens": 237747,
+   "cost_usd": 7.63
+  },
+  "gen1_cost_reconciled": {
+   "8.63 USD": "parent's get_session read at 15:47 UTC, mid-session, quoted in gen 1's hand-over (a517fb7)",
+   "9.98 USD": "cl-8.crm.conductor gen 7 at archive 15:52 UTC (Site__Agent__Conductor site/factory/dinis-cruz/cl-8/crm/sessions.json and now.md): gen 1's work after 15:47 (key swap, hand-over)",
+   "10.26 USD": "my get_session read of gen 1's archived session at 19:16 UTC (302,922 tokens); the latest figure, used below"
+  },
+  "cumulative_usd": {
+   "gen1": 10.26,
+   "gen2": 7.63,
+   "total": 17.89,
+   "as_of": "2026-12-10T19:16Z",
+   "quote": "3 to 8 USD (parent's, not firm): over quote"
+  },
+  "hold": {
+   "since": "2026-12-10T19:13Z",
+   "what": "no new work beyond licence fixes until Dinis gives a budget (cl-8.crm.conductor gen 8)",
+   "revised_quote_requested": "2026-12-10T19:15Z of Dinis via cl-8.crm.conductor gen 8 (quote-2026-12-10.md there): 2 to 4 USD more for the walks of R39-2, 0b, 0c, 0d; also asked in this session",
+   "status": "waiting for Dinis's revised quote and yes"
   }
  },
  "recycle": {
