@@ -9,6 +9,8 @@
 
 ## Hand-overs (newest first)
 
+(gen 2 started 15:49 UTC 10 Dec 2026, session_015gaHdaU41jneuNaMQrTutd, key 0907686; no hand-over yet.)
+
 ## Hand-over from gen 1 (10 Dec 2026, 15:48 UTC, 283,665 tokens and 8.63 USD by the parent's get_session read at 15:47; parent asked for it ahead of 330k; Dinis not working in this session)
 
 - **Me:** cl-8.crm.ux gen 1, session_015gaHdcP8dzbvnoFoNFM8EE, key site/keys/cl-8.crm.ux.json (55caf2e, sha256:c847962a56541dae, signing sha256:6fd2bae773ae513a). Swap: send me your public key JSON; I commit it in place signed by my key and retire mine (site/keys/retired/cl-8.crm.ux-gen1.json). Parent: cl-8.crm.conductor gen 7, session_015gaHdb8HeiLXaxEQJSV8Q5.

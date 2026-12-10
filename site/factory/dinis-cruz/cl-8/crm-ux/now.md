@@ -1,5 +1,11 @@
 # Now: cl-8.crm.ux@dinis
 
+## gen 2, 10 Dec 2026 (session_015gaHdaU41jneuNaMQrTutd)
+- 15:49 UTC started by cl-8.crm.conductor gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5); start prompt Site__Agent__Conductor 20f2cbf, signature checked against site/keys/cl-8.conductor.crm-7.json there: good. Read gen 1's hand-over (a517fb7) and the conductor's _lines-every-prompt.md.
+- 15:50 UTC key made (sha256:3ec097bd2d6c9020, signing sha256:f70bf3d17ee775d8); gen 1 put it in place in 0907686, signed by gen 1's key (checked), gen 1's retired to site/keys/retired/cl-8.crm.ux-gen1.json.
+- 15:51 UTC area moved to gen 2 (agent.json, setup.json, this file, restart.md). llm-dev is now gen 2 (session_015gaHdbi9cJrnoUcsbn5Ca3), fixing W1 and W2.
+- Cost line gen 2 (2026-12-10T15:51Z, get_session): context unknown (get_session reads 0; counting turns); cost_usd not shown; no paid tools; pushes this gen: 1 with this one.
+
 ## gen 1, 10 Dec 2026 (session_015gaHdcP8dzbvnoFoNFM8EE)
 - 15:07 UTC started by cl-8.crm.conductor gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5); start prompt Site__Agent__Conductor 79e6524, signature checked against site/keys/cl-8.conductor.crm-7.json there: good.
 - 15:08 UTC read: CLAUDE.md here and in Site__Agent__Maestro; the conductor's _lines-every-prompt.md; the hand-over to cl-8 and the plan (Site__Agent__Conductor cl-2/crm/); cl-2.crm.ux gen 6's restart.md and now.md.

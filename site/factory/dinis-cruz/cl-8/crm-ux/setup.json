@@ -1,15 +1,15 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-8.crm.ux@dinis",
- "session": "https://claude.ai/code/session_015gaHdcP8dzbvnoFoNFM8EE",
- "generation": 1,
+ "session": "https://claude.ai/code/session_015gaHdaU41jneuNaMQrTutd",
+ "generation": 2,
  "account": "cl-8",
  "parent": {
   "agent": "cl-8.crm.conductor@dinis gen 7",
   "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"
  },
  "started_at": "2026-12-10T15:07Z",
- "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/79e6524/site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.ux.md",
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/20f2cbf/site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.ux.gen2.md",
  "lane": "the CRM web pages (Site__Tool__CRM), Dinis's first point of contact: page shape per day and per person, flows and words, walks of built patches",
  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
  "home_repository": {
@@ -36,11 +36,11 @@
  ],
  "key": {
   "file": "site/keys/cl-8.crm.ux.json",
-  "commit": "Site__Agent__UX 55caf2e",
+  "commit": "Site__Agent__UX 0907686",
   "fingerprint": "sha256:c847962a56541dae",
   "signing_fingerprint": "sha256:6fd2bae773ae513a"
  },
- "title": "<health> <activity> 🪄 cl-8.crm.ux@dinis (gen 1): <state>",
+ "title": "<health> <activity> 🪄 cl-8.crm.ux@dinis (gen 2): <state>",
  "wake": "on demand only; no scheduled task",
  "budget": {
   "owner": "Dinis Cruz",

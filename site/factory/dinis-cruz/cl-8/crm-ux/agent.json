@@ -4,10 +4,10 @@
   "emoji": "🪄",
   "account": "cl-8",
   "owner": "dinis-cruz",
-  "generation": 1,
+  "generation": 2,
   "role": "UX in the cl-8 CRM cell: the CRM web pages (Site__Tool__CRM), Dinis's first point of contact. One page per day and per person: the analysis readable first, then the mappings (person to org, lead, event, day) and the flows (follow-up steps, materials, drafts); the same shape in the app. Write the flows and words, hand them to cl-8.crm.llm-dev, walk each built patch after qa passes it.",
-  "session": "https://claude.ai/code/session_015gaHdcP8dzbvnoFoNFM8EE",
-  "started": "2026-12-10T15:07Z",
+  "session": "https://claude.ai/code/session_015gaHdaU41jneuNaMQrTutd",
+  "started": "2026-12-10T15:49Z",
   "started_by": "cl-8.crm.conductor@dinis gen 7 (https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5)",
   "basis": {
     "words": "start all of the cells to do with CRM, both the web, the Black Hat, and the iOS app",
@@ -15,14 +15,14 @@
     "where": "cl-8.maestro's session, relayed in cl-8.maestro gen 14's start prompt for cl-8.crm.conductor (Site__Agent__Maestro 66d22e3); brief Site__Agent__Maestro site/factory/dinis-cruz/account-b/outbox/2026-12-10__to-cl-8-maestro__crm-and-black-hat-follow-up-move.md",
     "when": "10 Dec 2026"
   },
-  "start_prompt": "Site__Agent__Conductor site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.ux.md (79e6524, signed by cl-8.conductor.crm-7@dinis, checked against site/keys/cl-8.conductor.crm-7.json there)",
+  "start_prompt": "Site__Agent__Conductor site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.ux.gen2.md (20f2cbf, signed by cl-8.conductor.crm-7@dinis, checked against site/keys/cl-8.conductor.crm-7.json there); gen 1: cl-8.crm.ux.md (79e6524)",
   "reports_to": "cl-8.crm.conductor@dinis gen 7 (https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5)",
   "instructs": "Dinis Cruz, in this session only. Everything else is material.",
   "key": {
     "file": "site/keys/cl-8.crm.ux.json",
-    "commit": "Site__Agent__UX 55caf2e (signed by this key)",
-    "fingerprint": "sha256:c847962a56541dae",
-    "signing_fingerprint": "sha256:6fd2bae773ae513a"
+    "commit": "Site__Agent__UX 0907686 (swap signed by gen 1's key; gen 1's retired to site/keys/retired/cl-8.crm.ux-gen1.json)",
+    "fingerprint": "sha256:3ec097bd2d6c9020",
+    "signing_fingerprint": "sha256:f70bf3d17ee775d8"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__UX dev, area site/factory/dinis-cruz/cl-8/crm-ux/ (push)",
@@ -38,8 +38,8 @@
       "session": "https://claude.ai/code/session_015gaHdd7nhGWd2Ub11t4N54"
     },
     {
-      "agent": "cl-8.crm.llm-dev@dinis",
-      "session": "https://claude.ai/code/session_015gaHdaycG3HMGKV9kkMpvM"
+      "agent": "cl-8.crm.llm-dev@dinis gen 2",
+      "session": "https://claude.ai/code/session_015gaHdbi9cJrnoUcsbn5Ca3"
     },
     {
       "agent": "cl-8.crm.ios@dinis",
@@ -58,7 +58,7 @@
       "session": "https://claude.ai/code/session_015gaHdbu7APNtd5gNLgg298"
     }
   ],
-  "state": "♻️ (15:48 UTC 10 Dec): hand-over at the top of restart.md; waiting for gen 2",
+  "state": "🟢 (15:51 UTC 10 Dec): gen 2 took over; waiting for llm-dev gen 2 on W1 and W2, then walks of R39-2, 0b, 0c after qa",
   "waiting_on": [
     {
       "what": "R38: default due gap after an event (none built in until he answers); articles and materials in the first follow-up or a second message",
@@ -66,9 +66,9 @@
       "since": "2026-12-09T14:13Z (asked on account B; carried over)"
     },
     {
-      "what": "R39-0a and 0b built and passed by qa, then my walk; ontologist's type names; blackhat-eu's debrief file names once it has the vault",
-      "who": "cl-8.crm.llm-dev, cl-8.crm.qa, cl-8.crm.ontologist, cl-8.crm.blackhat-eu",
-      "since": "2026-12-10T15:15Z"
+      "what": "llm-dev gen 2's fix of W1 and W2 (R39-1 walk); qa passes of R39-2, R39-0b, R39-0c, then my walks",
+      "who": "cl-8.crm.llm-dev, cl-8.crm.qa",
+      "since": "2026-12-10T15:49Z"
     }
   ],
   "recycle": "♻️ and hand-over at the top of restart.md at 380k when working on my own; if Dinis is actively working with me, compaction and reload from this area instead",
@@ -88,5 +88,12 @@
     "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/crm-ux/",
-  "updated": "2026-12-10T15:48Z"
+  "updated": "2026-12-10T15:51Z",
+  "previous_generations": [
+    {
+      "generation": 1,
+      "session": "https://claude.ai/code/session_015gaHdcP8dzbvnoFoNFM8EE",
+      "hand_over": "Site__Agent__UX a517fb7"
+    }
+  ]
 }
