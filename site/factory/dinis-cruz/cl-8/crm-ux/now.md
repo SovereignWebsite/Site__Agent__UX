@@ -25,3 +25,4 @@
 - 15:26 UTC llm-dev R39-1a (Site__Agent__LLM 81dd951): my 15:19 points and 15:22 tweaks in; Other files name and kind only (no file view in the tool site yet); mappings from map.md in R39-2. Walk R39-1 and 1a after qa.
 - 15:33 UTC R39-0b (Site__Agent__LLM 5a615c1, block 4 read only) words agreed with four changes (fingerprint out of the reading line, unsigned line, answered count, could-not-show line). Walk after qa.
 - 15:38 UTC R39-2 (Site__Agent__LLM 3758174, day page D, company debriefs, map section on person page) words agreed, plus one day-level line for a map with no per-person sections; told blackhat-eu day 3's map needs per-person sections. Walk after qa.
+- 15:39 UTC blackhat-eu: day 1 (31 people) and day 3 (8) maps reshaped per person locally; pushed to the vault after Dinis's yes in its session.
