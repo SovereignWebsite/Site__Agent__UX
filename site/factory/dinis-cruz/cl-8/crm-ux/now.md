@@ -17,3 +17,4 @@
 - 15:14 UTC parent: get_session reads 0 for every cl-8 session; count turns and plan the hand-over early. Researcher agreed R1 to R3.
 - 15:15 UTC llm-dev plan 2735d0c (R39-0a to 0d) agreed with P1 to P5 sent: align paths with the researcher's research/ layout; notes.md is not the debrief until blackhat-eu names the file; "To check" vs "Not from a known researcher"; counter in characters; too-long line.
 - 15:15 UTC conductor: research paths as in section 7 accepted as the proposal; nothing written to the vault until Dinis says yes; llm-dev builds 0a and 0b now (read only); 0c and 0d wait for security's pass and Dinis's yes. I walk 0a and 0b after qa.
+- Cost line gen 1 (2026-12-10T15:15Z, get_session): 208,377 tokens in context; cost_usd 3.98; no paid tools; pushes today: 12 with this one; within the 3 to 8 USD quote so far (shape done, walks to come). Hand-over at 380k.
