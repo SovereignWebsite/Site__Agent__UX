@@ -21,3 +21,4 @@
 - 15:16 UTC ontologist names agreed (memo, debrief, addition, finding, research ask; ontology 0.2.0). Sent O1 (addition is its own file, not a notes.md entry, per security A2) and O2 (what marks a debrief entry in notes.md); P2 to llm-dev updated: debrief read from notes.md, whole file until entries are marked. Licence-ready 1ab7123.
 - 15:18 UTC ontologist 0.3.0 settled O1 and O2: debrief = whole notes.md; memo = record.source span; addition own file (bh.addition/1). Shape updated; llm-dev told. Parent (15:17): hand-over by ~330k, lean turns.
 - 15:19 UTC blackhat-eu M1 answer (paths and map.md form) folded into section 7: mappings from map.md, open questions block, other files block, lead next step for status.
+- 15:22 UTC llm-dev built R39-1 (Site__Agent__LLM 5e45b28: debrief page blocks 1 to 3 and 6, list); its four added lines agreed with tweaks (a) to (d); walk after qa.
