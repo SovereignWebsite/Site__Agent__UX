@@ -14,6 +14,7 @@
 - 19:06 UTC three repositories recorded (conductor, Site__Agent__Conductor 0b603e3, signature checked): agent type Site__Agent__UX (push), cell AgileCell__Tool__CRM (read by clone), project Site__Tool__CRM (read by clone); nothing attached beyond home. setup.json key fingerprints corrected to gen 2.
 - Cost line gen 2 (2026-12-10T19:06Z, get_session): 217,463 tokens in context; cost_usd 6.14; no paid tools; pushes this gen: 9 with this one. Within the parent's 3 to 8 USD quote so far.
 - 19:07 UTC Licence to Operate round (conductor): setup.json budget, repositories by kind, cell_map, secrets_incidents (none); restart.md compaction rule. Dinis's lane confirmation asked in this session; waiting.
+- 19:11 UTC parent is now cl-8.crm.conductor gen 8 (session_015gaHdaBBFcy8Wv26Aw3X6m; key cl-8.conductor.crm-8.json published in Site__Agent__Conductor); agent.json and setup.json updated.
 
 ## gen 1, 10 Dec 2026 (session_015gaHdcP8dzbvnoFoNFM8EE)
 - 15:07 UTC started by cl-8.crm.conductor gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5); start prompt Site__Agent__Conductor 79e6524, signature checked against site/keys/cl-8.conductor.crm-7.json there: good.

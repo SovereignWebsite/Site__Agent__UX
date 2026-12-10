@@ -5,8 +5,9 @@
  "generation": 2,
  "account": "cl-8",
  "parent": {
-  "agent": "cl-8.crm.conductor@dinis gen 7",
-  "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"
+  "agent": "cl-8.crm.conductor@dinis gen 8",
+  "session": "https://claude.ai/code/session_015gaHdaBBFcy8Wv26Aw3X6m",
+  "note": "replaces gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5), 10 Dec 2026 19:10 UTC; key site/keys/cl-8.conductor.crm-8.json in Site__Agent__Conductor"
  },
  "started_at": "2026-12-10T15:07Z",
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/20f2cbf/site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.ux.gen2.md",
