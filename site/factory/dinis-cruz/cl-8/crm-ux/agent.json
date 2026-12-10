@@ -58,7 +58,7 @@
       "session": "https://claude.ai/code/session_015gaHdbu7APNtd5gNLgg298"
     }
   ],
-  "state": "🟢 ⏳ (15:15 UTC 10 Dec): mini debrief page shaped; llm-dev building R39-0a and 0b (read only); I walk after qa",
+  "state": "♻️ (15:48 UTC 10 Dec): hand-over at the top of restart.md; waiting for gen 2",
   "waiting_on": [
     {
       "what": "R38: default due gap after an event (none built in until he answers); articles and materials in the first follow-up or a second message",
@@ -88,5 +88,5 @@
     "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/crm-ux/",
-  "updated": "2026-12-10T15:15Z"
+  "updated": "2026-12-10T15:48Z"
 }

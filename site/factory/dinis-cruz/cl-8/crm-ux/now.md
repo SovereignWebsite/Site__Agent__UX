@@ -28,3 +28,4 @@
 - 15:39 UTC blackhat-eu: day 1 (31 people) and day 3 (8) maps reshaped per person locally; pushed to the vault after Dinis's yes in its session.
 - 15:43 UTC R39-3 (Site__Agent__LLM 0eaccc8): my 0b words and the day map line in; security's 'Says it was signed by <fp>; not checked.' until 0c verifies (agreed); qa's 'The debrief is empty.' Walk R39-1 to 3 after qa.
 - 15:47 UTC walked R39-1 (+1a, 3): 2026-12-10__r39-1-walk.md, W1 to W3, all low; sent to llm-dev, copy conductor.
+- 15:48 UTC ♻️ hand-over at the top of restart.md (parent's ask at 283,665 tokens, 8.63 USD; above the 3 to 8 USD quote: the debrief page was added). llm-dev inactive; walk findings sent to the conductor.
