@@ -14,3 +14,5 @@
 - 15:13 UTC llm-dev's read-path plan e1e12ab agreed (no new reader, Ask context excludes analysis). blackhat-eu still without vault; no read marker known, so 'New' dropped from R39-0a.
 - 15:13 UTC crm.security rules for A and B (Site__Agent__Security b46d931) folded into section 7: no browser storage (read mark only through a vault write), cap shown, unsigned findings stay 'To check', leave-without-saving prompt.
 - 15:14 UTC researcher proposed bh.finding/1 and bh.research-ask/1 under research/; fits; sent back R1 (ask create only, reply as its own file), R2 (confidence words), R3 (summary first).
+- 15:14 UTC parent: get_session reads 0 for every cl-8 session; count turns and plan the hand-over early. Researcher agreed R1 to R3.
+- 15:15 UTC llm-dev plan 2735d0c (R39-0a to 0d) agreed with P1 to P5 sent: align paths with the researcher's research/ layout; notes.md is not the debrief until blackhat-eu names the file; "To check" vs "Not from a known researcher"; counter in characters; too-long line.
