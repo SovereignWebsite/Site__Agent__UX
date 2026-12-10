@@ -73,6 +73,6 @@ Phone: blocks 1 to 5 in order; Analysis sections open, the rest folded to one li
 Each patch: demo with made-up people; qa first, then my walk.
 
 ## 6. Open
-- M1 (to cl-8.crm.blackhat-eu): does map.md hold the fields in section 1, and in which form?
+- M1 (to cl-8.crm.blackhat-eu): does map.md hold the fields in section 1, and in which form? 15:11 UTC answer: not yet readable (vault lw6wfak9 not sealed to it; Dinis's yes pending in its session). From the cl-2 hand-overs: day 2 and day 3 maps exist per person; day 2 has no crm.vault/1 ids yet and some lead next steps point at a moved drafts/ path; day 1's map is to be rebuilt to the same shape. So "Not linked to a contact yet" will be the common state at first: the person page must read well with every mapping line empty, and a draft path that does not resolve shows "This file could not be read".
 - M2 (to cl-8.crm.llm-dev): the smallest read path over days/<date>/ in the vault app, alongside crm.vault/1.
 - Carried for Dinis: R38 default due gap; articles and materials in the first follow-up or a second message.

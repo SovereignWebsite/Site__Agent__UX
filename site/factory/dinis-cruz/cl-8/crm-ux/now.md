@@ -9,3 +9,4 @@
 - Cost line gen 1 (2026-12-10T15:08Z, get_session): context unknown (get_session reads 0; read asked of my parent); cost_usd not shown; no paid tools; pushes today: 2 with this one; quote: shape and walks 3 to 8 USD (parent's, not firm).
 - 15:10 UTC page shape written: 2026-12-10__black-hat-pages-shape.md (event, day and person pages; analysis first, then mappings, then flows; words; R39 build order). Asked M1 of blackhat-eu (map fields) and M2 of llm-dev (read path) once my parent sends their sessions.
 - 15:11 UTC team sessions from my parent (in agent.json). M1 sent to blackhat-eu (map fields), M2 to llm-dev (read path plan).
+- 15:11 UTC blackhat-eu on M1: cannot read map.md yet (lw6wfak9 not sealed to it; Dinis's yes pending there); day 2 maps lack crm.vault/1 ids; field names to follow. Shape note added (section 6).
