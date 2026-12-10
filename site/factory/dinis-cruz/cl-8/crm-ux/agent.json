@@ -58,7 +58,7 @@
       "session": "https://claude.ai/code/session_015gaHdbu7APNtd5gNLgg298"
     }
   ],
-  "state": "🟢 ⏳ (15:11 UTC 10 Dec): page shape out; M1 asked of blackhat-eu, M2 of llm-dev",
+  "state": "🟢 ⏳ (15:15 UTC 10 Dec): mini debrief page shaped; llm-dev building R39-0a and 0b (read only); I walk after qa",
   "waiting_on": [
     {
       "what": "R38: default due gap after an event (none built in until he answers); articles and materials in the first follow-up or a second message",
@@ -66,9 +66,9 @@
       "since": "2026-12-09T14:13Z (asked on account B; carried over)"
     },
     {
-      "what": "M1 map fields (blackhat-eu); M2 read path plan (llm-dev)",
-      "who": "cl-8.crm.blackhat-eu, cl-8.crm.llm-dev",
-      "since": "2026-12-10T15:11Z"
+      "what": "R39-0a and 0b built and passed by qa, then my walk; ontologist's type names; blackhat-eu's debrief file names once it has the vault",
+      "who": "cl-8.crm.llm-dev, cl-8.crm.qa, cl-8.crm.ontologist, cl-8.crm.blackhat-eu",
+      "since": "2026-12-10T15:15Z"
     }
   ],
   "recycle": "♻️ and hand-over at the top of restart.md at 380k when working on my own; if Dinis is actively working with me, compaction and reload from this area instead",
@@ -88,5 +88,5 @@
     "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/crm-ux/",
-  "updated": "2026-12-10T15:11Z"
+  "updated": "2026-12-10T15:15Z"
 }

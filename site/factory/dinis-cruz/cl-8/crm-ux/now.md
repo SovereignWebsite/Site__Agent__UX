@@ -16,3 +16,4 @@
 - 15:14 UTC researcher proposed bh.finding/1 and bh.research-ask/1 under research/; fits; sent back R1 (ask create only, reply as its own file), R2 (confidence words), R3 (summary first).
 - 15:14 UTC parent: get_session reads 0 for every cl-8 session; count turns and plan the hand-over early. Researcher agreed R1 to R3.
 - 15:15 UTC llm-dev plan 2735d0c (R39-0a to 0d) agreed with P1 to P5 sent: align paths with the researcher's research/ layout; notes.md is not the debrief until blackhat-eu names the file; "To check" vs "Not from a known researcher"; counter in characters; too-long line.
+- 15:15 UTC conductor: research paths as in section 7 accepted as the proposal; nothing written to the vault until Dinis says yes; llm-dev builds 0a and 0b now (read only); 0c and 0d wait for security's pass and Dinis's yes. I walk 0a and 0b after qa.
