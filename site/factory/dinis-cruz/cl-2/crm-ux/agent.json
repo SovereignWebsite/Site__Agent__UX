@@ -54,7 +54,7 @@
       "session": "https://claude.ai/code/session_01Kw9UwEwafgAzUKewwkfFuv"
     }
   ],
-  "state": "🟡 🙋 (16:12 UTC): set up (key swap 1312b89, area 270259a); waiting on Dinis in this session for lane R1 and two R38 questions; licence round open; R38 walks after qa",
+  "state": "⏸️ (14:50 UTC 10 Dec): account B wrap-up done; follow-up work moves to cl-8; holding (hand-over at the top of restart.md)",
   "waiting_on": [
     {
       "what": "lane R1 (ABP): Dinis confirms my lane in this session",
@@ -75,7 +75,7 @@
     "paid_tools": "none",
     "quote": "about 5 to 20 USD per working session (parent's quote); see now.md's cost line"
   },
-  "updated": "2026-12-09T16:32Z",
+  "updated": "2026-12-10T14:50Z",
   "credentials_used": {
     "used": [
       "GitHub (session git proxy)",

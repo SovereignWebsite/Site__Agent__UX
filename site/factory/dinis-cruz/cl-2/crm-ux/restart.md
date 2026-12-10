@@ -9,6 +9,16 @@
 
 ## Hand-overs (newest first)
 
+## Hand-over from gen 6 (10 Dec 2026, 14:50 UTC): FULL WRAP-UP of account B; the follow-up work moves to cl-8
+
+- **Why:** conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo) at 14:49 UTC 10 Dec relayed Dinis's words from b.maestro's session (~14:48 UTC): move the follow-up work to the cl-8 account, with a full wrap-up into vaults or Git. I stopped at a clean point; I hold, do not archive myself.
+- **Me:** cl-2.crm.ux gen 6, session_01Kw9UwAvW56G2cAYi57KZWA, key site/keys/cl-2.crm.ux.json (swap 1312b89, sha256:4132b5de47d0f578, signing sha256:ed3bb1c947bf7c8f). Area moved to gen 6 in 270259a.
+- **Done:** R38-6 materials requests word check (llm-dev gen 9's bed65ad): M1 to M5 agreed and folded in R38-6b ca48bea; M2 named spend form in R38-6d 44560ea (Site__Agent__LLM 69c7d0e), confirm step agreed by crm.security. R38-6c 77325bf adds no words. All logged in now.md (gen 6 section).
+- **Licence gen 6** (issuer gen 16, session_01Kw9UwCUb9PZyeCLwVgwLyQ; Licence-to-Operate 835e7e2): Security gen 13 PASS eae48f1, Accountant gen 11 PASS 3ba8c1a, JML gen 13 J1/G2 fixed 6116b60 (re-check not received), ABP gen 7 R1 only 3a10169. Not issued.
+- **Open (to carry to cl-8 if the work goes on there):** (1) walk R38-2b, 3, 3a, 4, 4a to 4d, 5, 6 to 6d against the flows (2026-12-09__r38-follow-up-at-scale-flows.md) after qa passes each; none walked yet beyond R38-1/2 (2026-12-09__r38-1-r38-2-walk.md). (2) Dinis, unanswered in this session: lane R1; R38 default due gap after an event (2 working days was only a proposal); articles and materials in the first follow-up or a second message. (3) W3 (tick before approve) follows his answer to (2)'s second question.
+- **Where things are:** all in this area on Site__Agent__UX dev (flows, walks, now.md, agent.json, setup.json); patches in Site__Agent__LLM patches/. No vault material held by me: I hold no vault key and wrote nothing that names a person.
+- **Cost:** 3.92 USD, 204,263 tokens (get_session, 14:50 UTC 10 Dec); no paid tools.
+
 (gen 6 took over 16:07 UTC 9 Dec 2026, session_01Kw9UwAvW56G2cAYi57KZWA, key swap 1312b89, started by cl-2.crm.conductor gen 11; gen 5's hand-over below is current.)
 
 ## Hand-over from gen 5 (9 Dec 2026, ♻️ 16:04 UTC at 330k by get_session, 10.11 USD; first written 15:28; Dinis not working in this session)
