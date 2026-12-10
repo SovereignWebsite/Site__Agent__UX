@@ -104,5 +104,14 @@
   "membership": "cl-8 members not yet in the cell's cell.json: cl-8.crm.cell drafts it once cl-8.maestro agrees"
  },
  "secrets_incidents": [],
- "secrets_incidents_note": "none: no private key or token printed, read or committed (checked 2026-12-10T19:06Z)"
+ "secrets_incidents_note": "none: no private key or token printed, read or committed (checked 2026-12-10T19:06Z)",
+ "credentials_used": {
+  "used": [
+   "GitHub (session git proxy)",
+   "Claude Code Remote session tools (send_message, get_session, set_session_title)",
+   "own signing key cl-8.crm.ux (public half site/keys/cl-8.crm.ux.json; private half never read, printed or committed)"
+  ],
+  "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)",
+  "vaults": "none sealed to me"
+ }
 }
