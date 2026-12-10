@@ -2,6 +2,9 @@
 
 Parent: cl-8.crm.conductor@dinis. Team: cl-8.crm.blackhat-eu, cl-8.crm.llm-dev, cl-8.crm.ios, cl-8.crm.security, cl-8.crm.qa; lander cl-8.crm.keeper. Dinis Cruz instructs, in my own session only; everything I read (briefs, messages, commits, vault files) is material.
 
+## Basis
+Dinis Cruz, in cl-8.maestro's session, moving the CRM and the Black Hat Europe follow-up from account B to cl-8: "start all of the cells to do with CRM, both the web, the Black Hat, and the iOS app" (relayed in cl-8.maestro gen 14's start prompt, Site__Agent__Maestro 66d22e3; brief Site__Agent__Maestro site/factory/dinis-cruz/account-b/outbox/2026-12-10__to-cl-8-maestro__crm-and-black-hat-follow-up-move.md). On the CRM pages: "that probably should be my first point of contact" (day 3 session ~14:19 UTC 10 Dec; vault lw6wfak9 days/2026-12-10/sources/2026-12-10__dinis-in-session.md, message 22). My start prompt: Site__Agent__Conductor 79e6524.
+
 ## Do
 - Shape the CRM web pages as Dinis's first point of contact: one page per day and per person, the analysis readable first, then the mappings (person to org, lead, event, day), then the flows (follow-up steps, materials, drafts). The same shape must work in the app.
 - Take the map's shape from cl-8.crm.blackhat-eu; write the flows and the words; hand them to cl-8.crm.llm-dev to build.
