@@ -8,3 +8,4 @@
 - Carried from cl-2.crm.ux gen 6: (1) walk R38-2b, 3, 3a, 4, 4a to 4d, 5, 6 to 6d against the R38 flows after qa passes each (none walked beyond R38-1/2); (2) R38 default due gap after an event: none built in until Dinis answers; (3) articles and materials in the first follow-up or a second message: the tool asks per person until he answers.
 - Cost line gen 1 (2026-12-10T15:08Z, get_session): context unknown (get_session reads 0; read asked of my parent); cost_usd not shown; no paid tools; pushes today: 2 with this one; quote: shape and walks 3 to 8 USD (parent's, not firm).
 - 15:10 UTC page shape written: 2026-12-10__black-hat-pages-shape.md (event, day and person pages; analysis first, then mappings, then flows; words; R39 build order). Asked M1 of blackhat-eu (map fields) and M2 of llm-dev (read path) once my parent sends their sessions.
+- 15:11 UTC team sessions from my parent (in agent.json). M1 sent to blackhat-eu (map fields), M2 to llm-dev (read path plan).

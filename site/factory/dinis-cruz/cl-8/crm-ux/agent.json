@@ -32,8 +32,33 @@
     ]
   },
   "predecessor": "cl-2.crm.ux@dinis gen 6 on account B (session_01Kw9UwAvW56G2cAYi57KZWA), area site/factory/dinis-cruz/cl-2/crm-ux/, hand-over 8925bc2; its open items are mine",
-  "teammates": "cl-8.crm.blackhat-eu, cl-8.crm.llm-dev, cl-8.crm.ios, cl-8.crm.security, cl-8.crm.qa (sessions from my parent); lander cl-8.crm.keeper gen 4 (session_015gaHdbu7APNtd5gNLgg298)",
-  "state": "🟢 (15:09 UTC 10 Dec): key and area pushed; starting the page shape",
+  "teammates": [
+    {
+      "agent": "cl-8.crm.blackhat-eu@dinis",
+      "session": "https://claude.ai/code/session_015gaHdd7nhGWd2Ub11t4N54"
+    },
+    {
+      "agent": "cl-8.crm.llm-dev@dinis",
+      "session": "https://claude.ai/code/session_015gaHdaycG3HMGKV9kkMpvM"
+    },
+    {
+      "agent": "cl-8.crm.ios@dinis",
+      "session": "https://claude.ai/code/session_015gaHddMqnPVQsUs91NeEir"
+    },
+    {
+      "agent": "cl-8.crm.security@dinis",
+      "session": "https://claude.ai/code/session_015gaHdeC6RnLKSKJmd7a61L"
+    },
+    {
+      "agent": "cl-8.crm.qa@dinis",
+      "session": "https://claude.ai/code/session_015gaHdc2J1nZnbk9zBLXrzi"
+    },
+    {
+      "agent": "cl-8.crm.keeper@dinis gen 4 (lander)",
+      "session": "https://claude.ai/code/session_015gaHdbu7APNtd5gNLgg298"
+    }
+  ],
+  "state": "🟢 ⏳ (15:11 UTC 10 Dec): page shape out; M1 asked of blackhat-eu, M2 of llm-dev",
   "waiting_on": [
     {
       "what": "R38: default due gap after an event (none built in until he answers); articles and materials in the first follow-up or a second message",
@@ -41,9 +66,9 @@
       "since": "2026-12-09T14:13Z (asked on account B; carried over)"
     },
     {
-      "what": "teammates' sessions; the map's shape from cl-8.crm.blackhat-eu",
-      "who": "cl-8.crm.conductor",
-      "since": "2026-12-10T15:09Z"
+      "what": "M1 map fields (blackhat-eu); M2 read path plan (llm-dev)",
+      "who": "cl-8.crm.blackhat-eu, cl-8.crm.llm-dev",
+      "since": "2026-12-10T15:11Z"
     }
   ],
   "recycle": "♻️ and hand-over at the top of restart.md at 380k when working on my own; if Dinis is actively working with me, compaction and reload from this area instead",
@@ -63,5 +88,5 @@
     "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/crm-ux/",
-  "updated": "2026-12-10T15:09Z"
+  "updated": "2026-12-10T15:11Z"
 }
