@@ -28,8 +28,24 @@
     "home": "SovereignWebsite/Site__Agent__UX dev, area site/factory/dinis-cruz/cl-8/crm-ux/ (push)",
     "work": [
       "SovereignWebsite/Site__Tool__CRM dev (read; changes go as patches through cl-8.crm.llm-dev and land with cl-8.crm.keeper)",
-      "SovereignWebsite/Site__Agent__LLM dev (read: the patches I walk)"
-    ]
+      "SovereignWebsite/Site__Agent__LLM dev (read: the patches I walk)",
+      "SovereignWebsite/AgileCell__Tool__CRM dev (cell; read)"
+    ],
+    "three": {
+      "rule": "Dinis: every agent works in the agent repo, the cell repo and the project/delivery repo (10 Dec 2026 15:29:52Z); mine per Site__Agent__Conductor 0b603e3, site/factory/dinis-cruz/cl-8/crm/three-repositories.md (signed by cl-8.conductor.crm-7, checked)",
+      "agent_type": {
+        "repo": "SovereignWebsite/Site__Agent__UX",
+        "access": "push (home; my area and key only)"
+      },
+      "cell": {
+        "repo": "SovereignWebsite/AgileCell__Tool__CRM",
+        "access": "read by clone; not attached (no reads beyond a clone, no writes)"
+      },
+      "project": {
+        "repo": "SovereignWebsite/Site__Tool__CRM",
+        "access": "read by clone; not attached (changes as patches through cl-8.crm.llm-dev, landed by cl-8.crm.keeper)"
+      }
+    }
   },
   "predecessor": "cl-2.crm.ux@dinis gen 6 on account B (session_01Kw9UwAvW56G2cAYi57KZWA), area site/factory/dinis-cruz/cl-2/crm-ux/, hand-over 8925bc2; its open items are mine",
   "teammates": [
@@ -88,7 +104,7 @@
     "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/crm-ux/",
-  "updated": "2026-12-10T16:19Z",
+  "updated": "2026-12-10T19:06Z",
   "previous_generations": [
     {
       "generation": 1,

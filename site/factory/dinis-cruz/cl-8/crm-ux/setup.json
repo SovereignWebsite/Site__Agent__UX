@@ -20,6 +20,12 @@
  },
  "working_repositories": [
   {
+   "repo": "SovereignWebsite/AgileCell__Tool__CRM",
+   "role": "the cell",
+   "access": "read by clone",
+   "push_needed": false
+  },
+  {
    "repo": "SovereignWebsite/Site__Tool__CRM",
    "branch": "dev",
    "role": "the CRM product",
@@ -37,8 +43,8 @@
  "key": {
   "file": "site/keys/cl-8.crm.ux.json",
   "commit": "Site__Agent__UX 0907686",
-  "fingerprint": "sha256:c847962a56541dae",
-  "signing_fingerprint": "sha256:6fd2bae773ae513a"
+  "fingerprint": "sha256:3ec097bd2d6c9020",
+  "signing_fingerprint": "sha256:f70bf3d17ee775d8"
  },
  "title": "<health> <activity> 🪄 cl-8.crm.ux@dinis (gen 2): <state>",
  "wake": "on demand only; no scheduled task",
@@ -64,5 +70,20 @@
   "event": "SessionStart, matcher 'compact'",
   "runs": "tools/after-compact.sh"
  },
- "updated_at": "2026-12-10T15:09Z"
+ "updated_at": "2026-12-10T15:09Z",
+ "three_repositories": {
+  "rule": "Dinis: every agent works in the agent repo, the cell repo and the project/delivery repo (10 Dec 2026 15:29:52Z); mine per Site__Agent__Conductor 0b603e3, site/factory/dinis-cruz/cl-8/crm/three-repositories.md (signed by cl-8.conductor.crm-7, checked)",
+  "agent_type": {
+   "repo": "SovereignWebsite/Site__Agent__UX",
+   "access": "push (home; my area and key only)"
+  },
+  "cell": {
+   "repo": "SovereignWebsite/AgileCell__Tool__CRM",
+   "access": "read by clone; not attached (no reads beyond a clone, no writes)"
+  },
+  "project": {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "access": "read by clone; not attached (changes as patches through cl-8.crm.llm-dev, landed by cl-8.crm.keeper)"
+  }
+ }
 }
