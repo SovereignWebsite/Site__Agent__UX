@@ -1,0 +1,68 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-8.crm.ux@dinis",
+ "session": "https://claude.ai/code/session_015gaHdcP8dzbvnoFoNFM8EE",
+ "generation": 1,
+ "account": "cl-8",
+ "parent": {
+  "agent": "cl-8.crm.conductor@dinis gen 7",
+  "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"
+ },
+ "started_at": "2026-12-10T15:07Z",
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/79e6524/site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.ux.md",
+ "lane": "the CRM web pages (Site__Tool__CRM), Dinis's first point of contact: page shape per day and per person, flows and words, walks of built patches",
+ "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__UX",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-8/crm-ux/",
+  "access": "push"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "branch": "dev",
+   "role": "the CRM product",
+   "access": "read; changes as patches through cl-8.crm.llm-dev, landed by cl-8.crm.keeper",
+   "push_needed": false
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__LLM",
+   "branch": "dev",
+   "role": "the patches I walk",
+   "access": "read",
+   "push_needed": false
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-8.crm.ux.json",
+  "commit": "Site__Agent__UX 55caf2e",
+  "fingerprint": "sha256:c847962a56541dae",
+  "signing_fingerprint": "sha256:6fd2bae773ae513a"
+ },
+ "title": "<health> <activity> 🪄 cl-8.crm.ux@dinis (gen 1): <state>",
+ "wake": "on demand only; no scheduled task",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "not named in pushed files: read it from get_session",
+  "paid_tools": "none",
+  "quote": "shape and walks 3 to 8 USD, from account B's figures for the same role; not a firm quote",
+  "cost_line": "now.md, one line per wake or milestone, from get_session with the time read"
+ },
+ "recycle": {
+  "mark": 380000,
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-8.crm.conductor",
+  "exception": "no recycle while Dinis is actively working with me"
+ },
+ "vault": "none held",
+ "children": [],
+ "role_file": "role.md next to this file",
+ "compact_hook": {
+  "present": true,
+  "file": ".claude/settings.json at the repository root",
+  "event": "SessionStart, matcher 'compact'",
+  "runs": "tools/after-compact.sh"
+ },
+ "updated_at": "2026-12-10T15:09Z"
+}

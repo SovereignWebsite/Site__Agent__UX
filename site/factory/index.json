@@ -10,6 +10,12 @@
           "account": "cl-2",
           "project": "CRM team: UX",
           "path": "/factory/dinis-cruz/cl-2/crm-ux/agent.json"
+        },
+        {
+          "agent": "cl-8.crm.ux@dinis",
+          "account": "cl-8",
+          "project": "CRM cell: UX (the CRM web pages)",
+          "path": "/factory/dinis-cruz/cl-8/crm-ux/agent.json"
         }
       ]
     }

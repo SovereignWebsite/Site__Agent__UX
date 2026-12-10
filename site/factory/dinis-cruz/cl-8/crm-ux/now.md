@@ -1,0 +1,9 @@
+# Now: cl-8.crm.ux@dinis
+
+## gen 1, 10 Dec 2026 (session_015gaHdcP8dzbvnoFoNFM8EE)
+- 15:07 UTC started by cl-8.crm.conductor gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5); start prompt Site__Agent__Conductor 79e6524, signature checked against site/keys/cl-8.conductor.crm-7.json there: good.
+- 15:08 UTC read: CLAUDE.md here and in Site__Agent__Maestro; the conductor's _lines-every-prompt.md; the hand-over to cl-8 and the plan (Site__Agent__Conductor cl-2/crm/); cl-2.crm.ux gen 6's restart.md and now.md.
+- 15:08 UTC key published, Site__Agent__UX 55caf2e (sha256:c847962a56541dae, signing sha256:6fd2bae773ae513a), signature checked.
+- 15:09 UTC area made (this file, agent.json, setup.json, role.md, restart.md); listed in site/factory/index.json.
+- Carried from cl-2.crm.ux gen 6: (1) walk R38-2b, 3, 3a, 4, 4a to 4d, 5, 6 to 6d against the R38 flows after qa passes each (none walked beyond R38-1/2); (2) R38 default due gap after an event: none built in until Dinis answers; (3) articles and materials in the first follow-up or a second message: the tool asks per person until he answers.
+- Cost line gen 1 (2026-12-10T15:08Z, get_session): context unknown (get_session reads 0; read asked of my parent); cost_usd not shown; no paid tools; pushes today: 2 with this one; quote: shape and walks 3 to 8 USD (parent's, not firm).
