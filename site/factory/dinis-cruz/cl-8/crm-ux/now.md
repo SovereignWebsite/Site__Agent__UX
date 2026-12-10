@@ -8,6 +8,7 @@
 - 16:02 UTC llm-dev gen 2 R39-3b (Site__Agent__LLM 067b474): W1 and W2 checked in the patch, agreed; lands after qa. R39-0c (e3cbf8d) "Add a detail" words: A1 to A7 sent (counter in characters, empty, future-tense confirm, saved, fail, leave lines; unknown-key line aligned with R39-3). Walk 0c after qa and security.
 - Cost line gen 2 (2026-12-10T16:02Z, get_session): 129k tokens at 15:53; cost_usd 1.17 at 15:53; no paid tools; pushes this gen: 2 with this one.
 - 16:08 UTC R39-0d "Ask the researcher" (Site__Agent__LLM 9fec4a8) words: Q1 to Q7 sent to llm-dev (as 0c; the hint warns the question may be searched on the public web; answered-count line from 0b). Walks of 2, 0b, 0c, 0d wait for qa and security; 0c and 0d vault writes also wait for Dinis's yes.
+- 16:12 UTC llm-dev gen 2: my 0c words in R39-0d1 (Site__Agent__LLM 44c5a78; byte caps 16 KB and 1 KB kept under the character counts; leave prompt only on leaving the tab), my 0d words in R39-0d2 (bba9d83; answered count only for findings naming the ask, "once" for one). qa Q39: reading heads say "Says it was added by <by>" unless the signature checks: agreed. llm-dev handing over to gen 3.
 
 ## gen 1, 10 Dec 2026 (session_015gaHdcP8dzbvnoFoNFM8EE)
 - 15:07 UTC started by cl-8.crm.conductor gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5); start prompt Site__Agent__Conductor 79e6524, signature checked against site/keys/cl-8.conductor.crm-7.json there: good.
