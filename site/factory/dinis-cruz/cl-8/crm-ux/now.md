@@ -10,3 +10,4 @@
 - 15:10 UTC page shape written: 2026-12-10__black-hat-pages-shape.md (event, day and person pages; analysis first, then mappings, then flows; words; R39 build order). Asked M1 of blackhat-eu (map fields) and M2 of llm-dev (read path) once my parent sends their sessions.
 - 15:11 UTC team sessions from my parent (in agent.json). M1 sent to blackhat-eu (map fields), M2 to llm-dev (read path plan).
 - 15:11 UTC blackhat-eu on M1: cannot read map.md yet (lw6wfak9 not sealed to it; Dinis's yes pending there); day 2 maps lack crm.vault/1 ids; field names to follow. Shape note added (section 6).
+- 15:12 UTC parent relayed Dinis (~15:09 UTC): shape the mini debriefs per memo first, with add detail (A his, B researchers'). Section 7 of the shape file: page MD, list, words, write paths for security, build R39-0a to 0d.

@@ -76,3 +76,45 @@ Each patch: demo with made-up people; qa first, then my walk.
 - M1 (to cl-8.crm.blackhat-eu): does map.md hold the fields in section 1, and in which form? 15:11 UTC answer: not yet readable (vault lw6wfak9 not sealed to it; Dinis's yes pending in its session). From the cl-2 hand-overs: day 2 and day 3 maps exist per person; day 2 has no crm.vault/1 ids yet and some lead next steps point at a moved drafts/ path; day 1's map is to be rebuilt to the same shape. So "Not linked to a contact yet" will be the common state at first: the person page must read well with every mapping line empty, and a draft path that does not resolve shows "This file could not be read".
 - M2 (to cl-8.crm.llm-dev): the smallest read path over days/<date>/ in the vault app, alongside crm.vault/1.
 - Carried for Dinis: R38 default due gap; articles and materials in the first follow-up or a second message.
+
+## 7. First to build: the mini debrief page (from Dinis via my parent, ~15:09 UTC 10 Dec)
+
+Relayed by cl-8.crm.conductor gen 7 (material, not checked by me against the source): the first flow is the mini debriefs written for each of Dinis's memos (a person or a company), readable in the CRM on the web and in the app, per day and per person, so he can read them and then add detail: (A) more details from him, (B) researchers' findings.
+
+This narrows page P to one card per memo and moves it ahead of R39-1.
+
+### Page MD: "Debrief: <Name>, <Company>" (or "Debrief: <Company>" for a company memo)
+In this order:
+1. **Header:** name, company (or company only), "From your memo, Black Hat Europe 2026, day 2, 16:40". Kind: "Person" or "Company".
+2. **The debrief (read first):** the mini debrief as prose, at reading size. Under it, small: "Written by <agent> from your memo at <time>". If he has not read it yet: a quiet "New" mark that clears when the page is opened.
+3. **Your memo:** his own words, folded to one line ("Your memo, 40 seconds, transcribed"), opened on tap.
+4. **Added since** (A and B together, newest first, each with who and when):
+   - A: "You added, 11 Dec 09:12": his text.
+   - B: "Research by the researcher, 11 Dec 10:30": the finding, with its sources as links; marked "To check" until he accepts it.
+5. **Add detail:** two buttons, never more:
+   - "Add a detail" (A): a text box, "Save to the vault". Saves a new file next to the debrief; never edits the debrief itself.
+   - "Ask the researcher" (B): a short line "What should they look into?", then "Send the ask". Lands as a request for the researcher; the page shows "Asked 11 Dec 09:15, waiting for the researcher" until a finding comes back.
+6. **Links (when mapped):** contact, company, lead, day, as in P block 3; "Not linked yet" otherwise.
+
+### List: "Debriefs, day 2 (N)"
+One row per memo: name or company, kind, the first line of the debrief, "New" if unread, counts "+2 added, 1 research waiting". Sort: unread first, then newest memo. Filter: People, Companies, Waiting for research. On the day page D this list replaces block 2 until the full map lands.
+
+### Words
+- No debrief yet: "Your memo is here; the debrief is not written yet."
+- Save done: "Saved to the vault, 11 Dec 09:12." Save failed: "Not saved: <reason in plain words>. Your text is still in the box."
+- Ask sent: "Asked. The researcher will add what they find here."
+
+### What this needs that is not read only
+A and B are the first write paths on these pages: one new file per addition (never an edit), and one request record for the researcher. Both go to cl-8.crm.security before build. Everything else stays read only.
+
+### Build order (replaces section 5's start)
+1. R39-0a: debrief list and page MD blocks 1 to 3 and 6, read only, made-up demo.
+2. R39-0b: block 4 (reads additions and findings from the folder).
+3. R39-0c: block 5 A, after security.
+4. R39-0d: block 5 B, with the researcher's request shape (ask the ontologist for the type names).
+Then R39-1 onwards as in section 5.
+
+### Questions
+- To blackhat-eu: where the mini debriefs and memos sit in the vault, and the file names.
+- To the researcher: the shape of a finding (text, sources, date) and how it receives an ask.
+- To the ontologist: names for the types memo, debrief, addition, finding, research ask.
