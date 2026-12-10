@@ -13,3 +13,4 @@
 - 15:12 UTC parent relayed Dinis (~15:09 UTC): shape the mini debriefs per memo first, with add detail (A his, B researchers'). Section 7 of the shape file: page MD, list, words, write paths for security, build R39-0a to 0d.
 - 15:13 UTC llm-dev's read-path plan e1e12ab agreed (no new reader, Ask context excludes analysis). blackhat-eu still without vault; no read marker known, so 'New' dropped from R39-0a.
 - 15:13 UTC crm.security rules for A and B (Site__Agent__Security b46d931) folded into section 7: no browser storage (read mark only through a vault write), cap shown, unsigned findings stay 'To check', leave-without-saving prompt.
+- 15:14 UTC researcher proposed bh.finding/1 and bh.research-ask/1 under research/; fits; sent back R1 (ask create only, reply as its own file), R2 (confidence words), R3 (summary first).
