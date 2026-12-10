@@ -114,6 +114,10 @@ A and B are the first write paths on these pages: one new file per addition (nev
 4. R39-0d: block 5 B, with the researcher's request shape (ask the ontologist for the type names).
 Then R39-1 onwards as in section 5.
 
+### Notes from replies (15:12 UTC)
+- llm-dev plan Site__Agent__LLM e1e12ab (cl-8/crm/llm-dev/plan.md, addendum): views over days/<date>/ in the vault app, same readVault, no new reader; analysis text stays out of Ask context unless crm.security says otherwise. Agreed. It answered before section 7; the write paths in 0c and 0d still need its plan.
+- blackhat-eu: no read marker is known in the vault (likely none). So in R39-0a the "New" mark is dropped; unread order needs a read record, which is a write: decide with security in 0c, or keep it in this browser only. Until then sort newest memo first.
+
 ### Questions
 - To blackhat-eu: where the mini debriefs and memos sit in the vault, and the file names.
 - To the researcher: the shape of a finding (text, sources, date) and how it receives an ask.
