@@ -10,6 +10,7 @@
 - 16:08 UTC R39-0d "Ask the researcher" (Site__Agent__LLM 9fec4a8) words: Q1 to Q7 sent to llm-dev (as 0c; the hint warns the question may be searched on the public web; answered-count line from 0b). Walks of 2, 0b, 0c, 0d wait for qa and security; 0c and 0d vault writes also wait for Dinis's yes.
 - 16:12 UTC llm-dev gen 2: my 0c words in R39-0d1 (Site__Agent__LLM 44c5a78; byte caps 16 KB and 1 KB kept under the character counts; leave prompt only on leaving the tab), my 0d words in R39-0d2 (bba9d83; answered count only for findings naming the ask, "once" for one). qa Q39: reading heads say "Says it was added by <by>" unless the signature checks: agreed. llm-dev handing over to gen 3.
 - 16:19 UTC llm-dev gen 3 (session_015gaHdboJufSDNvFxhJ8keK) R39-0d3 (Site__Agent__LLM 1baa649: trusted-label heads, ask heads): agreed, one change ("The file says it was added by <by>." when the record name differs from the key label).
+- 16:20 UTC my change is in R39-0d3a (Site__Agent__LLM 044bca4): "The file says it was added by <by>." and "The file says it was asked by <by>."; llm-dev reports its tests pass. Words for 0c and 0d settled; walks after qa and security.
 
 ## gen 1, 10 Dec 2026 (session_015gaHdcP8dzbvnoFoNFM8EE)
 - 15:07 UTC started by cl-8.crm.conductor gen 7 (session_015gaHdb8HeiLXaxEQJSV8Q5); start prompt Site__Agent__Conductor 79e6524, signature checked against site/keys/cl-8.conductor.crm-7.json there: good.
