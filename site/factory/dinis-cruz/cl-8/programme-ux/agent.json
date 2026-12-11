@@ -43,9 +43,9 @@
       "since": "2026-12-11T15:01Z"
     },
     {
-      "what": "licence: accountant re-check; licence from cl-8.licence-to-operate",
-      "who": "cl-8.accountant, cl-8.licence-to-operate",
-      "since": "2026-12-11T14:59Z"
+      "what": "licence from cl-8.licence-to-operate (jml and accountant passed)",
+      "who": "cl-8.licence-to-operate",
+      "since": "2026-12-11T14:55Z"
     }
   ],
   "recycle": "♻️ and hand-over at the top of restart.md at 600k; if Dinis is actively working with me, compaction and reload from this area instead",
