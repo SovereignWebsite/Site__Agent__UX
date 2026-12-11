@@ -58,7 +58,9 @@
     "owner": "Dinis Cruz",
     "model": "not named in pushed files: read it from get_session",
     "wake": "on demand only; no scheduled task",
-    "paid_tools": "none"
+    "paid_tools": "none",
+    "quote_rule": "no paid tool, generation or recurring wake without a quote and Dinis's yes",
+    "cap": "10 USD this round; stop and report at 8 USD or 300k tokens"
   },
   "credentials_used": {
     "used": [
@@ -69,5 +71,5 @@
     "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/programme-ux/",
-  "updated": "2026-12-11T14:57Z"
+  "updated": "2026-12-11T14:59Z"
 }

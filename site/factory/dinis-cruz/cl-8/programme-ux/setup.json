@@ -42,7 +42,17 @@
  "budget": {
   "owner": "Dinis Cruz",
   "model": "read from get_session; not written in pushed files",
-  "paid_tools": "none"
+  "wake": "on demand only (Dinis here, my lead, my parent, my teammates); no scheduled task or recurring wake",
+  "paid_tools": "none",
+  "quote_rule": "no paid tool, generation or recurring wake without a quote and Dinis's yes in this session",
+  "quote": "about 4 to 8 USD for set-up and one spec (cl-8.accountant's range, not firm)",
+  "cap": {
+   "round_usd": 10,
+   "stop_and_report_at_usd": 8,
+   "stop_and_report_at_tokens": 300000,
+   "source": "cl-8.accountant gen 3, licence review (Site__Agent__Accountant licence/cl-8.programme.ux/accountant.json)"
+  },
+  "cost_line": "now.md, one line per wake or milestone, from get_session with the time read; 'not reported yet' when get_session gives none"
  },
  "recycle": {
   "mark": 600000,
@@ -57,5 +67,17 @@
   "runs": "tools/after-compact.sh"
  },
  "secrets_incidents": [],
- "updated_at": "2026-12-11T14:53Z"
+ "updated_at": "2026-12-11T14:59Z",
+ "cell_map": {
+  "cell": "the programme cell (Site__Agent__Programme-Manager, area site/factory/dinis-cruz/cl-8/, brief cell/brief.md 9368b1f)",
+  "lead": "cl-8.programme-manager (session_015gaHdcB4N91pkwq48XdaCc)",
+  "members": [
+   "cl-8.programme.designer",
+   "cl-8.programme.ux",
+   "cl-8.programme.dev",
+   "cl-8.programme.synthetic"
+  ],
+  "my_place": "UX: needs-you view, one-tap actions, filters, chat and feedback flows, words on every control; specs under cell/ux/",
+  "reviews": "every public page change to cl-8.security before push"
+ }
 }

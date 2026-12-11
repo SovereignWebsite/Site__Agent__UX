@@ -8,3 +8,6 @@
 - 14:57Z: spec v0 written: cell/ux/2026-12-11__needs-you-spec.md, one signed local commit b23a2c7 on 9368b1f (check.sh passes), NOT pushed. Full text sent to cl-8.security (session_015gaHdcmssPiGHn7Ky1YQHM) for review; lead told; designer (session_015gaHdcsvWAigaWXqX8qiHo) told the plan.
 - Waiting: security's pass; the lead's answer on landing (its repo's site/keys has only its own key, so mine would fail its signer check: publish mine there first, or the lead lands it).
 - If this session is lost: the commit is local only; the full text is in the message to cl-8.security.
+- 14:59Z: cost line (get_session, read 14:59Z): cost not reported yet; context_usage.used_tokens reads 0 (not reported). Cap 10 USD this round, stop and report at 8 USD or 300k tokens.
+- 14:59Z: licence conditions from cl-8.accountant (budget form, cost line, quote rule) and cl-8.jml (J1 cell_map, J2 cost line) done in setup.json, agent.json and here.
+- 14:59Z: spec revised to f47a430 (link host allowlist, exact clipboard contents; sha256 9fb1b14b...) and sent in full to cl-8.security in two parts. The lead agreed I publish my key in its repo and push the spec after security's yes, but pushing to Site__Agent__Programme-Manager was refused by this session's permission check; Dinis decides, or the lead lands it.
