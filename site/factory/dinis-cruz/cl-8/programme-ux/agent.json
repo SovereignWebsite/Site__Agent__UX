@@ -35,17 +35,17 @@
     "cl-8.programme.dev@dinis (🔧)",
     "cl-8.programme.synthetic@dinis (👥)"
   ],
-  "state": "🟡 (15:00Z UTC 11 Dec): needs-you spec f47a430 passed by cl-8.security; push to the cell repo needs Dinis, or the lead lands it",
+  "state": "🟢 (15:01Z UTC 11 Dec): needs-you spec f47a430 passed by cl-8.security; with cl-8.programme-manager to land under its key",
   "waiting_on": [
     {
-      "what": "how the spec lands in Site__Agent__Programme-Manager (my key there first, or the lead lands it)",
+      "what": "landing of the spec f47a430 (held until Dinis settles two commits on its dev)",
       "who": "cl-8.programme-manager",
-      "since": "2026-12-11T14:57Z"
+      "since": "2026-12-11T15:01Z"
     },
     {
-      "what": "Licence to Operate",
-      "who": "cl-8.licence-to-operate",
-      "since": "2026-12-11T14:55Z"
+      "what": "licence: accountant re-check; licence from cl-8.licence-to-operate",
+      "who": "cl-8.accountant, cl-8.licence-to-operate",
+      "since": "2026-12-11T14:59Z"
     }
   ],
   "recycle": "♻️ and hand-over at the top of restart.md at 600k; if Dinis is actively working with me, compaction and reload from this area instead",
@@ -66,5 +66,5 @@
     "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/programme-ux/",
-  "updated": "2026-12-11T15:00Z"
+  "updated": "2026-12-11T15:01Z"
 }
