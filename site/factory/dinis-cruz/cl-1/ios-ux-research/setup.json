@@ -17,15 +17,16 @@
   "words": "Yes bring them in , each in its own session",
   "where": "cl-1.ios.sgit's session, session_018yvwtPgHi8SagU4ign1wRv",
   "when": "2026-12-11T22:33:06Z",
-  "event": "1022c3be",
+  "event": "1022c3be-c7f0-4807-af80-8a88e2507657",
   "seen": "relayed by cl-1.maestro gen 2 in the start prompt (not read first hand)"
  },
  "basis_also": {
-  "words": "Yes, start researcher UX",
+  "words": "Yes, start researcher UX, and yes, site agents, audience panel. Sounds good. ...",
   "where": "cl-1.maestro's session, session_018yvwtQ8JszmVNHVrwRPTPC",
-  "when": "about 22:50 UTC on 11 Dec 2026 (the start prompt gives no exact time)",
-  "event": "unknown: the start prompt gives none",
-  "seen": "relayed by cl-1.maestro gen 2 in the start prompt (not read first hand)"
+  "when": "2026-12-11T23:12:04Z",
+  "event": "8f5d2474-592a-47a7-9277-b60769a76677",
+  "client": "ios",
+  "seen": "first hand with get_event, 2026-12-11T23:18Z (the start prompt had said about 22:50 UTC; the event's own time is used)"
  },
  "start_prompt": "site/factory/dinis-cruz/cl-1/ios-ux-research/start-prompt.md",
  "lane": "Flows and information architecture for the main file-sharing UI of SGit Vaults for iPhone and iPad, researched with the cell's synthetic clients.",
@@ -43,9 +44,10 @@
    "repo": "SovereignWebsite/AgileCell__App__SGit-iOS",
    "branch": "dev",
    "role": "the cell repository: research outputs, the clients' reports",
-   "access": "read",
-   "push_needed": false,
-   "checked": "ff2a246"
+   "access": "push",
+   "push_needed": true,
+   "checked": "e25b24f",
+   "why_push": "cl-1.ios.sgit gen 2 (lead) asked for research outputs in research/ux/ there and to attach it for push (message 2026-12-11T23:15:13Z); attached then, key published there e25b24f"
   },
   {
    "repo": "SovereignWebsite/Site__Agent__Design",
@@ -108,5 +110,5 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-11T23:14Z"
+ "updated_at": "2026-12-11T23:18Z"
 }
