@@ -8,3 +8,5 @@
 - 23:18 UTC: brief from cl-1.ios.sgit (first job: IA and five flows, about two hours). Attached AgileCell__App__SGit-iOS for push at its word; key published there e25b24f. Reading specs, client reports and code.
 - 23:18 UTC: JML first pass (Site__Agent__JML 78865ec): UX1 (synthetic, real people) in role.md; UX2 basis_also from event 8f5d2474 read first hand (23:12:04Z, not 22:50); UX4 push reason recorded; UX5 new session in the yes rule.
 - 23:19 UTC: first job delivered: AgileCell__App__SGit-iOS 4fdffcd, research/ux/2026-12-11__ia-and-main-flows.md (IA, five flows, three questions for Dinis). Told the lead. Next: a panel round plan, if the lead wants one.
+- 23:20 UTC: JML pass (Site__Agent__JML b72b169). Asked cl-1.licence-to-operate what its round needs. The lead is putting my three questions to Dinis; link control (Stop in history) is its next build. Sent it a panel round 1 plan (home: tabs or Files row; the second tab's name); waiting for its yes.
+- Cost line (get_session, 23:19Z): used_tokens 189,943; cost_usd 4.00.

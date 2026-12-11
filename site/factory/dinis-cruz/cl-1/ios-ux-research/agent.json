@@ -27,15 +27,15 @@
   "state": "🟢 first job delivered (cell 4fdffcd); waiting for the lead",
   "waiting_on": [
     {
-      "what": "lead's read of the first job",
+      "what": "yes to panel round 1 plan",
       "who": "cl-1.ios.sgit",
-      "since": "2026-12-11T23:19Z"
+      "since": "2026-12-11T23:20Z"
     },
     {
-      "what": "JML re-check of 59e5925",
-      "who": "cl-1.jml gen 7",
-      "since": "2026-12-11T23:19Z"
+      "what": "licence round",
+      "who": "cl-1.licence-to-operate",
+      "since": "2026-12-11T23:20Z"
     }
   ],
-  "updated": "2026-12-11T23:19Z"
+  "updated": "2026-12-11T23:20Z"
 }
