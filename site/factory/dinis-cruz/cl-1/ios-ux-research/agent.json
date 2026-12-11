@@ -1,0 +1,33 @@
+{
+  "agent": "cl-1.ios.ux-research@dinis",
+  "name": "cl-1.ios.ux-research",
+  "emoji": "🔍",
+  "account": "cl-1",
+  "owner": "dinis-cruz",
+  "generation": 1,
+  "role": "UX researcher in the SGit iOS cell: flows and information architecture for the main file-sharing UI of SGit Vaults for iPhone and iPad. Lead: cl-1.ios.sgit.",
+  "session": "https://claude.ai/code/session_018yvwtM111issxgv9HYize4",
+  "started": "2026-12-11T23:12Z",
+  "started_by": "cl-1.maestro gen 2 (https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC)",
+  "reports_to": "cl-1.ios.sgit gen 2 (https://claude.ai/code/session_018yvwtPgHi8SagU4ign1wRv)",
+  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+  "setup": "setup.json",
+  "key": {
+    "file": "site/keys/cl-1.ios.ux-research.json",
+    "commit": "Site__Agent__UX a056582",
+    "signing_fingerprint": "sha256:267e9db1a0e42d9c"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__UX dev, area site/factory/dinis-cruz/cl-1/ios-ux-research/ (push)",
+    "work": [
+      "SovereignWebsite/AgileCell__App__SGit-iOS dev (read by clone; push only when the lead agrees, attached then)",
+      "SovereignWebsite/Site__Agent__Design dev, site/factory/dinis-cruz/cl-1/design/jobs/sgit-files-home/ (read)"
+    ]
+  },
+  "state": "🟢 onboarding done; waiting for the brief",
+  "waiting_on": [
+    { "what": "brief", "who": "cl-1.ios.sgit", "since": "2026-12-11T23:14Z" },
+    { "what": "JML review", "who": "cl-1.jml gen 7", "since": "2026-12-11T23:14Z" }
+  ],
+  "updated": "2026-12-11T23:14Z"
+}

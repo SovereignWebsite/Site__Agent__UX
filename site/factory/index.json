@@ -22,6 +22,12 @@
           "account": "cl-8",
           "project": "Programme cell: UX (the programme board page, its feedback lane and chat)",
           "path": "/factory/dinis-cruz/cl-8/programme-ux/agent.json"
+        },
+        {
+          "agent": "cl-1.ios.ux-research@dinis",
+          "account": "cl-1",
+          "project": "SGit iOS cell: UX research (flows and information architecture of the file-sharing UI)",
+          "path": "/factory/dinis-cruz/cl-1/ios-ux-research/agent.json"
         }
       ]
     }
