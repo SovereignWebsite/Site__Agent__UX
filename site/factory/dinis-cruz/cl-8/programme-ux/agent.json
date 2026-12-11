@@ -35,13 +35,8 @@
     "cl-8.programme.dev@dinis (🔧)",
     "cl-8.programme.synthetic@dinis (👥)"
   ],
-  "state": "🟢 (14:57Z UTC 11 Dec): needs-you spec v0 done (local b23a2c7); waiting for cl-8.security review and the lead on landing",
+  "state": "🟡 (15:00Z UTC 11 Dec): needs-you spec f47a430 passed by cl-8.security; push to the cell repo needs Dinis, or the lead lands it",
   "waiting_on": [
-    {
-      "what": "review of the needs-you spec (b23a2c7)",
-      "who": "cl-8.security",
-      "since": "2026-12-11T14:57Z"
-    },
     {
       "what": "how the spec lands in Site__Agent__Programme-Manager (my key there first, or the lead lands it)",
       "who": "cl-8.programme-manager",
@@ -71,5 +66,5 @@
     "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/programme-ux/",
-  "updated": "2026-12-11T14:59Z"
+  "updated": "2026-12-11T15:00Z"
 }
