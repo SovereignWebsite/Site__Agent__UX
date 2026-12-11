@@ -16,6 +16,12 @@
           "account": "cl-8",
           "project": "CRM cell: UX (the CRM web pages)",
           "path": "/factory/dinis-cruz/cl-8/crm-ux/agent.json"
+        },
+        {
+          "agent": "cl-8.programme.ux@dinis",
+          "account": "cl-8",
+          "project": "Programme cell: UX (the programme board page, its feedback lane and chat)",
+          "path": "/factory/dinis-cruz/cl-8/programme-ux/agent.json"
         }
       ]
     }

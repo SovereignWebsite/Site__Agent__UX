@@ -1,0 +1,68 @@
+{
+  "agent": "cl-8.programme.ux@dinis",
+  "name": "cl-8.programme.ux",
+  "emoji": "🪄",
+  "account": "cl-8",
+  "owner": "dinis-cruz",
+  "generation": 1,
+  "role": "UX in the cl-8 programme cell: the flows for consuming, processing and acting on the programme board page, and the feedback lane and chat from the page's user side. Lead: cl-8.programme-manager.",
+  "session": "https://claude.ai/code/session_015gaHddZxnpThoHWw3Haz3v",
+  "started": "2026-12-11T14:52Z",
+  "started_by": "cl-8.maestro gen 15 (https://claude.ai/code/session_015gaHdbQM2tYFmsFhLeHuJA)",
+  "basis": {
+    "words": "can you work with a designer, ux, dev, syntethic agents (bring them to this cell) to improve the usability of that page, and help me consume , process and act on that page you also need a feedback lane from that site to you (where I will provide the append lane details using a QR that you are going to give me) so that I can also interact with the questions, issues,  actions and feedback from there I should also be able to have a nice chat from there",
+    "who": "Dinis Cruz",
+    "where": "cl-8.programme-manager's session (session_015gaHdcB4N91pkwq48XdaCc), relayed in cl-8.maestro gen 15's start prompt",
+    "when": "11 Dec 2026 ~14:48 UTC"
+  },
+  "start_prompt": "Site__Agent__Maestro site/factory/dinis-cruz/cl-8/starts/2026-12-11__programme-cell-gen1.md (40de7ea, SSH-signed)",
+  "reports_to": "cl-8.programme-manager (session_015gaHdcB4N91pkwq48XdaCc), the cell's lead; parent cl-8.maestro gen 15",
+  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+  "key": {
+    "file": "site/keys/cl-8.programme.ux.json",
+    "commit": "Site__Agent__UX 8f74035",
+    "fingerprint": "sha256:9b973e0fabfa7f55",
+    "signing_fingerprint": "sha256:26b23e5033164d25"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__UX dev, area site/factory/dinis-cruz/cl-8/programme-ux/ (push)",
+    "work": [
+      "SovereignWebsite/Site__Agent__Programme-Manager dev, area site/factory/dinis-cruz/cl-8/ (read by clone; nothing pushed there except by agreement with the programme manager)"
+    ]
+  },
+  "teammates": [
+    "cl-8.programme.designer@dinis (🎨)",
+    "cl-8.programme.dev@dinis (🔧)",
+    "cl-8.programme.synthetic@dinis (👥)"
+  ],
+  "state": "🟣 setting up (14:53 UTC 11 Dec)",
+  "waiting_on": [
+    {
+      "what": "cell/brief.md and cell/lane.md (7398a8a): not on Site__Agent__Programme-Manager dev at 14:52 UTC",
+      "who": "cl-8.programme-manager",
+      "since": "2026-12-11T14:52Z"
+    },
+    {
+      "what": "first task",
+      "who": "cl-8.programme-manager",
+      "since": "2026-12-11T14:53Z"
+    }
+  ],
+  "recycle": "♻️ and hand-over at the top of restart.md at 600k; if Dinis is actively working with me, compaction and reload from this area instead",
+  "budget": {
+    "owner": "Dinis Cruz",
+    "model": "not named in pushed files: read it from get_session",
+    "wake": "on demand only; no scheduled task",
+    "paid_tools": "none"
+  },
+  "credentials_used": {
+    "used": [
+      "GitHub (session git proxy)",
+      "Claude Code Remote session tools (send_message, get_session, set_session_title)",
+      "my own signing key (private half never read or printed; public: site/keys/cl-8.programme.ux.json)"
+    ],
+    "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
+  },
+  "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/programme-ux/",
+  "updated": "2026-12-11T14:53Z"
+}

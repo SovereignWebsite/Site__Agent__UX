@@ -1,0 +1,61 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-8.programme.ux@dinis",
+ "session": "https://claude.ai/code/session_015gaHddZxnpThoHWw3Haz3v",
+ "generation": 1,
+ "account": "cl-8",
+ "parent": {
+  "agent": "cl-8.maestro gen 15",
+  "session": "https://claude.ai/code/session_015gaHdbQM2tYFmsFhLeHuJA"
+ },
+ "lead": {
+  "agent": "cl-8.programme-manager",
+  "session": "session_015gaHdcB4N91pkwq48XdaCc"
+ },
+ "started_at": "2026-12-11T14:52Z",
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/40de7ea/site/factory/dinis-cruz/cl-8/starts/2026-12-11__programme-cell-gen1.md",
+ "lane": "flows for consuming, processing and acting on the programme board page; the feedback lane (append lane, given to Dinis by QR) and chat from the page's user side",
+ "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+ "repositories": {
+  "agent": {
+   "repo": "SovereignWebsite/Site__Agent__UX",
+   "branch": "dev",
+   "area": "site/factory/dinis-cruz/cl-8/programme-ux/",
+   "access": "push"
+  },
+  "cell_work": {
+   "repo": "SovereignWebsite/Site__Agent__Programme-Manager",
+   "branch": "dev",
+   "area": "site/factory/dinis-cruz/cl-8/",
+   "access": "read by clone; push only by agreement with cl-8.programme-manager"
+  }
+ },
+ "key": {
+  "file": "site/keys/cl-8.programme.ux.json",
+  "commit": "Site__Agent__UX 8f74035",
+  "fingerprint": "sha256:9b973e0fabfa7f55",
+  "signing_fingerprint": "sha256:26b23e5033164d25"
+ },
+ "title": "<health> <activity> 🪄 cl-8.programme.ux@dinis (gen 1): <state>",
+ "wake": "on demand only; no scheduled task",
+ "cell_rules": "static files only (no server, no cookies, no tracking); every public page change to cl-8.security before push, as one reviewed commit; no spend figures, no live weaknesses, no private names",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "read from get_session; not written in pushed files",
+  "paid_tools": "none"
+ },
+ "recycle": {
+  "mark": 600000,
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-8.maestro",
+  "exception": "no recycle while Dinis is actively working with me"
+ },
+ "vault": "none held",
+ "children": [],
+ "compact_hook": {
+  "file": ".claude/settings.json at the repository root (if present)",
+  "runs": "tools/after-compact.sh"
+ },
+ "secrets_incidents": [],
+ "updated_at": "2026-12-11T14:53Z"
+}
