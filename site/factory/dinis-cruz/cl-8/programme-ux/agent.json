@@ -35,17 +35,22 @@
     "cl-8.programme.dev@dinis (🔧)",
     "cl-8.programme.synthetic@dinis (👥)"
   ],
-  "state": "🟢 set up (14:55 UTC 11 Dec); waiting for the first task from cl-8.programme-manager; licence asked of cl-8.licence-to-operate",
+  "state": "🟢 (14:57Z UTC 11 Dec): needs-you spec v0 done (local b23a2c7); waiting for cl-8.security review and the lead on landing",
   "waiting_on": [
     {
-      "what": "cell/brief.md and cell/lane.md (7398a8a): not on Site__Agent__Programme-Manager dev at 14:52 UTC",
-      "who": "cl-8.programme-manager",
-      "since": "2026-12-11T14:52Z"
+      "what": "review of the needs-you spec (b23a2c7)",
+      "who": "cl-8.security",
+      "since": "2026-12-11T14:57Z"
     },
     {
-      "what": "first task",
+      "what": "how the spec lands in Site__Agent__Programme-Manager (my key there first, or the lead lands it)",
       "who": "cl-8.programme-manager",
-      "since": "2026-12-11T14:53Z"
+      "since": "2026-12-11T14:57Z"
+    },
+    {
+      "what": "Licence to Operate",
+      "who": "cl-8.licence-to-operate",
+      "since": "2026-12-11T14:55Z"
     }
   ],
   "recycle": "♻️ and hand-over at the top of restart.md at 600k; if Dinis is actively working with me, compaction and reload from this area instead",
@@ -64,5 +69,5 @@
     "present_not_used": "connectors present in this session (Drive, Docs, media generators and others): present, not used (R16)"
   },
   "site": "https://sovereignwebsite.github.io/Site__Agent__UX/factory/dinis-cruz/cl-8/programme-ux/",
-  "updated": "2026-12-11T14:55Z"
+  "updated": "2026-12-11T14:57Z"
 }
