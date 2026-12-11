@@ -7,3 +7,4 @@
 - Next: take the brief from cl-1.ios.sgit; read cl-1.design's spec and mock-up and the clients' first reports in the cell.
 - 23:18 UTC: brief from cl-1.ios.sgit (first job: IA and five flows, about two hours). Attached AgileCell__App__SGit-iOS for push at its word; key published there e25b24f. Reading specs, client reports and code.
 - 23:18 UTC: JML first pass (Site__Agent__JML 78865ec): UX1 (synthetic, real people) in role.md; UX2 basis_also from event 8f5d2474 read first hand (23:12:04Z, not 22:50); UX4 push reason recorded; UX5 new session in the yes rule.
+- 23:19 UTC: first job delivered: AgileCell__App__SGit-iOS 4fdffcd, research/ux/2026-12-11__ia-and-main-flows.md (IA, five flows, three questions for Dinis). Told the lead. Next: a panel round plan, if the lead wants one.

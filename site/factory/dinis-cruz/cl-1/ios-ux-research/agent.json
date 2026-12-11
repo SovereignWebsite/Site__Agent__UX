@@ -24,10 +24,18 @@
       "SovereignWebsite/Site__Agent__Design dev, site/factory/dinis-cruz/cl-1/design/jobs/sgit-files-home/ (read)"
     ]
   },
-  "state": "🟢 onboarding done; waiting for the brief",
+  "state": "🟢 first job delivered (cell 4fdffcd); waiting for the lead",
   "waiting_on": [
-    { "what": "brief", "who": "cl-1.ios.sgit", "since": "2026-12-11T23:14Z" },
-    { "what": "JML review", "who": "cl-1.jml gen 7", "since": "2026-12-11T23:14Z" }
+    {
+      "what": "lead's read of the first job",
+      "who": "cl-1.ios.sgit",
+      "since": "2026-12-11T23:19Z"
+    },
+    {
+      "what": "JML re-check of 59e5925",
+      "who": "cl-1.jml gen 7",
+      "since": "2026-12-11T23:19Z"
+    }
   ],
-  "updated": "2026-12-11T23:14Z"
+  "updated": "2026-12-11T23:19Z"
 }
