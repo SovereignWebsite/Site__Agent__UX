@@ -15,3 +15,4 @@
 - Still blocked: pushing to Site__Agent__Programme-Manager needs Dinis's word in this session, or the lead lands it.
 - 15:01Z: the lead lands the spec under its key (no push by me to its repo; my key not needed there). Sent it f47a430 in full, two parts, with the sha256; it holds its dev until Dinis settles two wrongly signed commits there, then lands. cl-8.jml: pass (c4c6095). cl-8.accountant: re-check asked.
 - 15:01Z: cl-8.accountant: pass (checked 73e5e9d), with the round cap. Licence reviews passed so far: jml, accountant.
+- 15:17Z: designer's v0 (Site__Agent__Design 1f91ecf, local, with security) follows the spec; sent it every control word from f47a430 plus security's status rules (Connected and Read only on signed replies; never "approved").
