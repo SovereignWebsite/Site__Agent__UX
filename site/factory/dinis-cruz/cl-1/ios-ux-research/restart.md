@@ -6,7 +6,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 ## Open now (keep this block current)
 - JML review asked of cl-1.jml gen 7 (https://claude.ai/code/session_018yvwtLw48QnoWhv93A7iKN); cl-1.licence-to-operate gen 4 told (https://claude.ai/code/session_018yvwtMuk2hgB66c4ojiTc6).
-- First job delivered: AgileCell__App__SGit-iOS 4fdffcd (research/ux/). Panel round 1 plan with the lead for its yes. JML passed (b72b169); licence asked of cl-1.licence-to-operate.
+- Delivered in the cell: IA and flows 4fdffcd, round 1 006bfd4, round 2 (bundle) 33270be. Waiting on the lead; licence on ABP and security-accountant reviews.
 
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:

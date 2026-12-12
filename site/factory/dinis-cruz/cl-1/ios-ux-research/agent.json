@@ -24,12 +24,12 @@
       "SovereignWebsite/Site__Agent__Design dev, site/factory/dinis-cruz/cl-1/design/jobs/sgit-files-home/ (read)"
     ]
   },
-  "state": "🟢 round 2 (the bundle) planned; waiting for the lead's yes",
+  "state": "🟢 round 2 (the bundle) delivered (cell 33270be); waiting for the lead",
   "waiting_on": [
     {
-      "what": "yes to round 2 plan",
+      "what": "the lead's read of round 2 and its six technical questions",
       "who": "cl-1.ios.sgit",
-      "since": "2026-12-12T01:42Z"
+      "since": "2026-12-12T01:46Z"
     },
     {
       "what": "licence (ABP and security-accountant reviews, then cl-1.maestro)",
@@ -37,5 +37,5 @@
       "since": "2026-12-11T23:22Z"
     }
   ],
-  "updated": "2026-12-12T01:42Z"
+  "updated": "2026-12-12T01:46Z"
 }
